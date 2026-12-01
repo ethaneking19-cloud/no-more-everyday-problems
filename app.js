@@ -92,7 +92,7 @@ const featuredItems = [
     pair: "Seat organizer + trash bin",
     audience: "Parents, commuters, and rideshare drivers",
     whyItWins: "The fixes are affordable and easy to act on.",
-    image: "images/messy_car_organizer.jpg",
+    image: "images/NoMoreMessyCarHome.jpg",
     category: "car"
   },
   {
