@@ -1,0 +1,60 @@
+name: Deploy
+
+# Push-to-deploy for the static site. Until the two repository secrets exist the
+# workflow checks out nothing and exits green with a notice, so a missed secret
+# never shows up as a failed build.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Check Cloudflare secrets
+        id: gate
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::notice title=Deploy skipped::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID to this repository's Actions secrets."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.gate.outputs.ready == 'true'
+        uses: actions/checkout@v4
+
+      # Only the files the site actually serves are staged. Wrangler writes its
+      # temp files outside the assets directory, so nothing extra is uploaded.
+      - if: steps.gate.outputs.ready == 'true'
+        name: Stage the site
+        run: |
+          mkdir -p "$RUNNER_TEMP/deploy/site"
+          cp ./*.html styles.css app.js affiliate.js robots.txt sitemap.xml "$RUNNER_TEMP/deploy/site/"
+          cp -r images "$RUNNER_TEMP/deploy/site/"
+          cat > "$RUNNER_TEMP/deploy/wrangler.jsonc" <<'EOF'
+          {
+            "name": "no-more-everyday-problems",
+            "compatibility_date": "2026-12-01",
+            "assets": {
+              "directory": "./site",
+              "html_handling": "auto-trailing-slash"
+            }
+          }
+          EOF
+
+      - if: steps.gate.outputs.ready == 'true'
+        name: Deploy
+        working-directory: ${{ runner.temp }}/deploy
+        run: npx --yes wrangler@4 deploy

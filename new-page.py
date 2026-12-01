@@ -214,8 +214,8 @@ def build_html(config):
       "@type": "Article",
       "name": "{c['title']}",
       "description": "{c['description']}",
-      "url": "https://nomoreeverydayproblems.com/{c['slug']}.html",
-      "image": "https://nomoreeverydayproblems.com/{c['og_image']}",
+      "url": "https://no-more-everyday-problems.judson-rec.workers.dev/{c['slug']}.html",
+      "image": "https://no-more-everyday-problems.judson-rec.workers.dev/{c['og_image']}",
       "author": {{ "@type": "Organization", "name": "No More Everyday Problems" }}
     }}
     </script>
@@ -438,7 +438,7 @@ def add_to_sitemap(config):
         content = f.read()
     
     entry = f'''  <url>
-    <loc>https://nomoreeverydayproblems.com/{c['slug']}.html</loc>
+    <loc>https://no-more-everyday-problems.judson-rec.workers.dev/{c['slug']}.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>\n'''
