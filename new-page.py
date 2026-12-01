@@ -207,14 +207,16 @@ def build_html(config):
     <meta property="og:type" content="article" />
     <meta property="og:title" content="{c['title']}" />
     <meta property="og:description" content="{c['description']}" />
-    <meta property="og:image" content="{c['og_image']}" />
+    <meta property="og:image" content="https://no-more-everyday-problems.judson-rec.workers.dev/{c['og_image']}" />
+    <meta property="og:url" content="https://no-more-everyday-problems.judson-rec.workers.dev/{c['slug']}" />
+    <link rel="canonical" href="https://no-more-everyday-problems.judson-rec.workers.dev/{c['slug']}" />
     <script type="application/ld+json">
     {{
       "@context": "https://schema.org",
       "@type": "Article",
       "name": "{c['title']}",
       "description": "{c['description']}",
-      "url": "https://no-more-everyday-problems.judson-rec.workers.dev/{c['slug']}.html",
+      "url": "https://no-more-everyday-problems.judson-rec.workers.dev/{c['slug']}",
       "image": "https://no-more-everyday-problems.judson-rec.workers.dev/{c['og_image']}",
       "author": {{ "@type": "Organization", "name": "No More Everyday Problems" }}
     }}
@@ -438,7 +440,7 @@ def add_to_sitemap(config):
         content = f.read()
     
     entry = f'''  <url>
-    <loc>https://no-more-everyday-problems.judson-rec.workers.dev/{c['slug']}.html</loc>
+    <loc>https://no-more-everyday-problems.judson-rec.workers.dev/{c['slug']}</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>\n'''
