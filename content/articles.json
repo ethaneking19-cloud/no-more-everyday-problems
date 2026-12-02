@@ -1773,8 +1773,8 @@
    {
     "rank": "",
     "name": "VIAIR 88P Portable Air Compressor",
-    "image": "images/tire_inflator_alt.jpg",
-    "alt": "Portable air compressor hose and gauge beside a tyre",
+    "image": "images/viair_compressor.jpg",
+    "alt": "Corded 12V air compressor with a coil hose and pressure gauge",
     "desc": "A corded compressor that runs from the 12V socket and fills faster than a battery unit on long trips.",
     "bullets": [
      "Faster fill for large tyres",
@@ -1782,6 +1782,19 @@
      "Screws onto the valve stem"
     ],
     "link": "https://www.amazon.com/s?k=viair+88p+portable+air+compressor"
+   },
+   {
+    "rank": "",
+    "name": "Battery Tender 1-Amp Trickle Charger",
+    "image": "images/trickle_charger.jpg",
+    "alt": "Trickle charger clamped to a car battery under an open bonnet",
+    "desc": "Keeps a car that sits for weeks topped up, so the battery never goes flat from disuse alone.",
+    "bullets": [
+     "Leads stay bolted to the battery",
+     "Maintains instead of overcharging",
+     "Best for second cars and classics"
+    ],
+    "link": "https://www.amazon.com/s?k=battery+tender+trickle+charger"
    }
   ],
   "rec_h2": "The pair that covers both failures",
@@ -1873,8 +1886,8 @@
    {
     "rank": "",
     "name": "Adhesive Under-Door Seal Strip",
-    "image": "images/door_draft_stopper_alt.jpg",
-    "alt": "Self-adhesive sweep fitted beneath a door",
+    "image": "images/door_seal_strip.jpg",
+    "alt": "Self-adhesive draught strip fitted under a door",
     "desc": "A slim silicone sweep for doors with less than half an inch of clearance, where a fabric tube will not fit.",
     "bullets": [
      "Under 10mm clearance",
@@ -1895,6 +1908,19 @@
      "One kit per large opening"
     ],
     "link": "https://www.amazon.com/s?k=patio+door+window+insulation+kit"
+   },
+   {
+    "rank": "",
+    "name": "Thermal Door Curtain",
+    "image": "images/thermal_door_curtain.jpg",
+    "alt": "Quilted thermal curtain hanging over a doorway",
+    "desc": "A quilted curtain that covers a whole doorway, for an open archway or a room with no door at all.",
+    "bullets": [
+     "Covers the full opening",
+     "Draws back in summer",
+     "Good for hallways and cellar doors"
+    ],
+    "link": "https://www.amazon.com/s?k=thermal+door+curtain+draft"
    }
   ],
   "rec_h2": "Stopper plus window film",
@@ -1999,8 +2025,8 @@
    {
     "rank": "",
     "name": "Glass Container Set With Bamboo Lids",
-    "image": "images/airtight_containers_alt.jpg",
-    "alt": "Glass storage containers with lids stacked on a counter",
+    "image": "images/glass_containers.jpg",
+    "alt": "Glass storage containers with bamboo lids on a counter",
     "desc": "Glass does not hold onto smells the way plastic eventually does, which matters if you keep leftovers for days.",
     "bullets": [
      "No odour retention",
@@ -2008,6 +2034,19 @@
      "Heavier than plastic"
     ],
     "link": "https://www.amazon.com/s?k=glass+food+storage+containers+bamboo+lids"
+   },
+   {
+    "rank": "",
+    "name": "Bamboo Charcoal Fridge Bags",
+    "image": "images/charcoal_fridge_bags.jpg",
+    "alt": "Bamboo charcoal odour absorber bags on a fridge shelf",
+    "desc": "A cheap, fragrance-free backup for a small under-counter fridge, or for the drawers a cube cannot reach.",
+    "bullets": [
+     "Natural charcoal absorbent",
+     "Recharge in sunlight once a month",
+     "Fits in drawers and door bins"
+    ],
+    "link": "https://www.amazon.com/s?k=bamboo+charcoal+refrigerator+deodorizer+bags"
    }
   ],
   "rec_h2": "Deodorizer plus sealed containers",
@@ -2121,6 +2160,19 @@
      "Good for bathroom sinks"
     ],
     "link": "https://www.amazon.com/s?k=flexisnake+drain+weasel"
+   },
+   {
+    "rank": "",
+    "name": "Enzyme Drain Cleaner",
+    "image": "images/enzyme_drain_cleaner.jpg",
+    "alt": "Plain bottle of drain cleaner beside a sink drain",
+    "desc": "A bacterial treatment that eats the soap scum and grease a snake leaves on the pipe walls, for drains that keep slowing down.",
+    "bullets": [
+     "No caustic soda",
+     "Safe for septic systems",
+     "Works overnight while you sleep"
+    ],
+    "link": "https://www.amazon.com/s?k=enzyme+drain+cleaner"
    }
   ],
   "rec_h2": "Catcher plus snake",
@@ -2225,8 +2277,8 @@
    {
     "rank": "",
     "name": "LectroFan Evo White Noise Machine",
-    "image": "images/white_noise_machine_alt.jpg",
-    "alt": "Compact white noise machine beside a bed",
+    "image": "images/lectrofan.jpg",
+    "alt": "Compact digital white noise machine on a bedside table",
     "desc": "A digital alternative with twenty fan and white-noise tones and no moving parts, for anyone who finds a real fan too mechanical.",
     "bullets": [
      "Twenty selectable tones",
@@ -2234,6 +2286,19 @@
      "Smaller footprint"
     ],
     "link": "https://www.amazon.com/s?k=lectrofan+evo+white+noise+machine"
+   },
+   {
+    "rank": "",
+    "name": "Contoured Silk Sleep Mask",
+    "image": "images/sleep_mask.jpg",
+    "alt": "Black silk sleep mask resting on a white pillow",
+    "desc": "For travel, naps and rooms you cannot darken, a contoured mask blocks light without pressing on your eyes.",
+    "bullets": [
+     "Blocks light anywhere",
+     "Contoured cups, no lash pressure",
+     "Fits under a side-sleeper's pillow"
+    ],
+    "link": "https://www.amazon.com/s?k=silk+sleep+mask+contoured"
    }
   ],
   "rec_h2": "Curtains plus white noise",
@@ -2325,8 +2390,8 @@
    {
     "rank": "",
     "name": "Over-the-Door Shoe Organiser",
-    "image": "images/shoe_rack_alt.jpg",
-    "alt": "Shoes stored on a rack near a doorway",
+    "image": "images/over_door_organizer.jpg",
+    "alt": "Fabric shoe organiser hanging over the back of a door",
     "desc": "Hangs on the back of the door and holds a dozen pairs in zero floor space, for hallways too narrow for a rack.",
     "bullets": [
      "No floor space used",
@@ -2347,6 +2412,19 @@
      "Fits under a bench"
     ],
     "link": "https://www.amazon.com/s?k=47+inch+boot+tray+waterproof"
+   },
+   {
+    "rank": "",
+    "name": "Entryway Storage Bench",
+    "image": "images/shoe_bench.jpg",
+    "alt": "Entryway bench with shoe shelves and baskets underneath",
+    "desc": "A bench with shelves and baskets underneath, for a hallway that needs somewhere to sit as well as somewhere to stash.",
+    "bullets": [
+     "Sit down to put shoes on",
+     "Baskets hide the clutter",
+     "Same footprint as a rack"
+    ],
+    "link": "https://www.amazon.com/s?k=entryway+storage+bench+shoe"
    }
   ],
   "rec_h2": "Rack plus boot tray",
