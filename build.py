@@ -17,7 +17,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-BASE = "https://no-more-everyday-problems.judson-rec.workers.dev"
+BASE = "https://no-more-everyday-problems.ethanking.workers.dev"
 UPDATED = "November 2026"
 MAILERLITE_FORM = "0HCgMH"
 # Bump when styles.css or the scripts change, so returning visitors get the new
