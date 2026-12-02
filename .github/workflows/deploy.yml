@@ -43,12 +43,16 @@ jobs:
           mkdir -p "$RUNNER_TEMP/deploy/site"
           cp ./*.html styles.css app.js affiliate.js robots.txt sitemap.xml "$RUNNER_TEMP/deploy/site/"
           cp -r images "$RUNNER_TEMP/deploy/site/"
+          cp worker.js "$RUNNER_TEMP/deploy/"
           cat > "$RUNNER_TEMP/deploy/wrangler.jsonc" <<'EOF'
           {
             "name": "no-more-everyday-problems",
+            "main": "./worker.js",
             "compatibility_date": "2026-12-01",
             "assets": {
               "directory": "./site",
+              "binding": "ASSETS",
+              "run_worker_first": true,
               "html_handling": "auto-trailing-slash"
             }
           }
