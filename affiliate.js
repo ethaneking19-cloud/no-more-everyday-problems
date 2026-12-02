@@ -1,60 +1,75 @@
 /**
- * Affiliate & Outbound Link Manager for "No More Everyday Problems"
- * Automatically formats product links, cleans up placeholder tags,
- * and allows dynamic affiliate ID configuration.
+ * Amazon affiliate link manager.
+ *
+ * HOW TO EARN: paste your Amazon Associates tracking ID between the quotes
+ * below (it looks like "yourname-20"), save, and every Amazon link on the site
+ * is tagged automatically. Nothing else needs to change.
+ *
+ * Until a tag is set, links still work as normal Amazon search links - they
+ * simply are not attributed to you.
  */
-
 (function () {
-  const STORAGE_KEY = "nmep_affiliate_id";
-  const DEFAULT_TAG = ""; // Leave empty if user doesn't have an affiliate tag
+  var AMAZON_TAG = ""; // <-- your Associates tag, e.g. "readmore-20"
+  var PLACEHOLDER = "your-tag-20";
+  var STORAGE_KEY = "nmep_affiliate_tag";
 
-  const getAffiliateId = () => {
-    return localStorage.getItem(STORAGE_KEY) || DEFAULT_TAG;
-  };
-
-  const setAffiliateId = (tag) => {
-    if (tag) {
-      localStorage.setItem(STORAGE_KEY, tag.trim());
-    } else {
-      localStorage.removeItem(STORAGE_KEY);
+  function activeTag() {
+    var stored = null;
+    try {
+      stored = window.localStorage.getItem(STORAGE_KEY);
+    } catch (err) {
+      stored = null;
     }
-    cleanAndFormatLinks();
-  };
+    var tag = (stored || AMAZON_TAG || "").trim();
+    if (!tag || tag === PLACEHOLDER) return "";
+    return tag;
+  }
 
-  const cleanAndFormatLinks = () => {
-    const affiliateTag = getAffiliateId();
-    const links = document.querySelectorAll("a[href*='amazon.com'], a[href*='YOURID-20']");
+  function tagLink(link) {
+    var href = link.getAttribute("href");
+    if (!href || href.indexOf("amazon.") === -1) return;
 
-    links.forEach((link) => {
-      let href = link.getAttribute("href");
+    var tag = activeTag();
+    var url;
+    try {
+      url = new URL(href, window.location.href);
+    } catch (err) {
+      return;
+    }
 
-      if (!href) return;
+    url.searchParams.delete("tag");
+    url.searchParams.delete("linkCode");
+    url.searchParams.delete("linkId");
+    if (tag) url.searchParams.set("tag", tag);
 
-      if (affiliateTag) {
-        // Replace placeholder tag with real tag
-        href = href.replace(/tag=[^&]+/g, `tag=${affiliateTag}`).replace(/YOURID-20/g, affiliateTag);
-      } else {
-        // Strip out YOURID-20 placeholder cleanly so links are valid direct/search links
-        href = href.replace(/[?&]tag=YOURID-20/g, "").replace(/YOURID-20/g, "");
-      }
+    link.setAttribute("href", url.toString());
+    link.setAttribute("target", "_blank");
+    link.setAttribute("rel", "sponsored noopener");
+  }
 
-      link.setAttribute("href", href);
-      link.setAttribute("target", "_blank");
-      link.setAttribute("rel", "noopener noreferrer");
-    });
-  };
+  function formatAll() {
+    var links = document.querySelectorAll('a[href*="amazon."]');
+    Array.prototype.forEach.call(links, tagLink);
+  }
 
-  // Expose global controller
+  // Optional console helper: NMEP_Affiliate.setTag("yourname-20")
   window.NMEP_Affiliate = {
-    getTag: getAffiliateId,
-    setTag: setAffiliateId,
-    formatAll: cleanAndFormatLinks
+    getTag: activeTag,
+    setTag: function (tag) {
+      try {
+        if (tag) window.localStorage.setItem(STORAGE_KEY, String(tag).trim());
+        else window.localStorage.removeItem(STORAGE_KEY);
+      } catch (err) {
+        /* storage can be blocked; the hardcoded tag still applies */
+      }
+      formatAll();
+    },
+    formatAll: formatAll
   };
 
-  // Run on DOM load
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", cleanAndFormatLinks);
+    document.addEventListener("DOMContentLoaded", formatAll);
   } else {
-    cleanAndFormatLinks();
+    formatAll();
   }
 })();

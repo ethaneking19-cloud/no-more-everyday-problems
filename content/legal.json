@@ -1,0 +1,24 @@
+{
+  "privacy": {
+    "eyebrow": "Legal",
+    "heading": "Privacy & Affiliate Disclosure",
+    "intro": "How this site handles your data, and how the Amazon affiliate links work.",
+    "sections": [
+      "<h2>1. Amazon Affiliate Disclosure</h2>\n              <p class=\"article-copy\">\n                No More Everyday Problems is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. As an Amazon Associate, we earn from qualifying purchases. This means that if you click on an affiliate link and make a purchase, we may receive a small commission at no extra cost to you.\n              </p>",
+      "<h2>2. Information We Collect</h2>\n              <p class=\"article-copy\">\n                <strong>Newsletter Subscriptions:</strong> If you choose to subscribe to our weekly newsletter, we collect your email address. We use a third-party service provider to manage our email list and send emails. We do not sell, rent, or share your email address with outside parties for their promotional use.<br><br>\n                <strong>Log Data and Cookies:</strong> Like most websites, we use cookies to collect standard log information and visitor behavior. This helps us track the performance of the site and improve your experience. You can choose to disable cookies through your browser settings.\n              </p>",
+      "<h2>3. Third-Party Links</h2>\n              <p class=\"article-copy\">\n                Our website contains links to third-party websites (such as Amazon). We have no control over the privacy practices or content of these external sites. We encourage you to read the privacy policies of any website you visit.\n              </p>",
+      "<h2>4. Contact Us</h2>\n              <p class=\"article-copy\">\n                If you have any questions about this Privacy Policy, please use the <a href=\"https://ethan-king-portfolio.judson-rec.workers.dev/contact/\">contact form</a>.\n              </p>"
+    ]
+  },
+  "terms": {
+    "eyebrow": "Legal",
+    "heading": "Terms of Use",
+    "intro": "The short version of the rules for using this site and its recommendations.",
+    "sections": [
+      "<h2>1. Terms</h2>\n              <p class=\"article-copy\">\n                By accessing this website, you are agreeing to be bound by these Terms of Service, all applicable laws and regulations, and agree that you are responsible for compliance with any applicable local laws. If you do not agree with any of these terms, you are prohibited from using or accessing this site.\n              </p>",
+      "<h2>2. Disclaimer</h2>\n              <p class=\"article-copy\">\n                The materials on No More Everyday Problems are provided on an 'as is' basis. We make no warranties, expressed or implied, and hereby disclaim and negate all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.<br><br>\n                Furthermore, we do not warrant or make any representations concerning the accuracy, likely results, or reliability of the use of the materials on its website or otherwise relating to such materials or on any sites linked to this site.\n              </p>",
+      "<h2>3. Product Recommendations</h2>\n              <p class=\"article-copy\">\n                Our guides contain recommendations for physical products. While we strive to recommend high-quality solutions, we are not the manufacturers of these items. Any issues regarding product quality, shipping, warranties, or returns must be handled directly with the merchant (e.g., Amazon) or the product manufacturer.\n              </p>",
+      "<h2>4. Modifications</h2>\n              <p class=\"article-copy\">\n                We may revise these terms of service for our website at any time without notice. By using this website you are agreeing to be bound by the then-current version of these terms of service.\n              </p>"
+    ]
+  }
+}

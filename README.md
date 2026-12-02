@@ -1,123 +1,145 @@
 # No More Everyday Problems
 
-**Practical guides for the everyday annoyances that should be easier to solve.**
+**Short, honest product guides for the everyday annoyances that should be easier to fix.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Netlify Status](https://api.netlify.com/api/v1/badges/placeholder/deploy-status)](https://app.netlify.com/sites/placeholder/deploys)
-
----
-
-## 🚀 What This Is
-
-No More Everyday Problems is a content-first affiliate site that helps people solve the small daily frustrations everyone deals with: lost keys, dead phone batteries, messy cars, pet hair everywhere, and more.
-
-Every guide follows the same proven formula:
-1. **One clear problem** — no fluff
-2. **Top picks first** — the best solution up front
-3. **Why it happens** — a quick, honest explanation
-4. **More options** — alternatives for different budgets
-5. **Comparison table** — side-by-side to help decide
+A static Amazon Associates site: eleven guides, each with a clear recommendation,
+two top picks, cheaper alternatives, a comparison table, and direct Amazon links.
 
 ---
 
-## 📦 10 Complete Guides
-
-| Problem | Page | Category |
-|---------|------|----------|
-| 🔑 Lost Keys | [`no-more-lost-keys.html`](no-more-lost-keys.html) | Home & Living |
-| 📦 Clutter | [`no-more-clutter.html`](no-more-clutter.html) | Home & Living |
-| 📱 Dead Phone | [`no-more-dead-phone.html`](no-more-dead-phone.html) | Tech & Devices |
-| 🔌 Tangled Cables | [`no-more-tangled-cables.html`](no-more-tangled-cables.html) | Tech & Devices |
-| 📶 Slow WiFi | [`no-more-slow-wifi.html`](no-more-slow-wifi.html) | Tech & Devices |
-| 🐕 Pet Hair | [`no-more-pet-hair.html`](no-more-pet-hair.html) | Home & Living |
-| 🚗 Messy Car | [`no-more-messy-car.html`](no-more-messy-car.html) | Car & Travel |
-| 👔 Wrinkled Clothes | [`no-more-wrinkled-clothes.html`](no-more-wrinkled-clothes.html) | Home & Living |
-| ⏰ Snoozing Alarms | [`no-more-snoozing-alarms.html`](no-more-snoozing-alarms.html) | Tech & Devices |
-| 👟 Smelly Shoes | [`no-more-smelly-shoes.html`](no-more-smelly-shoes.html) | Home & Living |
-
----
-
-## 🎨 Design
-
-- **Fonts:** Fraunces (headings) + Manrope (body) via Google Fonts
-- **Palette:** Warm cream base with terracotta accents, sage greens, and teal highlights
-- **Cards:** Frosted glass aesthetic with subtle radial gradients
-- **Responsive:** Full mobile support down to 320px
-- **Animations:** Subtle fade-up entry animations on scroll
-
----
-
-## 🛠 Tech Stack
-
-- **100% static** — HTML, CSS, vanilla JavaScript
-- **Affiliate ready** — Amazon Associates links with dynamic tag swapping
-- **Newsletter** — MailerLite embedded forms
-- **Hosting** — GitHub Pages or Netlify (netlify.toml included)
-- **SEO** — JSON-LD structured data, Open Graph, Twitter Cards, sitemap.xml, robots.txt
-
----
-
-## 🏗 Project Structure
-
-```
-├── index.html                    # Homepage with quiz + hero + problem grid
-├── no-more-*.html                # 10 individual problem guides
-├── privacy.html                  # Privacy policy + affiliate disclosure
-├── terms.html                    # Terms of service
-├── styles.css                    # All styles (no framework)
-├── app.js                        # Quiz, hero preview, toast notifications, back-to-top
-├── affiliate.js                  # Amazon Associates tag manager
-├── images/                       # All product photos and illustrations
-│   └── favicon.svg               # Brand favicon
-├── robots.txt                    # SEO
-├── sitemap.xml                   # SEO
-└── netlify.toml                  # Netlify deployment config
-```
-
----
-
-## 🚦 Quick Start
+## Start here
 
 ```bash
-# Clone the repo
-git clone https://github.com/ethaneking19-cloud/no-more-everyday-problems.git
+# rebuild every page after editing content
+python build.py
 
-# Open in browser (static site - no build step)
-open index.html
+# preview locally
+python -m http.server 8777 --bind 127.0.0.1
+# then open http://127.0.0.1:8777
 ```
 
-Or serve locally:
-```bash
-npx serve .
-```
+There is no install step and no framework: the output is plain HTML, CSS and
+JavaScript that works on Netlify, Cloudflare Pages/Workers, GitHub Pages or any
+static host.
 
 ---
 
-## 🔗 Affiliate Setup
+## Turn on your affiliate earnings (one line)
 
-All Amazon links use the placeholder tag `YOURID-20`. To add your real Amazon Associates tag:
+All Amazon links are real Amazon search/product links. To attach your Associates
+tag, open **`affiliate.js`** and set:
 
 ```js
-// In browser console, or add to affiliate.js:
-NMEP_Affiliate.setTag("your-tag-20");
+var AMAZON_TAG = "your-tag-20"; // your Amazon Associates tracking ID
 ```
 
-Or set it permanently in `affiliate.js` by changing `DEFAULT_TAG`.
+That is the only place the tag lives. `affiliate.js` adds it to every Amazon link
+on every page at click time, and also sets `rel="sponsored noopener"` (which is
+what Google expects for affiliate links).
+
+Until the tag is set, links still work — they just are not credited to you.
+For a quick test without editing the file, open the browser console and run
+`NMEP_Affiliate.setTag("your-tag-20")`.
 
 ---
 
-## 📧 Newsletter
+## How the site is built
 
-The site uses MailerLite for email capture. Update the MailerLite account ID and form ID in each HTML file to connect your own account.
+```
+content/articles.json   All guide copy: intros, picks, bullets, tips, tables
+build.py                Renders every page from that content
+styles.css              The whole design system (no framework)
+app.js                  Guide search + category filter, footer year
+affiliate.js            Amazon tag + link hygiene
+images/                 Product photos and illustrations
+```
+
+`python build.py` writes `index.html`, the eleven `no-more-*.html` guides,
+`privacy.html`, `terms.html` and `sitemap.xml`. Never hand-edit those generated
+pages — the change will be overwritten on the next build. Edit the JSON (or the
+templates in `build.py`) instead.
+
+### Add a new guide
+
+1. Add an entry to `content/articles.json` (copy an existing guide and change the
+   copy, images, links and table rows). The `slug` becomes the file name.
+2. Add display metadata for that slug to `GUIDES` in `build.py` (category, icon,
+   one-line card description).
+3. Run `python build.py`.
+
+### Change which product a pick links to
+
+Each guide's two main picks point at exact Amazon product pages (`/dp/ASIN`),
+not search results. To swap one, change its ASIN in `LINKS` inside
+`tools/apply_product_links.py`, then run:
+
+```bash
+python tools/apply_product_links.py && python build.py
+```
+
+That rewrites the pick, the "short answer" button, the combo buttons and the
+comparison-table row together, and saves the ASIN on the pick so it is easy to
+recheck later. Optional "more options" items still use Amazon search links.
+
+### Replacing a photo
+
+Drop the new file into `images/` and point the pick's `image` field at it, then
+rebuild. If you overwrite a file under the same name, bump `IMAGE_VERSION` in
+`build.py` first so returning visitors do not keep seeing the old photo from
+their browser cache.
+
+If a path in `content/articles.json` does not match a real file in `images/`,
+the build stops before writing anything and prints the missing paths, so a
+typo cannot ship as a broken image. Paths that live in the code rather than the
+content files — currently `SOCIAL_IMAGE` — are checked in the same pass.
+
+The share card for the home, privacy and terms pages is `images/social_card.jpg`
+(1200×630, set via `SOCIAL_IMAGE` in `build.py`). Replace it with another
+1200×630 JPEG and rebuild if you want different artwork.
+
+`tools/extract_content.py` and `tools/extract_legal.py` are the one-off scripts
+used to migrate the original pages into `content/`; you do not need them day to
+day.
 
 ---
 
-## 📄 License
+## Page structure that does the selling
 
-MIT — use it, modify it, build on it.
+Every guide follows the same order, which is also the order the design is built to
+support:
+
+1. **The short answer** — the single product to buy if you read nothing else.
+2. **Top picks** — two ranked picks with bullets and a buy button.
+3. **Why it keeps happening** — the explanation that builds trust, plus one tip.
+4. **More options** — alternatives for other budgets and situations.
+5. **Comparison table** — side-by-side decision help.
+6. **The two-item combo** — a natural upsell that raises average order value.
+7. **Related guides** — keeps the session going.
+
+A sticky "At a glance" card repeats every pick on desktop, so the buy button is
+never more than a glance away.
 
 ---
 
-## ✨ Author
+## Compliance notes
 
-Built by [@ethaneking19-cloud](https://github.com/ethaneking19-cloud)
+- Every guide carries an inline affiliate disclosure; the footer repeats the
+  Amazon Associates statement site-wide.
+- `privacy.html` covers the Associates disclosure, cookies and the newsletter.
+- Amazon requires the disclosure to be visible before the first affiliate link —
+  it is, directly under each guide's intro.
+
+---
+
+## Deploy
+
+Static output only. Netlify (`netlify.toml` is included) publishes the repo root;
+Cloudflare Pages/Workers does the same. Update the `BASE` constant in `build.py`
+if the domain changes, then rebuild so canonicals, Open Graph URLs and the sitemap
+all stay in sync.
+
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE).

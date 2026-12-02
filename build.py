@@ -1,0 +1,896 @@
+#!/usr/bin/env python3
+"""
+Static site builder for No More Everyday Problems.
+
+    python build.py
+
+Reads content/articles.json and writes every page of the site, so the design
+lives in one place instead of being copy-pasted across 11 HTML files.
+
+To add a guide: add an entry to content/articles.json (or copy an existing one),
+add its display metadata to GUIDES below, then run `python build.py`.
+"""
+
+import html
+import json
+import os
+import re
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+BASE = "https://no-more-everyday-problems.judson-rec.workers.dev"
+UPDATED = "November 2026"
+MAILERLITE_FORM = "0HCgMH"
+# Bump when styles.css or the scripts change, so returning visitors get the new
+# files instead of a year-old immutable cache.
+ASSET_VERSION = "3"
+# Bump when a photo is replaced in place, so browsers fetch the new file instead
+# of reusing the old one from cache.
+IMAGE_VERSION = "6"
+
+# 1200x630 social preview for the pages that have no cover photo of their own.
+SOCIAL_IMAGE = "images/social_card.jpg"
+MAILERLITE_LOADER = """<script>
+    (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+    .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+    n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+    (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+    ml('account', '2531427');
+    </script>"""
+
+CATEGORIES = {
+    "home": {"label": "Home & Living", "short": "Home"},
+    "tech": {"label": "Tech & Devices", "short": "Tech"},
+    "car": {"label": "Car & Travel", "short": "Car"},
+}
+
+# Display metadata per guide (the long-form content lives in articles.json).
+GUIDES = {
+    "no-more-lost-keys": dict(
+        category="home",
+        icon="&#128273;",
+        card="Trackers and one visible drop zone, so your keys stop disappearing.",
+    ),
+    "no-more-clutter": dict(
+        category="home",
+        icon="&#128230;",
+        card="Clear bins and drawer dividers that keep surfaces clear for good.",
+    ),
+    "no-more-dead-phone": dict(
+        category="tech",
+        icon="&#128241;",
+        card="Power banks and fast chargers so a dead battery never ends your day.",
+    ),
+    "no-more-tangled-cables": dict(
+        category="tech",
+        icon="&#128268;",
+        card="Clips, ties, and a management box for a desk with zero wire chaos.",
+    ),
+    "no-more-slow-wifi": dict(
+        category="tech",
+        icon="&#128246;",
+        card="Mesh systems and placement fixes that finally kill the dead zones.",
+    ),
+    "no-more-pet-hair": dict(
+        category="home",
+        icon="&#128021;",
+        card="Reusable rollers and grooming tools that lift fur off furniture fast.",
+    ),
+    "no-more-messy-car": dict(
+        category="car",
+        icon="&#128663;",
+        card="Trash cans, gap fillers, and organizers for a car that stays clean.",
+    ),
+    "no-more-wrinkled-clothes": dict(
+        category="home",
+        icon="&#128084;",
+        card="A handheld steamer and a spray that replace the ironing board.",
+    ),
+    "no-more-snoozing-alarms": dict(
+        category="tech",
+        icon="&#9200;",
+        card="Sunrise clocks and runaway alarms that end the snooze habit.",
+    ),
+    "no-more-smelly-shoes": dict(
+        category="home",
+        icon="&#128095;",
+        card="Charcoal bags and a dryer that remove shoe odor instead of hiding it.",
+    ),
+    "no-more-stained-shirts": dict(
+        category="home",
+        icon="&#128085;",
+        card="Enzyme sprays and a spot pen for the stains you notice too late.",
+    ),
+}
+
+# Homepage "top picks" strip: (slug, pick index, why it is featured)
+FEATURED_PICKS = [
+    ("no-more-pet-hair", 0, "Best weekend reset"),
+    ("no-more-dead-phone", 0, "Most useful every day"),
+    ("no-more-slow-wifi", 0, "Biggest home upgrade"),
+    ("no-more-wrinkled-clothes", 0, "Fastest morning win"),
+]
+
+TEXT_FIXES = {
+    # small copy repairs found while migrating the old pages
+    "The best combination for a organized space": "The best combination for an organized space",
+}
+
+IMAGE_LOOKUP = {}
+ARTICLES = {}
+LEGAL = {}
+
+
+def esc(value):
+    return html.escape(str(value or ""), quote=True)
+
+
+def fix_case(path):
+    """Return a versioned web path for an image, matching the real filename case."""
+    if not path:
+        return path
+    name = os.path.basename(path)
+    real = IMAGE_LOOKUP.get(name.lower())
+    if not real:
+        raise SystemExit(f"Build stopped: missing image: {path}")
+    return f"images/{real}?v={IMAGE_VERSION}"
+
+
+def clean_copy(text):
+    text = TEXT_FIXES.get(text, text or "")
+    # stray spaces left behind where the old pages wrapped inline tags
+    return re.sub(r"\s+([.,;:!?])", r"\1", text)
+
+
+def pretty(text):
+    """Turn a slug into a readable label."""
+    return text
+
+
+# --------------------------------------------------------------------------
+# Shared chrome
+# --------------------------------------------------------------------------
+
+BRAND_MARK = """<span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+          </span>"""
+
+
+def header(active=""):
+    chips = [
+        ("All fixes", "index.html#guides", "all"),
+        ("Home & Living", "index.html?cat=home#guides", "home"),
+        ("Tech & Devices", "index.html?cat=tech#guides", "tech"),
+        ("Car & Travel", "index.html?cat=car#guides", "car"),
+    ]
+    nav = "".join(
+        f'<a class="nav-link{" is-current" if key == active else ""}" href="{href}">{esc(label)}</a>'
+        for label, href, key in chips
+    )
+    return f"""<a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">
+          {BRAND_MARK}
+          <span class="brand-text">
+            <span class="brand-name">No More</span>
+            <span class="brand-tag">Everyday Problems</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">{nav}</nav>
+        <a class="btn btn-primary btn-sm nav-cta" href="no-more-lost-keys.html">Start here</a>
+      </div>
+    </header>"""
+
+
+def footer():
+    guide_links = "".join(
+        f'<a class="footer-link" href="{slug}.html">{esc(short_title(ARTICLES[slug]["title"]))}</a>'
+        for slug in GUIDES
+    )
+    return f"""<footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            {BRAND_MARK}
+            <span class="brand-text">
+              <span class="brand-name">No More</span>
+              <span class="brand-tag">Everyday Problems</span>
+            </span>
+          </a>
+          <p class="footer-note">
+            One small product, one clear explanation, one less everyday problem.
+            Every guide is written to be read in under five minutes.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-title">Guides</h2>
+          {guide_links}
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-title">Site</h2>
+          <a class="footer-link" href="index.html">Home</a>
+          <a class="footer-link" href="index.html#how">How this site works</a>
+          <a class="footer-link" href="privacy.html">Privacy &amp; disclosure</a>
+          <a class="footer-link" href="terms.html">Terms of use</a>
+        </div>
+      </div>
+      <div class="container footer-legal">
+        <p class="disclosure-line">
+          <strong>Affiliate disclosure:</strong> As an Amazon Associate, No More Everyday
+          Problems earns from qualifying purchases. Links on this site may be affiliate
+          links, which never change the price you pay.
+        </p>
+        <p class="footer-copy">&copy; <span data-year></span> No More Everyday Problems.</p>
+      </div>
+    </footer>"""
+
+
+def head(title, description, canonical, og_image, jsonld=None):
+    return f"""<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{esc(title)}</title>
+    <meta name="description" content="{esc(description)}" />
+    <link rel="canonical" href="{BASE}{canonical}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="No More Everyday Problems" />
+    <meta property="og:title" content="{esc(title)}" />
+    <meta property="og:description" content="{esc(description)}" />
+    <meta property="og:url" content="{BASE}{canonical}" />
+    <meta property="og:image" content="{BASE}/{fix_case(og_image)}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0d1626" />
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v={ASSET_VERSION}" />
+{jsonld or ""}  </head>"""
+
+
+def page(title, description, canonical, og_image, body, jsonld=None, active=""):
+    return f"""<!DOCTYPE html>
+<html lang="en">
+  {head(title, description, canonical, og_image, jsonld)}
+  <body>
+    {header(active)}
+    <main id="main">
+{body}
+    </main>
+    {footer()}
+    {MAILERLITE_LOADER if 'ml-embedded' in body else ''}
+    <script src="affiliate.js?v={ASSET_VERSION}"></script>
+    <script src="app.js?v={ASSET_VERSION}"></script>
+  </body>
+</html>
+"""
+
+
+def short_title(title):
+    return title.split(":")[0].strip()
+
+
+def amazon_btn(href, label="View on Amazon", extra=""):
+    return f'''<a class="btn btn-amazon" href="{esc(href)}" target="_blank" rel="sponsored noopener">{label}
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                </a>{extra}'''
+
+
+# --------------------------------------------------------------------------
+# Homepage
+# --------------------------------------------------------------------------
+
+def guide_card(slug, data, meta, delay=0):
+    cat = CATEGORIES[meta["category"]]
+    return f"""<article class="guide-card" data-category="{meta['category']}" data-search="{esc((short_title(data['title']) + ' ' + meta['card'] + ' ' + cat['label']).lower())}">
+              <a class="guide-media" href="{slug}.html" tabindex="-1" aria-hidden="true">
+                <img src="{esc(fix_case(data['cover_image']))}" alt="" loading="lazy" width="640" height="400" />
+              </a>
+              <div class="guide-body">
+                <span class="guide-tag tag-{meta['category']}"><span class="guide-icon">{meta['icon']}</span> {cat['label']}</span>
+                <h3 class="guide-title"><a href="{slug}.html">{esc(short_title(data['title']))}</a></h3>
+                <p class="guide-desc">{esc(meta['card'])}</p>
+                <a class="guide-more" href="{slug}.html">See the picks
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </div>
+            </article>"""
+
+
+def feature_card(slug, data, meta):
+    pick = data["picks"][0]
+    return f"""<aside class="hero-card" aria-labelledby="hero-card-title">
+              <div class="hero-card-media">
+                <img src="{esc(fix_case(pick['image']))}" alt="{esc(pick['alt'])}" width="640" height="420" />
+              </div>
+              <div class="hero-card-body">
+                <span class="hero-card-label">Start with this one</span>
+                <h2 class="hero-card-title" id="hero-card-title">{esc(pick['name'])}</h2>
+                <p class="hero-card-desc">{esc(pick['desc'])}</p>
+                <div class="hero-card-actions">
+                  {amazon_btn(pick['link'], "Check the price")}
+                  <a class="text-link" href="{slug}.html">Read the guide</a>
+                </div>
+              </div>
+            </aside>"""
+
+
+def pick_strip(articles):
+    out = []
+    for slug, index, reason in FEATURED_PICKS:
+        data = articles[slug]
+        pick = data["picks"][index]
+        meta = GUIDES[slug]
+        out.append(f"""<article class="pick-mini">
+              <a class="pick-mini-media" href="{slug}.html" tabindex="-1" aria-hidden="true">
+                <img src="{esc(fix_case(pick['image']))}" alt="" loading="lazy" width="320" height="240" />
+              </a>
+              <div class="pick-mini-body">
+                <span class="pick-mini-label">{reason}</span>
+                <h3 class="pick-mini-name">{esc(pick['name'])}</h3>
+                <a class="pick-mini-guide" href="{slug}.html">{esc(short_title(data['title']))}</a>
+                <a class="btn btn-amazon btn-block btn-sm" href="{esc(pick['link'])}" target="_blank" rel="sponsored noopener">View on Amazon</a>
+              </div>
+            </article>""")
+    return "\n            ".join(out)
+
+
+def build_home(articles):
+    cards = "\n            ".join(guide_card(slug, articles[slug], meta) for slug, meta in GUIDES.items())
+    hero = feature_card("no-more-lost-keys", articles["no-more-lost-keys"], GUIDES["no-more-lost-keys"])
+    total_picks = sum(len(a["picks"]) + len(a["more"]) for a in articles.values())
+
+    body = f"""      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">11 guides &middot; {total_picks} hand-picked products</span>
+            <h1>Everyday problems, solved with one good purchase.</h1>
+            <p class="lead">
+              No endless research and no 40-item shopping lists. Each guide explains why the
+              problem keeps happening, then names the few products that actually fix it &mdash;
+              with a direct link to Amazon when you are ready.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#guides">Browse all guides</a>
+              <a class="btn btn-secondary" href="no-more-lost-keys.html">Start with lost keys</a>
+            </div>
+            <ul class="hero-badges">
+              <li><span class="tick" aria-hidden="true">&#10003;</span> One clear pick per problem</li>
+              <li><span class="tick" aria-hidden="true">&#10003;</span> Budget alternatives included</li>
+              <li><span class="tick" aria-hidden="true">&#10003;</span> No paid placements</li>
+            </ul>
+          </div>
+          {hero}
+        </div>
+      </section>
+
+      <section class="section" id="guides">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">The library</span>
+              <h2>Pick the problem you want gone today.</h2>
+            </div>
+            <p class="section-sub">
+              Every guide follows the same structure: the short answer, the products worth
+              buying, and what to skip.
+            </p>
+          </div>
+
+          <div class="filter-bar">
+            <label class="search-field">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <span class="visually-hidden">Search guides</span>
+              <input type="search" placeholder="Search a problem (keys, wifi, pet hair&hellip;)" data-guide-search />
+            </label>
+            <div class="filter-chips" role="group" aria-label="Filter by category">
+              <button class="chip-btn is-active" type="button" data-filter="all">All fixes</button>
+              <button class="chip-btn" type="button" data-filter="home">Home &amp; Living</button>
+              <button class="chip-btn" type="button" data-filter="tech">Tech &amp; Devices</button>
+              <button class="chip-btn" type="button" data-filter="car">Car &amp; Travel</button>
+            </div>
+          </div>
+
+          <div class="guide-grid" data-guide-grid>
+            {cards}
+          </div>
+          <p class="no-results" data-no-results hidden>No guides match that search yet. Try &ldquo;keys&rdquo;, &ldquo;wifi&rdquo;, or &ldquo;clothes&rdquo;.</p>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="how">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">How this site works</span>
+              <h2>Short guides, useful products, zero fluff.</h2>
+            </div>
+          </div>
+          <ol class="steps-grid">
+            <li class="step">
+              <span class="step-num">1</span>
+              <h3>Name the real problem</h3>
+              <p>Each guide starts with the thing that actually keeps happening &mdash; the pile of cables, the dead zone upstairs, the keys you cannot find.</p>
+            </li>
+            <li class="step">
+              <span class="step-num">2</span>
+              <h3>Show the two best fixes</h3>
+              <p>Two picks, explained in plain language, plus cheaper or more specialised options if your situation is different.</p>
+            </li>
+            <li class="step">
+              <span class="step-num">3</span>
+              <h3>Send you somewhere useful</h3>
+              <p>When a pick fits, the button takes you straight to Amazon so you can check the current price and reviews yourself.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Quick shortcuts</span>
+              <h2>Four picks worth starting with.</h2>
+            </div>
+            <p class="section-sub">A shortcut if you already know roughly what you need.</p>
+          </div>
+          <div class="picks-strip">
+            {pick_strip(articles)}
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="newsletter">
+        <div class="container">
+          <div class="newsletter">
+            <div class="newsletter-copy">
+              <span class="eyebrow">One email a week</span>
+              <h2>One fix, one pick, one less annoyance.</h2>
+              <p>Get a single practical idea every week. No roundups, no spam, unsubscribe whenever.</p>
+            </div>
+            <div class="newsletter-form">
+              <div class="ml-embedded" data-form="{MAILERLITE_FORM}"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+"""
+    jsonld = """    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "No More Everyday Problems",
+      "url": "BASE/",
+      "description": "Practical product guides for the small everyday annoyances that should be easier to fix."
+    }
+    </script>
+""".replace("BASE", BASE)
+
+    return page(
+        "No More Everyday Problems | Practical fixes for everyday annoyances",
+        "Eleven short guides to everyday problems, with the specific Amazon products that fix them: lost keys, weak WiFi, pet hair, messy cars, wrinkled clothes and more.",
+        "/",
+        SOCIAL_IMAGE,
+        body,
+        jsonld,
+        active="all",
+    )
+
+
+# --------------------------------------------------------------------------
+# Guide pages
+# --------------------------------------------------------------------------
+
+def pick_row(pick, number, total):
+    bullets = "".join(f"<li>{esc(b)}</li>" for b in pick["bullets"])
+    return f"""<article class="pick-row">
+              <div class="pick-media">
+                <img src="{esc(fix_case(pick['image']))}" alt="{esc(pick['alt'])}" loading="lazy" width="420" height="320" />
+              </div>
+              <div class="pick-body">
+                <div class="pick-kicker">
+                  <span class="rank">#{number}</span>
+                  <span class="rank-label">{esc(pick['rank'] or 'Also worth it')}</span>
+                </div>
+                <h3 class="pick-name">{esc(pick['name'])}</h3>
+                <p class="pick-desc">{esc(pick['desc'])}</p>
+                <ul class="pick-bullets">{bullets}</ul>
+                <div class="pick-actions">
+                  {amazon_btn(pick['link'])}
+                  <span class="price-note">Price and availability on Amazon</span>
+                </div>
+              </div>
+            </article>"""
+
+
+def option_card(item):
+    return f"""<article class="option-card">
+              <div class="option-media">
+                <img src="{esc(fix_case(item['image']))}" alt="{esc(item['alt'])}" loading="lazy" width="240" height="200" />
+              </div>
+              <h3 class="option-name">{esc(item['name'])}</h3>
+              <p class="option-desc">{esc(item['desc'])}</p>
+              <a class="text-link" href="{esc(item['link'])}" target="_blank" rel="sponsored noopener">View on Amazon
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              </a>
+            </article>"""
+
+
+def aside_pick(number, item):
+    return f"""<li class="aside-pick">
+                  <span class="aside-num">{number}</span>
+                  <a href="{esc(item['link'])}" target="_blank" rel="sponsored noopener">
+                    <span class="aside-name">{esc(item['name'])}</span>
+                    <span class="aside-meta">{esc(item['rank'] or 'Alternative')}</span>
+                  </a>
+                </li>"""
+
+
+def related_cards(slug, articles):
+    meta = GUIDES[slug]
+    options = [
+        (s, m) for s, m in GUIDES.items() if s != slug and m["category"] == meta["category"]
+    ]
+    options += [(s, m) for s, m in GUIDES.items() if s != slug and m["category"] != meta["category"]]
+    cards = []
+    for other, other_meta in options[:3]:
+        data = articles[other]
+        cards.append(f"""<a class="related-card" href="{other}.html">
+                <span class="related-media"><img src="{esc(fix_case(data['cover_image']))}" alt="" loading="lazy" width="400" height="240" /></span>
+                <span class="related-body">
+                  <span class="guide-tag tag-{other_meta['category']}">{CATEGORIES[other_meta['category']]['label']}</span>
+                  <strong>{esc(short_title(data['title']))}</strong>
+                  <span class="related-desc">{esc(other_meta['card'])}</span>
+                </span>
+              </a>""")
+    return "\n              ".join(cards)
+
+
+def build_guide(slug, data, articles):
+    meta = GUIDES[slug]
+    cat = CATEGORIES[meta["category"]]
+    title = short_title(data["title"])
+    chips = "".join(f'<span class="meta-chip">{esc(c)}</span>' for c in data["chips"][:3])
+
+    rows = []
+    for row in data["table_rows"]:
+        if row["name"].lower() == "product":
+            continue
+        cells = "".join(f"<td>{esc(c)}</td>" for c in row["cells"])
+        name = (
+            f'<a href="{esc(row["link"])}" target="_blank" rel="sponsored noopener">{esc(row["name"])}</a>'
+            if row["link"]
+            else esc(row["name"])
+        )
+        rows.append(f"<tr><th scope=\"row\">{name}</th>{cells}</tr>")
+    table = "\n                  ".join(rows)
+
+    all_picks = data["picks"] + data["more"]
+    aside = "\n                  ".join(
+        aside_pick(i + 1, p) for i, p in enumerate(all_picks)
+    )
+
+    combo_buttons = "".join(
+        f'<a class="btn btn-secondary btn-sm" href="{esc(l["link"])}" target="_blank" rel="sponsored noopener">{esc(l["label"])}</a>'
+        for l in data["rec_links"]
+    )
+
+    body = f"""      <div class="container article-shell">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="index.html?cat={meta['category']}#guides">{cat['label']}</a>
+          <span aria-hidden="true">/</span>
+          <span>{esc(data['problem'] or title)}</span>
+        </nav>
+
+        <header class="article-head">
+          <span class="guide-tag tag-{meta['category']}"><span class="guide-icon">{meta['icon']}</span> {esc(data['eyebrow'] or cat['label'])}</span>
+          <h1>{esc(data['h1'])}</h1>
+          <p class="lead">{esc(clean_copy(data['lead']))}</p>
+          <div class="article-meta">
+            <span>By the No More team</span>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span>Updated {UPDATED}</span>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span>{len(all_picks)} picks</span>
+          </div>
+          <div class="meta-chips">{chips}</div>
+          <p class="inline-disclosure">
+            <strong>Affiliate note:</strong> we may earn a commission from links on this page.
+            It never changes what you pay, and it does not decide our picks.
+          </p>
+        </header>
+
+        <div class="article-layout">
+          <div class="article-body">
+            <section class="short-answer" aria-labelledby="short-answer-title">
+              <div class="sa-media">
+                <img src="{esc(fix_case(data['picks'][0]['image']))}" alt="{esc(data['picks'][0]['alt'])}" loading="lazy" width="360" height="300" />
+              </div>
+              <div class="sa-body">
+                <span class="sa-label" id="short-answer-title">The short answer</span>
+                <h2>{esc(clean_copy(data['start_h2']))}</h2>
+                <p>{clean_copy(data['start_copy'])}</p>
+                <div class="sa-actions">
+                  {amazon_btn(data['start_link'], "Check the price")}
+                  <a class="text-link" href="#compare">Compare all options</a>
+                </div>
+              </div>
+            </section>
+
+            <section class="article-block" id="picks">
+              <div class="block-head">
+                <span class="eyebrow">Top picks</span>
+                <h2>The two products that fix this fastest</h2>
+              </div>
+              {pick_row(data['picks'][0], 1, 2)}
+              {pick_row(data['picks'][1], 2, 2) if len(data['picks']) > 1 else ''}
+            </section>
+
+            <section class="article-block" id="why">
+              <div class="block-head">
+                <span class="eyebrow">Why it keeps happening</span>
+                <h2>{esc(data['why_h2'])}</h2>
+              </div>
+              <p class="prose">{clean_copy(data['why_copy'])}</p>
+              <aside class="callout">
+                <h3>{esc(data['tip_title'])}</h3>
+                <p>{esc(clean_copy(data['tip_copy']))}</p>
+              </aside>
+            </section>
+
+            <section class="article-block" id="options">
+              <div class="block-head">
+                <span class="eyebrow">More options</span>
+                <h2>Different budgets, different situations</h2>
+              </div>
+              <div class="options-grid">
+              {"".join(option_card(m) for m in data['more'])}
+              </div>
+            </section>
+
+            <section class="article-block" id="compare">
+              <div class="block-head">
+                <span class="eyebrow">Side by side</span>
+                <h2>Which one is right for you?</h2>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th scope="col">Product</th><th scope="col">Best for</th><th scope="col">What it helps with</th><th scope="col">Why people like it</th></tr>
+                  </thead>
+                  <tbody>
+                  {table}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="combo" id="combo">
+              <span class="eyebrow">If you buy two things</span>
+              <h2>{esc(clean_copy(data['rec_h2']))}</h2>
+              <p>{esc(clean_copy(data['rec_copy']))}</p>
+              <div class="combo-actions">{combo_buttons}</div>
+            </section>
+
+            <section class="article-block" id="related">
+              <div class="block-head">
+                <span class="eyebrow">Keep going</span>
+                <h2>Other problems worth fixing</h2>
+              </div>
+              <div class="related-grid">
+              {related_cards(slug, articles)}
+              </div>
+            </section>
+
+            <section class="newsletter newsletter-inline" id="newsletter">
+              <div class="newsletter-copy">
+                <h2>One fix, one pick, once a week.</h2>
+                <p>Get the next guide before it goes anywhere else.</p>
+              </div>
+              <div class="newsletter-form">
+                <div class="ml-embedded" data-form="{MAILERLITE_FORM}"></div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="article-side" aria-label="Guide shortcuts">
+            <div class="side-card">
+              <h2 class="side-title">At a glance</h2>
+              <ol class="aside-list">
+                  {aside}
+              </ol>
+              <a class="btn btn-primary btn-block btn-sm" href="#compare">Compare all picks</a>
+              <p class="side-note">Prices change often &mdash; Amazon always shows the current one.</p>
+            </div>
+            <div class="side-card side-toc">
+              <h2 class="side-title">In this guide</h2>
+              <a href="#picks">Top picks</a>
+              <a href="#why">Why it happens</a>
+              <a href="#options">More options</a>
+              <a href="#compare">Comparison table</a>
+              <a href="#combo">The two-item combo</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+"""
+
+    jsonld = f"""    <script type="application/ld+json">
+    {{
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": {json.dumps(data['h1'])},
+      "description": {json.dumps(data['description'])},
+      "image": "{BASE}/{fix_case(data['cover_image'])}",
+      "author": {{ "@type": "Organization", "name": "No More Everyday Problems" }},
+      "publisher": {{ "@type": "Organization", "name": "No More Everyday Problems" }},
+      "mainEntityOfPage": "{BASE}/{slug}.html"
+    }}
+    </script>
+"""
+
+    return page(
+        f"{title} | No More Everyday Problems",
+        data["description"],
+        f"/{slug}.html",
+        data["cover_image"],
+        body,
+        jsonld,
+        active=meta["category"],
+    )
+
+
+# --------------------------------------------------------------------------
+# Legal pages (content is preserved from the existing files)
+# --------------------------------------------------------------------------
+
+def build_legal(key, filename, title, description):
+    data = LEGAL[key]
+    eyebrow = data["eyebrow"]
+    heading = data["heading"]
+    intro = data["intro"]
+    kept = "\n".join(
+        f'<section class="legal-block">{section}</section>' for section in data["sections"]
+    )
+
+    body = f"""      <div class="container article-shell legal-shell">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span aria-hidden="true">/</span><span>{esc(heading)}</span>
+        </nav>
+        <header class="article-head">
+          <span class="eyebrow">{esc(eyebrow)}</span>
+          <h1>{esc(heading)}</h1>
+          <p class="lead">{esc(intro)}</p>
+        </header>
+        <div class="prose legal-body">
+{kept}
+        </div>
+      </div>
+"""
+    with open(os.path.join(ROOT, filename), "w", encoding="utf-8") as fh:
+        fh.write(
+            page(
+                f"{title} | No More Everyday Problems",
+                description,
+                f"/{filename.replace('.html', '')}",
+                SOCIAL_IMAGE,
+                body,
+            )
+        )
+    print(f"  wrote {filename}")
+
+
+# --------------------------------------------------------------------------
+# Sitemap
+# --------------------------------------------------------------------------
+
+def build_sitemap(articles):
+    urls = [("/", "1.0", "weekly")] + [
+        (f"/{slug}.html", "0.8", "monthly") for slug in GUIDES
+    ] + [("/privacy", "0.3", "yearly"), ("/terms", "0.3", "yearly")]
+    entries = "\n".join(
+        f"""  <url>
+    <loc>{BASE}{path}</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>{freq}</changefreq>
+    <priority>{prio}</priority>
+  </url>"""
+        for path, prio, freq in urls
+    )
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as fh:
+        fh.write(
+            f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{entries}
+</urlset>
+"""
+        )
+    print("  wrote sitemap.xml")
+
+
+def image_paths(node):
+    """Yield every image path referenced anywhere in the content tree."""
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key in ("image", "cover_image") and isinstance(value, str):
+                yield value
+            else:
+                yield from image_paths(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from image_paths(value)
+
+
+def check_images(content, extra=()):
+    """Stop the build before writing anything if a referenced photo is missing.
+
+    `extra` covers paths that are not stored in the content files, such as the
+    social preview the legal pages use.
+    """
+    refs = set(image_paths(content)) | {path for path in extra if path}
+    missing = sorted({
+        path for path in refs
+        if os.path.basename(path).lower() not in IMAGE_LOOKUP
+    })
+    if missing:
+        raise SystemExit(
+            "Build stopped: these images are referenced but not in images/:\n  "
+            + "\n  ".join(missing)
+            + "\nPoint each reference at a real file, or add the missing image."
+        )
+
+
+def main():
+    global IMAGE_LOOKUP, ARTICLES, LEGAL
+    IMAGE_LOOKUP = {f.lower(): f for f in os.listdir(os.path.join(ROOT, "images"))}
+    with open(os.path.join(ROOT, "content", "legal.json"), "r", encoding="utf-8") as fh:
+        LEGAL = json.load(fh)
+
+    with open(os.path.join(ROOT, "content", "articles.json"), "r", encoding="utf-8") as fh:
+        raw = json.load(fh)
+    articles = {a["slug"]: a for a in raw}
+    ARTICLES = articles
+
+    missing = [s for s in GUIDES if s not in articles]
+    if missing:
+        raise SystemExit(f"No content for: {missing}")
+
+    # a wrong or missing filename should stop the build, not ship a dead <img>
+    check_images([articles, LEGAL], extra=[SOCIAL_IMAGE])
+
+    # repair small extraction artifacts before rendering
+    for a in articles.values():
+        a["problem"] = re.sub(r"^.*/\s*", "", a["problem"] or "").strip()
+        a["table_rows"] = [r for r in a["table_rows"] if r["name"].lower() != "product"]
+
+    with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as fh:
+        fh.write(build_home(articles))
+    print("  wrote index.html")
+
+    for slug in GUIDES:
+        with open(os.path.join(ROOT, f"{slug}.html"), "w", encoding="utf-8") as fh:
+            fh.write(build_guide(slug, articles[slug], articles))
+        print(f"  wrote {slug}.html")
+
+    build_legal(
+        "privacy",
+        "privacy.html",
+        "Privacy Policy & Affiliate Disclosure",
+        "Privacy policy and Amazon affiliate disclosure for No More Everyday Problems.",
+    )
+    build_legal(
+        "terms",
+        "terms.html",
+        "Terms of Use",
+        "Terms of use for No More Everyday Problems.",
+    )
+    build_sitemap(articles)
+    print("\nBuild complete.")
+
+
+if __name__ == "__main__":
+    main()
