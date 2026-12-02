@@ -22,7 +22,7 @@ UPDATED = "November 2026"
 MAILERLITE_FORM = "0HCgMH"
 # Bump when styles.css or the scripts change, so returning visitors get the new
 # files instead of a year-old immutable cache.
-ASSET_VERSION = "3"
+ASSET_VERSION = "4"
 # Bump when a photo is replaced in place, so browsers fetch the new file instead
 # of reusing the old one from cache.
 IMAGE_VERSION = "6"
@@ -99,6 +99,36 @@ GUIDES = {
         category="home",
         icon="&#128085;",
         card="Enzyme sprays and a spot pen for the stains you notice too late.",
+    ),
+    "no-more-dead-car": dict(
+        category="car",
+        icon="&#128267;",
+        card="A jump starter and an inflator that live in the boot.",
+    ),
+    "no-more-cold-drafts": dict(
+        category="home",
+        icon="&#10052;",
+        card="Seal the door gap and the window glass, and the room stays warm.",
+    ),
+    "no-more-smelly-fridge": dict(
+        category="home",
+        icon="&#129482;",
+        card="A catalytic deodorizer and airtight containers stop fridge smell.",
+    ),
+    "no-more-clogged-drain": dict(
+        category="home",
+        icon="&#128167;",
+        card="Catch hair at the drain and clear the clog without chemicals.",
+    ),
+    "no-more-light-sleep": dict(
+        category="home",
+        icon="&#128719;",
+        card="Blackout curtains and white noise remove the two wake-up triggers.",
+    ),
+    "no-more-shoe-pile": dict(
+        category="home",
+        icon="&#129406;",
+        card="A rack for the daily pairs and a tray for the wet ones.",
     ),
 }
 
@@ -344,7 +374,7 @@ def build_home(articles):
     body = f"""      <section class="hero">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <span class="eyebrow">11 guides &middot; {total_picks} hand-picked products</span>
+            <span class="eyebrow">{len(GUIDES)} guides &middot; {total_picks} hand-picked products</span>
             <h1>Everyday problems, solved with one good purchase.</h1>
             <p class="lead">
               No endless research and no 40-item shopping lists. Each guide explains why the

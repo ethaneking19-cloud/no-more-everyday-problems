@@ -2,7 +2,7 @@
 
 **Short, honest product guides for the everyday annoyances that should be easier to fix.**
 
-A static Amazon Associates site: eleven guides, each with a clear recommendation,
+A static Amazon Associates site: seventeen guides, each with a clear recommendation,
 two top picks, cheaper alternatives, a comparison table, and direct Amazon links.
 
 ---
@@ -54,7 +54,7 @@ affiliate.js            Amazon tag + link hygiene
 images/                 Product photos and illustrations
 ```
 
-`python build.py` writes `index.html`, the eleven `no-more-*.html` guides,
+`python build.py` writes `index.html`, the `no-more-*.html` guide pages,
 `privacy.html`, `terms.html` and `sitemap.xml`. Never hand-edit those generated
 pages — the change will be overwritten on the next build. Edit the JSON (or the
 templates in `build.py`) instead.

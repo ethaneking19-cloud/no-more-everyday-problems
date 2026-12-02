@@ -1,1707 +1,2385 @@
 [
-  {
-    "slug": "no-more-clutter",
-    "problem": "a> / Clutter",
-    "eyebrow": "A calmer home system",
-    "h1": "No More Clutter: 5 Smart Fixes That Keep Surfaces Clear",
-    "title": "No More Clutter",
-    "description": "Practical ways to stop home clutter, including storage bins, drawer dividers, and clear organizing systems that keep surfaces clear.",
-    "lead": "Clutter piles up when items don't have an obvious home. The fix is transparent bins, drawer dividers, and clear containers that make putting things away completely effortless.",
-    "chips": [
-      "High Impact",
-      "Visible Before & After",
-      "Easy to Maintain"
+ {
+  "slug": "no-more-clutter",
+  "problem": "a> / Clutter",
+  "eyebrow": "A calmer home system",
+  "h1": "No More Clutter: 5 Smart Fixes That Keep Surfaces Clear",
+  "title": "No More Clutter",
+  "description": "Practical ways to stop home clutter, including storage bins, drawer dividers, and clear organizing systems that keep surfaces clear.",
+  "lead": "Clutter piles up when items don't have an obvious home. The fix is transparent bins, drawer dividers, and clear containers that make putting things away completely effortless.",
+  "chips": [
+   "High Impact",
+   "Visible Before & After",
+   "Easy to Maintain"
+  ],
+  "cover_image": "images/NoMoreClutterHomeImage.jpg",
+  "cover_alt": "Organized closet and storage bins",
+  "start_h2": "If you only try one thing, make it clear storage bins.",
+  "start_copy": "The fastest fix for pantry and closet clutter is Clear Plastic Storage Bins . Seeing what is inside prevents duplicate buying and keeps shelves neat.",
+  "start_link": "https://www.amazon.com/dp/B0BC8VSWC7",
+  "picks": [
+   {
+    "rank": "Best overall fix",
+    "name": "Clear Plastic Storage Bins 6-Pack",
+    "image": "images/StorageBins.jpg",
+    "alt": "Clear plastic storage bins",
+    "desc": "Best for pantries, closets, and under-sink cabinets where visual clarity keeps items organized.",
+    "bullets": [
+     "Transparent durable plastic",
+     "Built-in carry handles",
+     "Stackable design"
     ],
-    "cover_image": "images/NoMoreClutterHomeImage.jpg",
-    "cover_alt": "Organized closet and storage bins",
-    "start_h2": "If you only try one thing, make it clear storage bins.",
-    "start_copy": "The fastest fix for pantry and closet clutter is Clear Plastic Storage Bins . Seeing what is inside prevents duplicate buying and keeps shelves neat.",
-    "start_link": "https://www.amazon.com/dp/B0BC8VSWC7",
-    "picks": [
-      {
-        "rank": "Best overall fix",
-        "name": "Clear Plastic Storage Bins 6-Pack",
-        "image": "images/StorageBins.jpg",
-        "alt": "Clear plastic storage bins",
-        "desc": "Best for pantries, closets, and under-sink cabinets where visual clarity keeps items organized.",
-        "bullets": [
-          "Transparent durable plastic",
-          "Built-in carry handles",
-          "Stackable design"
-        ],
-        "link": "https://www.amazon.com/dp/B0BC8VSWC7",
-        "asin": "B0BC8VSWC7"
-      },
-      {
-        "rank": "Best for drawers",
-        "name": "Expandable Bamboo Drawer Dividers",
-        "image": "images/DrawerDividers.jpg",
-        "alt": "Bamboo drawer dividers organizing cutlery in a drawer",
-        "desc": "Turns messy junk drawers and clothing drawers into neat, separated slots instantly.",
-        "bullets": [
-          "Spring-loaded tension fit",
-          "No tools required for setup",
-          "Fits standard kitchen & dresser drawers"
-        ],
-        "link": "https://www.amazon.com/dp/B08BFHBR6M",
-        "asin": "B08BFHBR6M"
-      }
+    "link": "https://www.amazon.com/dp/B0BC8VSWC7",
+    "asin": "B0BC8VSWC7"
+   },
+   {
+    "rank": "Best for drawers",
+    "name": "Expandable Bamboo Drawer Dividers",
+    "image": "images/DrawerDividers.jpg",
+    "alt": "Bamboo drawer dividers organizing cutlery in a drawer",
+    "desc": "Turns messy junk drawers and clothing drawers into neat, separated slots instantly.",
+    "bullets": [
+     "Spring-loaded tension fit",
+     "No tools required for setup",
+     "Fits standard kitchen & dresser drawers"
     ],
-    "why_h2": "Clutter happens when items lack dedicated drop zones.",
-    "why_copy": "Surfaces collect mail, keys, and receipts because taking them to another room takes extra effort. Setting up shallow open bins on counters gives every item an immediate target.",
-    "tip_title": "The 1-In, 1-Out Rule",
-    "tip_copy": "Storage products create order, but keeping a flat surface clear requires a simple boundary: whenever you buy a new item, donate or recycle an older one.",
-    "more": [
-      {
-        "rank": "",
-        "name": "Entryway Drop Basket Set",
-        "image": "images/EntrywayBaskets.jpg",
-        "alt": "Entryway drop basket set",
-        "desc": "A stylish basket pair for mail, sunglasses, and chargers right by the front door.",
-        "bullets": [
-          "Woven natural texture",
-          "Keeps entry counters clear",
-          "Compact footprint"
-        ],
-        "link": "https://www.amazon.com/s?k=entryway+basket+set"
-      },
-      {
-        "rank": "",
-        "name": "Bluetooth Handheld Label Maker",
-        "image": "images/LabelMaker.jpg",
-        "alt": "Bluetooth handheld label maker",
-        "desc": "Print crisp labels directly from your phone so family members know where everything belongs.",
-        "bullets": [
-          "Wireless Bluetooth printing",
-          "Thermal print - no ink needed",
-          "App customizable fonts"
-        ],
-        "link": "https://www.amazon.com/s?k=label+maker"
-      },
-      {
-        "rank": "",
-        "name": "Under-Bed Storage Bags",
-        "image": "images/under_bed_storage_bags.jpg",
-        "alt": "Under-bed storage bags",
-        "desc": "Utilize hidden bedroom space for seasonal clothes, extra blankets, and linens.",
-        "bullets": [
-          "Reinforced handles & zipper",
-          "Clear window cover",
-          "Folds flat when not in use"
-        ],
-        "link": "https://www.amazon.com/s?k=under+bed+storage+bags"
-      }
+    "link": "https://www.amazon.com/dp/B08BFHBR6M",
+    "asin": "B08BFHBR6M"
+   }
+  ],
+  "why_h2": "Clutter happens when items lack dedicated drop zones.",
+  "why_copy": "Surfaces collect mail, keys, and receipts because taking them to another room takes extra effort. Setting up shallow open bins on counters gives every item an immediate target.",
+  "tip_title": "The 1-In, 1-Out Rule",
+  "tip_copy": "Storage products create order, but keeping a flat surface clear requires a simple boundary: whenever you buy a new item, donate or recycle an older one.",
+  "more": [
+   {
+    "rank": "",
+    "name": "Entryway Drop Basket Set",
+    "image": "images/EntrywayBaskets.jpg",
+    "alt": "Entryway drop basket set",
+    "desc": "A stylish basket pair for mail, sunglasses, and chargers right by the front door.",
+    "bullets": [
+     "Woven natural texture",
+     "Keeps entry counters clear",
+     "Compact footprint"
     ],
-    "rec_h2": "The best combination for a organized space",
-    "rec_copy": "Get clear storage bins for shelves and expandable dividers for drawers. That pair eliminates 80% of daily home clutter.",
-    "rec_links": [
-      {
-        "link": "https://www.amazon.com/dp/B0BC8VSWC7",
-        "label": "View Clear Bins"
-      },
-      {
-        "link": "https://www.amazon.com/dp/B08BFHBR6M",
-        "label": "View Drawer Dividers"
-      }
+    "link": "https://www.amazon.com/s?k=entryway+basket+set"
+   },
+   {
+    "rank": "",
+    "name": "Bluetooth Handheld Label Maker",
+    "image": "images/LabelMaker.jpg",
+    "alt": "Bluetooth handheld label maker",
+    "desc": "Print crisp labels directly from your phone so family members know where everything belongs.",
+    "bullets": [
+     "Wireless Bluetooth printing",
+     "Thermal print - no ink needed",
+     "App customizable fonts"
     ],
-    "table_rows": [
-      {
-        "name": "Product",
-        "link": "",
-        "cells": [
-          "Best for",
-          "What it helps with",
-          "Why people like it"
-        ]
-      },
-      {
-        "name": "Clear Bins 6-Pack",
-        "link": "https://www.amazon.com/dp/B0BC8VSWC7",
-        "cells": [
-          "Pantries & closets",
-          "Visual visibility of items",
-          "Stackable, clean, and durable"
-        ]
-      },
-      {
-        "name": "Drawer Dividers",
-        "link": "https://www.amazon.com/dp/B08BFHBR6M",
-        "cells": [
-          "Kitchen & dressers",
-          "Separating small items",
-          "No tool tension setup"
-        ]
-      },
-      {
-        "name": "Entryway Baskets",
-        "link": "https://www.amazon.com/s?k=entryway+basket+set",
-        "cells": [
-          "Counters & entryways",
-          "Mail and key drop-off",
-          "Keeps flat surfaces tidy"
-        ]
-      },
-      {
-        "name": "Label Maker",
-        "link": "https://www.amazon.com/s?k=label+maker",
-        "cells": [
-          "Shared home systems",
-          "Labeling bin contents",
-          "Fun to use app printing"
-        ]
-      }
+    "link": "https://www.amazon.com/s?k=label+maker"
+   },
+   {
+    "rank": "",
+    "name": "Under-Bed Storage Bags",
+    "image": "images/under_bed_storage_bags.jpg",
+    "alt": "Under-bed storage bags",
+    "desc": "Utilize hidden bedroom space for seasonal clothes, extra blankets, and linens.",
+    "bullets": [
+     "Reinforced handles & zipper",
+     "Clear window cover",
+     "Folds flat when not in use"
+    ],
+    "link": "https://www.amazon.com/s?k=under+bed+storage+bags"
+   }
+  ],
+  "rec_h2": "The best combination for a organized space",
+  "rec_copy": "Get clear storage bins for shelves and expandable dividers for drawers. That pair eliminates 80% of daily home clutter.",
+  "rec_links": [
+   {
+    "link": "https://www.amazon.com/dp/B0BC8VSWC7",
+    "label": "View Clear Bins"
+   },
+   {
+    "link": "https://www.amazon.com/dp/B08BFHBR6M",
+    "label": "View Drawer Dividers"
+   }
+  ],
+  "table_rows": [
+   {
+    "name": "Product",
+    "link": "",
+    "cells": [
+     "Best for",
+     "What it helps with",
+     "Why people like it"
     ]
-  },
-  {
-    "slug": "no-more-dead-phone",
-    "problem": "a> / Dead Phone",
-    "eyebrow": "Everyday tech power setup",
-    "h1": "No More Dead Phone Battery: 5 Fast Fixes That Work",
-    "title": "No More Dead Phone Battery",
-    "description": "Practical ways to stop your phone from dying midday, including slim power banks, fast wall chargers, and sturdy cable packs.",
-    "lead": "Running out of battery during travel or a busy day causes unnecessary stress. A high-speed portable power bank and a fast USB-C wall adapter keep you charged everywhere.",
-    "chips": [
-      "Essential Tech",
-      "Travel & Work Ready",
-      "Fast Charging"
-    ],
-    "cover_image": "images/DeadPhoneHomeImage.jpg",
-    "cover_alt": "Portable battery charger connected to phone",
-    "start_h2": "If you only try one thing, get a slim magnetic power bank.",
-    "start_copy": "A Slim 10,000mAh Magnetic Power Bank snaps to the back of your phone without dangling cords, providing a full extra day of battery life.",
-    "start_link": "https://www.amazon.com/dp/B0D7DKJ75M",
-    "picks": [
-      {
-        "rank": "Best overall fix",
-        "name": "Anker 10,000mAh Magnetic Power Bank",
-        "image": "images/magnetic_power_bank.jpg",
-        "alt": "Slim magnetic power bank attached to the back of a phone",
-        "desc": "Compact, fast charging, and snaps effortlessly to modern smartphones for wire-free charging.",
-        "bullets": [
-          "Slim profile fits in pockets",
-          "Supports fast USB-C output",
-          "Recharges phone up to 2.5 times"
-        ],
-        "link": "https://www.amazon.com/dp/B0D7DKJ75M",
-        "asin": "B0D7DKJ75M"
-      },
-      {
-        "rank": "Best for home & office",
-        "name": "65W Dual USB-C Fast Wall Charger",
-        "image": "images/gan_wall_charger.jpg",
-        "alt": "Dual-port wall charger with two cables running to a laptop",
-        "desc": "Charges your phone up to 50% in just 25 minutes while powering a second device simultaneously.",
-        "bullets": [
-          "Charges two devices at once",
-          "65W total output power",
-          "GaN technology stays cool"
-        ],
-        "link": "https://www.amazon.com/dp/B0DBPPN3HW",
-        "asin": "B0DBPPN3HW"
-      }
-    ],
-    "why_h2": "Battery drain happens when charging relies on a single cable location.",
-    "why_copy": "People run out of power because they only charge overnight. Keeping a fast charger block at your desk or in your vehicle ensures quick 15-minute top-ups throughout the afternoon.",
-    "tip_title": "The 20-80% Battery Sweet Spot",
-    "tip_copy": "Fast chargers add battery rapidly between 20% and 80%. Plugs in for just 15 minutes midday will carry your phone through the entire evening.",
-    "more": [
-      {
-        "rank": "",
-        "name": "Dual USB-C Metal Car Charger",
-        "image": "images/CarCharger.jpg",
-        "alt": "Compact fast car charger adapter",
-        "desc": "Powers your phone at top speed while navigating or streaming music during commutes.",
-        "bullets": [
-          "Flush fit in car socket",
-          "Dual fast USB-C ports",
-          "Solid metal body"
-        ],
-        "link": "https://www.amazon.com/s?k=metal+fast+car+charger"
-      },
-      {
-        "rank": "",
-        "name": "Braided Fast-Charging Cables 3-Pack",
-        "image": "images/ExtraCableSet.jpg",
-        "alt": "Braided durable fast charging cables 3-pack",
-        "desc": "Heavy-duty nylon braided cables that won't fray or stop working after a few weeks.",
-        "bullets": [
-          "Supports 60W fast charging",
-          "Reinforced strain relief joints",
-          "Includes 6ft and 10ft lengths"
-        ],
-        "link": "https://www.amazon.com/s?k=braided+fast+charging+cables+3pack"
-      },
-      {
-        "rank": "",
-        "name": "Protective Battery Charging Case",
-        "image": "images/ChargingCase.jpg",
-        "alt": "Battery charging case for phone",
-        "desc": "Combines shockproof phone protection with a built-in backup battery pack.",
-        "bullets": [
-          "Doubles battery life",
-          "One-touch power button",
-          "Slim rubberized grip"
-        ],
-        "link": "https://www.amazon.com/s?k=battery+charging+case"
-      }
-    ],
-    "rec_h2": "The best power setup for busy people",
-    "rec_copy": "Keep a magnetic power bank in your bag and a fast 65W wall charger at your desk. That combination prevents low battery anxiety forever.",
-    "rec_links": [
-      {
-        "link": "https://www.amazon.com/dp/B0D7DKJ75M",
-        "label": "View Power Bank"
-      },
-      {
-        "link": "https://www.amazon.com/dp/B0DBPPN3HW",
-        "label": "View Fast Charger"
-      }
-    ],
-    "table_rows": [
-      {
-        "name": "Product",
-        "link": "",
-        "cells": [
-          "Best for",
-          "What it helps with",
-          "Why people like it"
-        ]
-      },
-      {
-        "name": "10,000mAh Power Bank",
-        "link": "https://www.amazon.com/dp/B0D7DKJ75M",
-        "cells": [
-          "On-the-go travel",
-          "Charging without outlet access",
-          "Wireless magnetic attachment"
-        ]
-      },
-      {
-        "name": "65W Wall Charger",
-        "link": "https://www.amazon.com/dp/B0DBPPN3HW",
-        "cells": [
-          "Desk & nightstand",
-          "Ultra-fast 25-minute charging",
-          "Charges phone and laptop together"
-        ]
-      },
-      {
-        "name": "Fast Car Charger",
-        "link": "https://www.amazon.com/s?k=metal+fast+car+charger",
-        "cells": [
-          "Commuters & drivers",
-          "Powering during navigation",
-          "Compact flush metal design"
-        ]
-      },
-      {
-        "name": "Braided Cable Pack",
-        "link": "https://www.amazon.com/s?k=braided+fast+charging+cables+3pack",
-        "cells": [
-          "Everyday durable use",
-          "Replacing broken fraying cords",
-          "Nylon strength and extra length"
-        ]
-      }
+   },
+   {
+    "name": "Clear Bins 6-Pack",
+    "link": "https://www.amazon.com/dp/B0BC8VSWC7",
+    "cells": [
+     "Pantries & closets",
+     "Visual visibility of items",
+     "Stackable, clean, and durable"
     ]
-  },
-  {
-    "slug": "no-more-lost-keys",
-    "problem": "a> / Lost Keys",
-    "eyebrow": "A simple everyday fix",
-    "h1": "No More Lost Keys: 5 Smart Fixes That Actually Work",
-    "title": "No More Lost Keys",
-    "description": "Practical ways to stop losing your keys, including trackers, key holders, and simple entryway organizers that make life easier.",
-    "lead": "When people lose their keys, they are not browsing for inspiration. They want a fix now. The best solution is a small system: one tracker, one obvious drop zone, and one backup that matches how you live.",
-    "chips": [
-      "Easy to try",
-      "Works for different budgets",
-      "Simple to set up"
-    ],
-    "cover_image": "images/NoLostKeysHomeImage.jpg",
-    "cover_alt": "Keys with an Apple AirTag attached",
-    "start_h2": "If you only try one thing, make it this.",
-    "start_copy": "The fastest fix for most people is an Apple AirTag . It is easy to understand, easy to trust, and solves the exact panic people feel when their keys disappear.",
-    "start_link": "https://www.amazon.com/dp/B0GJTFXNRX",
-    "picks": [
-      {
-        "rank": "Best overall fix",
-        "name": "Apple AirTag (2nd Generation) - 1 Pack",
-        "image": "images/AppleAirTag.jpg",
-        "alt": "Apple AirTag on a keyring",
-        "desc": "Best for iPhone users who want the fastest possible recovery option with almost no learning curve.",
-        "bullets": [
-          "Easy to set up",
-          "Fast to check when keys go missing",
-          "Great if you want one clear solution"
-        ],
-        "link": "https://www.amazon.com/dp/B0GJTFXNRX",
-        "asin": "B0GJTFXNRX"
-      },
-      {
-        "rank": "Best budget / Android-friendly",
-        "name": "Tile Mate",
-        "image": "images/Tile.jpg",
-        "alt": "Tile Mate tracker",
-        "desc": "A simple backup pick for people who want a familiar tracker without jumping to the Apple ecosystem.",
-        "bullets": [
-          "Good lower-cost alternative",
-          "Easy to understand and use",
-          "Helpful if you want something simple"
-        ],
-        "link": "https://www.amazon.com/dp/B0D632MHWP",
-        "asin": "B0D632MHWP"
-      }
-    ],
-    "why_h2": "Losing keys is usually a system failure, not a memory failure.",
-    "why_copy": "Keys go missing when they are allowed to land in too many temporary places: jacket pockets, counters, bags, cup holders, and random flat surfaces. A good setup does not just help you find keys after the fact. It reduces the chance of losing them in the first place.",
-    "tip_title": "Why most people fail at this",
-    "tip_copy": "Most people try random solutions. What works better is one smart tracker plus one visible home base. That combination solves the panic problem and the habit problem at the same time.",
-    "more": [
-      {
-        "rank": "",
-        "name": "Esky RF Item Locator",
-        "image": "images/Esky RF Item Locator1.jpg",
-        "alt": "Esky RF Item Locator placeholder",
-        "desc": "A nice choice if you do not want to depend on an app and prefer a simple remote-style finder.",
-        "bullets": [
-          "No app required",
-          "Very straightforward to understand",
-          "Good if you like simple gadgets"
-        ],
-        "link": "https://www.amazon.com/s?k=Esky+RF+Item+Locator"
-      },
-      {
-        "rank": "",
-        "name": "Lwenki Key Holder Wall Mount",
-        "image": "images/Lwenki Key Holder Wall Mount.jpg",
-        "alt": "Wall key holder placeholder",
-        "desc": "A simple wall mount can make a big difference if your keys never seem to land in the same place twice.",
-        "bullets": [
-          "Easy to place by the door",
-          "Helps create one consistent home for your keys",
-          "Cheap and practical"
-        ],
-        "link": "https://www.amazon.com/s?k=Lwenki+Key+Holder+Wall+Mount"
-      },
-      {
-        "rank": "",
-        "name": "Umbra Trigg Entryway Organizer",
-        "image": "images/Umbra Trigg Entryway Organizer.jpg",
-        "alt": "Home base organizer placeholder",
-        "desc": "A good pick if you want a dedicated drop zone that helps your entryway feel calmer and more put together.",
-        "bullets": [
-          "Keeps small essentials together",
-          "Looks nicer than a random pile on the counter",
-          "Pairs naturally with a hook or tracker"
-        ],
-        "link": "https://www.amazon.com/s?k=Umbra+Trigg+Organizer"
-      }
-    ],
-    "rec_h2": "The best combination for most people",
-    "rec_copy": "Get an AirTag and a wall key holder. That pairing covers both major failure points: finding keys after they disappear and keeping them from wandering in the first place.",
-    "rec_links": [
-      {
-        "link": "https://www.amazon.com/s?k=Lwenki+Key+Holder+Wall+Mount",
-        "label": "View Wall Key Holder"
-      },
-      {
-        "link": "https://www.amazon.com/s?k=Umbra+Trigg+Organizer",
-        "label": "View Home Base Organizer"
-      }
-    ],
-    "table_rows": [
-      {
-        "name": "Product",
-        "link": "",
-        "cells": [
-          "Best for",
-          "What it helps with",
-          "Why people like it"
-        ]
-      },
-      {
-        "name": "Apple AirTag",
-        "link": "https://www.amazon.com/dp/B0GJTFXNRX",
-        "cells": [
-          "Fastest overall fix",
-          "Finding keys quickly",
-          "Simple, trusted, and easy to use"
-        ]
-      },
-      {
-        "name": "Tile Mate",
-        "link": "https://www.amazon.com/dp/B0D632MHWP",
-        "cells": [
-          "Lower-cost tracker option",
-          "Everyday backup tracking",
-          "Good alternative if you want a more budget-friendly tracker"
-        ]
-      },
-      {
-        "name": "Esky RF Item Locator",
-        "link": "https://www.amazon.com/s?k=esky+rf+item+locator",
-        "cells": [
-          "No-app simplicity",
-          "Simple remote-based finding",
-          "Easy to understand if you do not want an app"
-        ]
-      },
-      {
-        "name": "Lwenki Key Holder Wall Mount",
-        "link": "https://www.amazon.com/s?k=Lwenki+Key+Holder+Wall+Mount",
-        "cells": [
-          "Daily habit fix",
-          "Keeping keys in one visible place",
-          "Cheap, practical, and easy to install"
-        ]
-      },
-      {
-        "name": "Umbra Trigg Organizer",
-        "link": "https://www.amazon.com/s?k=Umbra+Trigg+Organizer",
-        "cells": [
-          "Entryway system builder",
-          "Creating a drop zone for small essentials",
-          "Makes the entryway feel more organized"
-        ]
-      }
+   },
+   {
+    "name": "Drawer Dividers",
+    "link": "https://www.amazon.com/dp/B08BFHBR6M",
+    "cells": [
+     "Kitchen & dressers",
+     "Separating small items",
+     "No tool tension setup"
     ]
-  },
-  {
-    "slug": "no-more-messy-car",
-    "problem": "a> / Messy Car",
-    "eyebrow": "On-the-Go Car Organization",
-    "h1": "No More Messy Car: 5 Smart Automotive Fixes",
-    "title": "No More Messy Car",
-    "description": "Practical ways to keep your car organized and clean, including seat back organizers, waterproof trash cans, and seat gap fillers.",
-    "lead": "Fast food wrappers, water bottles, and loose items rolling on seats turn commutes into stressful clutter. A leakproof car trash can and seat gap fillers keep your interior spotless.",
-    "chips": [
-      "Commuter Favorite",
-      "Kid & Pet Friendly",
-      "Leakproof Fixes"
-    ],
-    "cover_image": "images/clean_car_cover.jpg",
-    "cover_alt": "Clean car back seat with a seat-back organizer",
-    "start_h2": "If you only try one thing, get a waterproof car trash can.",
-    "start_copy": "The single best upgrade for any car is a Waterproof Hanging Car Trash Can . Having a dedicated leakproof bin stops trash from landing in door pockets or under seats.",
-    "start_link": "https://www.amazon.com/dp/B009FREAGO",
-    "picks": [
-      {
-        "rank": "Best overall fix",
-        "name": "Waterproof Hanging Car Trash Can",
-        "image": "images/car_trash_can.jpg",
-        "alt": "Car trash can hanging on the back of a car seat",
-        "desc": "Best for commuters and families who want a leakproof place for tissues, wrappers, and coffee cups.",
-        "bullets": [
-          "100% leakproof vinyl lining",
-          "Adjustable strap attaches anywhere",
-          "Leakproof lining wipes clean"
-        ],
-        "link": "https://www.amazon.com/dp/B009FREAGO",
-        "asin": "B009FREAGO"
-      },
-      {
-        "rank": "Best drop protection",
-        "name": "Car Seat Gap Filler Organizers Pair",
-        "image": "images/car_seat_gap_filler.jpg",
-        "alt": "Car seat gap filler organizers pair",
-        "desc": "Blocks the annoying gap between your seat and center console so phones and keys never fall through.",
-        "bullets": [
-          "Fills the \"drop zone\" gap",
-          "Moves smoothly with seat adjustment",
-          "Doubles as a small storage pocket"
-        ],
-        "link": "https://www.amazon.com/dp/B0CBJTXH64",
-        "asin": "B0CBJTXH64"
-      }
-    ],
-    "why_h2": "Cars lack built-in storage for everyday trash and accessories.",
-    "why_copy": "Automakers design sleek dashboards but leave zero room for trash bags or tissue boxes. Adding aftermarket seat-back organizers creates dedicated compartments for everything.",
-    "tip_title": "The Gas Station Clean-Out Trick",
-    "tip_copy": "Empty your hanging car trash can every single time you stop to get gas. Keeping the bin empty ensures trash never overflows onto your floor mats.",
-    "more": [
-      {
-        "rank": "",
-        "name": "Backseat Organizer with Touchscreen Tablet Holder",
-        "image": "images/backseat_organizer.jpg",
-        "alt": "Backseat organizer with touchscreen tablet holder",
-        "desc": "Keeps kids' snacks, drinks, toys, and iPads organized on long road trips.",
-        "bullets": [
-          "Clear touchscreen tablet window",
-          "9 spacious mesh pockets",
-          "Durable waterproof fabric"
-        ],
-        "link": "https://www.amazon.com/s?k=backseat+organizer+tablet+holder"
-      },
-      {
-        "rank": "",
-        "name": "Collapsible Trunk Organizer with Tie-Down Straps",
-        "image": "images/trunk_organizer.jpg",
-        "alt": "Collapsible trunk organizer with tie-down straps",
-        "desc": "Prevents groceries, sports gear, and emergency tools from sliding around your trunk.",
-        "bullets": [
-          "Non-slip bottom rubber pads",
-          "Adjustable compartment dividers",
-          "Folds completely flat"
-        ],
-        "link": "https://www.amazon.com/s?k=collapsible+trunk+organizer"
-      },
-      {
-        "rank": "",
-        "name": "Car Headrest Purse & Grocery Hooks 4-Pack",
-        "image": "images/headrest_hooks.jpg",
-        "alt": "Car headrest purse and grocery bag hooks 4-pack",
-        "desc": "Heavy-duty metal hooks that hang purses, backpacks, and grocery bags off seat backs.",
-        "bullets": [
-          "Holds up to 44 lbs per hook",
-          "Rotates 360 degrees out of sight",
-          "No headrest removal required"
-        ],
-        "link": "https://www.amazon.com/s?k=car+headrest+hooks"
-      }
-    ],
-    "rec_h2": "The ultimate car cleanup combo",
-    "rec_copy": "Hang a leakproof trash bin on your console and pop gap fillers between your seats. That pair keeps your cabin completely clean.",
-    "rec_links": [
-      {
-        "link": "https://www.amazon.com/dp/B009FREAGO",
-        "label": "View Car Trash Can"
-      },
-      {
-        "link": "https://www.amazon.com/dp/B0CBJTXH64",
-        "label": "View Gap Fillers"
-      }
-    ],
-    "table_rows": [
-      {
-        "name": "Product",
-        "link": "",
-        "cells": [
-          "Best for",
-          "What it helps with",
-          "Why people like it"
-        ]
-      },
-      {
-        "name": "Car Trash Can",
-        "link": "https://www.amazon.com/dp/B009FREAGO",
-        "cells": [
-          "Daily commuters",
-          "Containing food wrappers & receipts",
-          "100% leakproof vinyl lining"
-        ]
-      },
-      {
-        "name": "Seat Gap Fillers",
-        "link": "https://www.amazon.com/dp/B0CBJTXH64",
-        "cells": [
-          "Driver seat area",
-          "Blocking dropped phones & keys",
-          "Fits snugly without slipping"
-        ]
-      },
-      {
-        "name": "Backseat Organizer",
-        "link": "https://www.amazon.com/s?k=backseat+organizer+tablet+holder",
-        "cells": [
-          "Families & road trips",
-          "Storing toys, drinks, and iPads",
-          "Clear touchscreen tablet pouch"
-        ]
-      },
-      {
-        "name": "Trunk Organizer",
-        "link": "https://www.amazon.com/s?k=collapsible+trunk+organizer",
-        "cells": [
-          "Groceries & sports gear",
-          "Preventing trunk sliding",
-          "Collapsible rigid walls"
-        ]
-      }
+   },
+   {
+    "name": "Entryway Baskets",
+    "link": "https://www.amazon.com/s?k=entryway+basket+set",
+    "cells": [
+     "Counters & entryways",
+     "Mail and key drop-off",
+     "Keeps flat surfaces tidy"
     ]
-  },
-  {
-    "slug": "no-more-pet-hair",
-    "problem": "a> / Pet Hair",
-    "eyebrow": "Cleaner Pet-Friendly Home",
-    "h1": "No More Pet Hair Everywhere: Smart Fur Cleanup Fixes",
-    "title": "No More Pet Hair Everywhere",
-    "description": "Practical ways to stop pet fur buildup, including reusable couch rollers, pet vacuums, rubber brooms, and washable furniture covers.",
-    "lead": "Cat and dog fur clings stubbornly to couches, rugs, and clothing. A reusable pet hair roller and a rubber squeegee broom remove fur twice as fast as sticky lint tape.",
-    "chips": [
-      "Viral Favorite",
-      "No Sticky Tape Waste",
-      "Couches & Rugs"
-    ],
-    "cover_image": "images/pet_hair_cover.jpg",
-    "cover_alt": "Removing pet hair from a couch with a reusable roller",
-    "start_h2": "If you only try one thing, get a reusable pet hair couch roller.",
-    "start_copy": "The most satisfying fur tool is a ChomChom Reusable Pet Hair Roller . Rolling back and forth traps fur inside a built-in dust compartment without sticky sheets.",
-    "start_link": "https://www.amazon.com/dp/B00BAGTNAQ",
-    "picks": [
-      {
-        "rank": "Best overall fix",
-        "name": "ChomChom Reusable Pet Hair Roller",
-        "image": "images/pet_hair_remover.jpg",
-        "alt": "Reusable pet hair couch roller",
-        "desc": "Best for couches, armchairs, bedding, and car seats where fur embeds into fabric.",
-        "bullets": [
-          "No battery or sticky tape needed",
-          "Empties with one click",
-          "Works on dogs & cats fur"
-        ],
-        "link": "https://www.amazon.com/dp/B00BAGTNAQ",
-        "asin": "B00BAGTNAQ"
-      },
-      {
-        "rank": "Best budget fix",
-        "name": "Washable Sticky Lint Roller (4-Pack)",
-        "image": "images/washable_lint_roller.jpg",
-        "alt": "Washable sticky lint roller with two travel-size rollers",
-        "desc": "Washable sticky roller that lifts fur off clothes and furniture with no refills to buy.",
-        "bullets": [
-          "Easy one-handed use",
-          "Washable sheets, no refills to buy",
-          "Perfect for furniture and clothes"
-        ],
-        "link": "https://www.amazon.com/dp/B0899CS5K5",
-        "asin": "B0899CS5K5"
-      }
-    ],
-    "why_h2": "Vacuum brushes often clog or wrap fur around the roller bar.",
-    "why_copy": "Standard vacuums scatter fur airborne or tangle their roller heads. Rubber tools generate electrostatic friction that binds fur together into easy-to-grab rolls.",
-    "tip_title": "The 2-Minute Furniture Reset",
-    "tip_copy": "Run a rubber squeegee roller over your couch cushions before vacuuming. It lifts 90% of fur in seconds, leaving your vacuum filter clean.",
-    "more": [
-      {
-        "rank": "",
-        "name": "HEPA Air Purifier for Pet Dander & Fur",
-        "image": "images/hepa_air_purifier.jpg",
-        "alt": "HEPA air purifier for pet dander and fur",
-        "desc": "Traps floating airborne fur, dander, and odors before they land on furniture.",
-        "bullets": [
-          "H13 True HEPA filtration",
-          "Quiet sleep mode",
-          "Reduces allergy symptoms"
-        ],
-        "link": "https://www.amazon.com/s?k=hepa+air+purifier+pet+dander"
-      },
-      {
-        "rank": "",
-        "name": "Waterproof Washable Pet Couch Protector",
-        "image": "images/pet_couch_protector.jpg",
-        "alt": "Waterproof washable pet couch protector",
-        "desc": "Shields your main sofa from fur, mud, and scratches. Throw it in the washing machine weekly.",
-        "bullets": [
-          "Non-slip rubber backing",
-          "Water-resistant quilted fabric",
-          "Machine washable"
-        ],
-        "link": "https://www.amazon.com/s?k=waterproof+washable+pet+couch+cover"
-      },
-      {
-        "rank": "",
-        "name": "Deshedding Pet Grooming Gloves Pair",
-        "image": "images/deshedding_gloves.jpg",
-        "alt": "Deshedding pet grooming gloves pair",
-        "desc": "Groom your pet while petting them! Removes loose undercoat fur directly from the source.",
-        "bullets": [
-          "Soft silicone tips",
-          "Pets love the gentle massage",
-          "Fur peels off in one sheet"
-        ],
-        "link": "https://www.amazon.com/s?k=deshedding+pet+grooming+gloves"
-      },
-      {
-        "rank": "",
-        "name": "Car Seat Pet Hair Brush",
-        "image": "images/car_seat_pet_brush2.jpg",
-        "alt": "Rubber brush lifting pet hair from a car seat",
-        "desc": "Scrubs fur from car upholstery and travel gear so your ride stays clean between trips.",
-        "bullets": [
-          "Works on seats, carpets, and crevices",
-          "Compact enough for glove boxes",
-          "Clears fur without sticky tape"
-        ],
-        "link": "https://www.amazon.com/s?k=car+pet+hair+brush"
-      }
-    ],
-    "rec_h2": "The best fur-control combo",
-    "rec_copy": "Use a reusable ChomChom roller for daily couch touch-ups and a rubber broom for carpets once a week.",
-    "rec_links": [
-      {
-        "link": "https://www.amazon.com/dp/B00BAGTNAQ",
-        "label": "View Couch Roller"
-      },
-      {
-        "link": "https://www.amazon.com/s?k=rubber+squeegee+carpet+pet+hair+broom",
-        "label": "View Rubber Broom"
-      }
-    ],
-    "table_rows": [
-      {
-        "name": "Product",
-        "link": "",
-        "cells": [
-          "Best for",
-          "What it helps with",
-          "Why people like it"
-        ]
-      },
-      {
-        "name": "ChomChom Couch Roller",
-        "link": "https://www.amazon.com/dp/B00BAGTNAQ",
-        "cells": [
-          "Couches & bedding",
-          "Instant fabric fur removal",
-          "No sticky paper waste, push-button clean"
-        ]
-      },
-      {
-        "name": "Rubber Squeegee Broom",
-        "link": "https://www.amazon.com/s?k=rubber+squeegee+carpet+pet+hair+broom",
-        "cells": [
-          "Carpets & area rugs",
-          "Deep carpet fur extraction",
-          "Rubber bristles attract embedded hair"
-        ]
-      },
-      {
-        "name": "HEPA Air Purifier",
-        "link": "https://www.amazon.com/s?k=hepa+air+purifier+pet+dander",
-        "cells": [
-          "Airborne dander & fur",
-          "Reducing allergy triggers",
-          "Quiet H13 HEPA filtration"
-        ]
-      },
-      {
-        "name": "Grooming Gloves Pair",
-        "link": "https://www.amazon.com/s?k=deshedding+pet+grooming+gloves",
-        "cells": [
-          "Direct pet grooming",
-          "Stopping shedding at the source",
-          "Pets enjoy the petting motion"
-        ]
-      }
+   },
+   {
+    "name": "Label Maker",
+    "link": "https://www.amazon.com/s?k=label+maker",
+    "cells": [
+     "Shared home systems",
+     "Labeling bin contents",
+     "Fun to use app printing"
     ]
-  },
-  {
-    "slug": "no-more-slow-wifi",
-    "problem": "a> / Slow WiFi",
-    "eyebrow": "Home Tech & Connectivity",
-    "h1": "No More Slow WiFi: 5 Upgrades For Seamless Internet",
-    "title": "No More Slow WiFi",
-    "description": "Practical ways to fix weak home WiFi, including mesh router systems, range extenders, and ethernet cables for lag-free streaming.",
-    "lead": "Buffering movies and dead zones in upstairs bedrooms are frustrating. Upgrading to a mesh WiFi system or adding a target range extender covers your whole home with high-speed internet.",
-    "chips": [
-      "Whole Home Speed",
-      "Eliminate Dead Zones",
-      "Easy App Setup"
+   }
+  ]
+ },
+ {
+  "slug": "no-more-dead-phone",
+  "problem": "a> / Dead Phone",
+  "eyebrow": "Everyday tech power setup",
+  "h1": "No More Dead Phone Battery: 5 Fast Fixes That Work",
+  "title": "No More Dead Phone Battery",
+  "description": "Practical ways to stop your phone from dying midday, including slim power banks, fast wall chargers, and sturdy cable packs.",
+  "lead": "Running out of battery during travel or a busy day causes unnecessary stress. A high-speed portable power bank and a fast USB-C wall adapter keep you charged everywhere.",
+  "chips": [
+   "Essential Tech",
+   "Travel & Work Ready",
+   "Fast Charging"
+  ],
+  "cover_image": "images/DeadPhoneHomeImage.jpg",
+  "cover_alt": "Portable battery charger connected to phone",
+  "start_h2": "If you only try one thing, get a slim magnetic power bank.",
+  "start_copy": "A Slim 10,000mAh Magnetic Power Bank snaps to the back of your phone without dangling cords, providing a full extra day of battery life.",
+  "start_link": "https://www.amazon.com/dp/B0D7DKJ75M",
+  "picks": [
+   {
+    "rank": "Best overall fix",
+    "name": "Anker 10,000mAh Magnetic Power Bank",
+    "image": "images/magnetic_power_bank.jpg",
+    "alt": "Slim magnetic power bank attached to the back of a phone",
+    "desc": "Compact, fast charging, and snaps effortlessly to modern smartphones for wire-free charging.",
+    "bullets": [
+     "Slim profile fits in pockets",
+     "Supports fast USB-C output",
+     "Recharges phone up to 2.5 times"
     ],
-    "cover_image": "images/slow_wifi_mesh.jpg",
-    "cover_alt": "Sleek white mesh WiFi node on desk",
-    "start_h2": "If you only try one thing, get a Mesh WiFi System.",
-    "start_copy": "The most reliable fix for homes over 1,500 sq ft is a Mesh WiFi System (3-Pack) . Instead of one router straining to reach every room, mesh nodes blanket your entire house in seamless coverage.",
-    "start_link": "https://www.amazon.com/dp/B09PRB1MZM",
-    "picks": [
-      {
-        "rank": "Best overall fix",
-        "name": "TP-Link Deco Mesh WiFi 6 System (3-Pack)",
-        "image": "images/mesh_wifi_system.jpg",
-        "alt": "Three white mesh wifi nodes on a wooden shelf",
-        "desc": "Covers up to 5,500 sq ft, eliminates dead zones, and seamlessly hands off devices as you walk from room to room.",
-        "bullets": [
-          "Super fast WiFi 6 speeds",
-          "Simple smartphone app setup",
-          "Supports 150+ connected devices"
-        ],
-        "link": "https://www.amazon.com/dp/B09PRB1MZM",
-        "asin": "B09PRB1MZM"
-      },
-      {
-        "rank": "Best budget fix",
-        "name": "Plug-In WiFi Range Extender",
-        "image": "images/wifi_extender.jpg",
-        "alt": "Plug-in WiFi range extender",
-        "desc": "Great if you only have one single weak spot, such as a garage or back patio, and don't want a full mesh setup.",
-        "bullets": [
-          "Plugs into standard wall outlet",
-          "One-touch WPS button sync",
-          "Compact discreet design"
-        ],
-        "link": "https://www.amazon.com/dp/B083R46CV8",
-        "asin": "B083R46CV8"
-      }
+    "link": "https://www.amazon.com/dp/B0D7DKJ75M",
+    "asin": "B0D7DKJ75M"
+   },
+   {
+    "rank": "Best for home & office",
+    "name": "65W Dual USB-C Fast Wall Charger",
+    "image": "images/gan_wall_charger.jpg",
+    "alt": "Dual-port wall charger with two cables running to a laptop",
+    "desc": "Charges your phone up to 50% in just 25 minutes while powering a second device simultaneously.",
+    "bullets": [
+     "Charges two devices at once",
+     "65W total output power",
+     "GaN technology stays cool"
     ],
-    "why_h2": "Old ISP routers cannot penetrate thick walls or multiple floors.",
-    "why_copy": "Standard ISP-provided single routers struggle to broadcast through drywall, brick, and plumbing pipes. Placing mesh nodes in open central areas allows signals to bypass structural obstacles easily.",
-    "tip_title": "The Router Height Rule",
-    "tip_copy": "Elevate your router or mesh nodes onto a shelf or desk rather than putting them on the floor or behind a TV. Elevated placement improves signal distribution by up to 30%.",
-    "more": [
-      {
-        "rank": "",
-        "name": "Cat 8 Flat Ethernet Cable 50ft",
-        "image": "images/ethernet_cable.jpg",
-        "alt": "Coiled white ethernet cable with RJ45 connectors",
-        "desc": "The ultimate zero-lag fix for gaming consoles, smart TVs, and desktop PCs.",
-        "bullets": [
-          "Supports 40Gbps ultra-fast speeds",
-          "Flat design hides easily under rugs",
-          "Zero wireless interference"
-        ],
-        "link": "https://www.amazon.com/s?k=cat8+flat+ethernet+cable+50ft"
-      },
-      {
-        "rank": "",
-        "name": "Powerline Ethernet Adapter Kit",
-        "image": "images/powerline_adapter.jpg",
-        "alt": "Powerline Ethernet adapter kit",
-        "desc": "Uses your home's existing electrical wiring to send internet directly from your router to distant rooms.",
-        "bullets": [
-          "No long wires through hallways",
-          "Plug-and-play installation",
-          "Includes gigabit ethernet port"
-        ],
-        "link": "https://www.amazon.com/s?k=powerline+ethernet+adapter+kit"
-      },
-      {
-        "rank": "",
-        "name": "Minimalist Floating Router Wall Shelf",
-        "image": "images/router_wall_shelf.jpg",
-        "alt": "Minimalist floating router wall shelf",
-        "desc": "Mounts your router higher up on a wall for optimal omnidirectional signal broadcasting.",
-        "bullets": [
-          "Clean acrylic shelf design",
-          "Built-in cord pass-through",
-          "Includes wall mounting hardware"
-        ],
-        "link": "https://www.amazon.com/s?k=floating+router+wall+shelf"
-      }
+    "link": "https://www.amazon.com/dp/B0DBPPN3HW",
+    "asin": "B0DBPPN3HW"
+   }
+  ],
+  "why_h2": "Battery drain happens when charging relies on a single cable location.",
+  "why_copy": "People run out of power because they only charge overnight. Keeping a fast charger block at your desk or in your vehicle ensures quick 15-minute top-ups throughout the afternoon.",
+  "tip_title": "The 20-80% Battery Sweet Spot",
+  "tip_copy": "Fast chargers add battery rapidly between 20% and 80%. Plugs in for just 15 minutes midday will carry your phone through the entire evening.",
+  "more": [
+   {
+    "rank": "",
+    "name": "Dual USB-C Metal Car Charger",
+    "image": "images/CarCharger.jpg",
+    "alt": "Compact fast car charger adapter",
+    "desc": "Powers your phone at top speed while navigating or streaming music during commutes.",
+    "bullets": [
+     "Flush fit in car socket",
+     "Dual fast USB-C ports",
+     "Solid metal body"
     ],
-    "rec_h2": "The best WiFi setup for large homes",
-    "rec_copy": "Get a Mesh WiFi system for whole-house wireless coverage, and use a flat Ethernet cable for your main gaming console or TV.",
-    "rec_links": [
-      {
-        "link": "https://www.amazon.com/dp/B09PRB1MZM",
-        "label": "View Mesh System"
-      },
-      {
-        "link": "https://www.amazon.com/s?k=cat8+flat+ethernet+cable+50ft",
-        "label": "View Ethernet Cable"
-      }
+    "link": "https://www.amazon.com/s?k=metal+fast+car+charger"
+   },
+   {
+    "rank": "",
+    "name": "Braided Fast-Charging Cables 3-Pack",
+    "image": "images/ExtraCableSet.jpg",
+    "alt": "Braided durable fast charging cables 3-pack",
+    "desc": "Heavy-duty nylon braided cables that won't fray or stop working after a few weeks.",
+    "bullets": [
+     "Supports 60W fast charging",
+     "Reinforced strain relief joints",
+     "Includes 6ft and 10ft lengths"
     ],
-    "table_rows": [
-      {
-        "name": "Product",
-        "link": "",
-        "cells": [
-          "Best for",
-          "What it helps with",
-          "Why people like it"
-        ]
-      },
-      {
-        "name": "Deco Mesh System",
-        "link": "https://www.amazon.com/dp/B09PRB1MZM",
-        "cells": [
-          "Whole home (1500+ sq ft)",
-          "Eliminating all house dead zones",
-          "Seamless single WiFi network name"
-        ]
-      },
-      {
-        "name": "Plug-In Extender",
-        "link": "https://www.amazon.com/dp/B083R46CV8",
-        "cells": [
-          "Single weak rooms",
-          "Boosting signal to patio/garage",
-          "Budget-friendly plug-and-play"
-        ]
-      },
-      {
-        "name": "Cat 8 Ethernet Cable",
-        "link": "https://www.amazon.com/s?k=cat8+flat+ethernet+cable+50ft",
-        "cells": [
-          "Gaming & 4K TVs",
-          "Zero-lag hardwired speed",
-          "Flat profile hides under trim"
-        ]
-      },
-      {
-        "name": "Powerline Adapter",
-        "link": "https://www.amazon.com/s?k=powerline+ethernet+adapter+kit",
-        "cells": [
-          "Distant basements/attics",
-          "Using home electrical wires for data",
-          "No long ethernet cables needed"
-        ]
-      }
+    "link": "https://www.amazon.com/s?k=braided+fast+charging+cables+3pack"
+   },
+   {
+    "rank": "",
+    "name": "Protective Battery Charging Case",
+    "image": "images/ChargingCase.jpg",
+    "alt": "Battery charging case for phone",
+    "desc": "Combines shockproof phone protection with a built-in backup battery pack.",
+    "bullets": [
+     "Doubles battery life",
+     "One-touch power button",
+     "Slim rubberized grip"
+    ],
+    "link": "https://www.amazon.com/s?k=battery+charging+case"
+   }
+  ],
+  "rec_h2": "The best power setup for busy people",
+  "rec_copy": "Keep a magnetic power bank in your bag and a fast 65W wall charger at your desk. That combination prevents low battery anxiety forever.",
+  "rec_links": [
+   {
+    "link": "https://www.amazon.com/dp/B0D7DKJ75M",
+    "label": "View Power Bank"
+   },
+   {
+    "link": "https://www.amazon.com/dp/B0DBPPN3HW",
+    "label": "View Fast Charger"
+   }
+  ],
+  "table_rows": [
+   {
+    "name": "Product",
+    "link": "",
+    "cells": [
+     "Best for",
+     "What it helps with",
+     "Why people like it"
     ]
-  },
-  {
-    "slug": "no-more-smelly-shoes",
-    "problem": "a> / Smelly Shoes",
-    "eyebrow": "Footwear Care & Freshness",
-    "h1": "No More Smelly Shoes: 5 Natural Odor Eliminators",
-    "title": "No More Smelly Shoes",
-    "description": "Practical ways to eliminate shoe odor, including bamboo charcoal bags, electric UV shoe dryers, and natural cedar shoe trees.",
-    "lead": "Masking sneaker odor with scented sprays only creates worse smells. Activated bamboo charcoal insert bags and UV shoe dryers eliminate moisture and bacteria at the root.",
-    "chips": [
-      "Natural & Non-Toxic",
-      "Reusable for 2 Years",
-      "Works for Boots & Sneakers"
-    ],
-    "cover_image": "images/fresh_shoes_cover.jpg",
-    "cover_alt": "Clean white sneakers with bamboo charcoal deodorizer bags",
-    "start_h2": "If you only try one thing, get bamboo charcoal deodorizer bags.",
-    "start_copy": "The easiest non-toxic fix is a set of Activated Bamboo Charcoal Shoe Bags . Drop them into your shoes overnight; porous charcoal traps moisture and neutralizes odor naturally.",
-    "start_link": "https://www.amazon.com/dp/B07GQF718S",
-    "picks": [
-      {
-        "rank": "Best overall fix",
-        "name": "Bamboo Charcoal Shoe Deodorizer Bags (24-Pack)",
-        "image": "images/charcoal_bags.jpg",
-        "alt": "Bamboo charcoal shoe deodorizer insert bags",
-        "desc": "Fragrance-free, chemical-free, and reusable for up to 2 years by placing in sunlight once a month.",
-        "bullets": [
-          "100% activated bamboo charcoal",
-          "Absorbs sweat moisture overnight",
-          "Eco-friendly & reusable for 24 months"
-        ],
-        "link": "https://www.amazon.com/dp/B07GQF718S",
-        "asin": "B07GQF718S"
-      },
-      {
-        "rank": "Best for work boots & athletic shoes",
-        "name": "PEET Original Electric Shoe Dryer",
-        "image": "images/boot_dryer.jpg",
-        "alt": "Electric boot dryer holding a pair of leather boots",
-        "desc": "Gently warms and circulates air inside damp work boots and running shoes to eliminate bacteria.",
-        "bullets": [
-          "Silent thermal convection drying",
-          "Safe for leather, canvas, & rubber",
-          "Prevents mold & fungus growth"
-        ],
-        "link": "https://www.amazon.com/dp/B001J4HQ76",
-        "asin": "B001J4HQ76"
-      }
-    ],
-    "why_h2": "Shoe odor is caused by trapped sweat moisture breeding bacteria.",
-    "why_copy": "Enclosed shoes trap foot perspiration. When shoes are worn every day without drying completely, bacteria multiply rapidly. Removing moisture overnight stops odor before it begins.",
-    "tip_title": "The 24-Hour Shoe Rotation Rule",
-    "tip_copy": "Avoid wearing the exact same pair of shoes two days in a row. Giving shoes 24 hours to air out with charcoal bags extends shoe lifespan and prevents bacteria buildup.",
-    "more": [
-      {
-        "rank": "",
-        "name": "Woodlore Aromatic Red Cedar Shoe Trees Pair",
-        "image": "images/cedar_shoe_trees.jpg",
-        "alt": "Cedar shoe trees inside brown leather shoes",
-        "desc": "Crafted from natural red cedar to absorb moisture and maintain leather dress shoe shape.",
-        "bullets": [
-          "Natural fresh cedar fragrance",
-          "Prevents leather cracking & creasing",
-          "Brass expansion spring fitting"
-        ],
-        "link": "https://www.amazon.com/s?k=cedar+shoe+trees+pair"
-      },
-      {
-        "rank": "",
-        "name": "FunkAway Max Strength Shoe Odor Spray",
-        "image": "images/odor_spray.jpg",
-        "alt": "White shoe deodorizer spray bottle beside sneakers",
-        "desc": "A heavy-duty compound spray that breaks down tough sweat molecules instead of masking them.",
-        "bullets": [
-          "OMIX-4 odor encap technology",
-          "Great for gym bags & cleats",
-          "Non-aerosol fine mist"
-        ],
-        "link": "https://www.amazon.com/s?k=funkaway+shoe+odor+spray"
-      },
-      {
-        "rank": "",
-        "name": "Odor-Eaters Washable Odor Insoles 3-Pack",
-        "image": "images/odor_insoles.jpg",
-        "alt": "Washable shoe insoles beside a white sneaker",
-        "desc": "Cushioned insoles activated with charcoal and baking soda that fit into any sneaker.",
-        "bullets": [
-          "Destroys odor on contact",
-          "Trim-to-fit shoe sizing",
-          "Hand washable & reusable"
-        ],
-        "link": "https://www.amazon.com/s?k=odoreaters+washable+insoles"
-      }
-    ],
-    "rec_h2": "The best shoe care combination",
-    "rec_copy": "Drop charcoal bags into everyday sneakers overnight and use an electric shoe dryer for wet work boots or post-workout running shoes.",
-    "rec_links": [
-      {
-        "link": "https://www.amazon.com/dp/B07GQF718S",
-        "label": "View Charcoal Bags"
-      },
-      {
-        "link": "https://www.amazon.com/dp/B001J4HQ76",
-        "label": "View Shoe Dryer"
-      }
-    ],
-    "table_rows": [
-      {
-        "name": "Product",
-        "link": "",
-        "cells": [
-          "Best for",
-          "What it helps with",
-          "Why people like it"
-        ]
-      },
-      {
-        "name": "Charcoal Deodorizer Bags",
-        "link": "https://www.amazon.com/dp/B07GQF718S",
-        "cells": [
-          "Sneakers & casual shoes",
-          "Overnight moisture absorption",
-          "100% natural, reusable 2 years"
-        ]
-      },
-      {
-        "name": "Electric Shoe Dryer",
-        "link": "https://www.amazon.com/dp/B001J4HQ76",
-        "cells": [
-          "Work boots & sports gear",
-          "Drying wet sweat & rain dampness",
-          "Silent thermal gentle warm drying"
-        ]
-      },
-      {
-        "name": "Cedar Shoe Trees",
-        "link": "https://www.amazon.com/s?k=cedar+shoe+trees+pair",
-        "cells": [
-          "Dress shoes & leather boots",
-          "Preserving shape & cedar aroma",
-          "Aromatic natural red cedar wood"
-        ]
-      },
-      {
-        "name": "FunkAway Odor Spray",
-        "link": "https://www.amazon.com/s?k=funkaway+shoe+odor+spray",
-        "cells": [
-          "Gym bags & cleats",
-          "Breaking down heavy sweat molecules",
-          "Fast-acting molecular spray"
-        ]
-      }
+   },
+   {
+    "name": "10,000mAh Power Bank",
+    "link": "https://www.amazon.com/dp/B0D7DKJ75M",
+    "cells": [
+     "On-the-go travel",
+     "Charging without outlet access",
+     "Wireless magnetic attachment"
     ]
-  },
-  {
-    "slug": "no-more-snoozing-alarms",
-    "problem": "a> / Snoozing Alarms",
-    "eyebrow": "Wake Up & Sleep Habits",
-    "h1": "No More Snoozing Alarms: 5 Hacks To Wake Up Rested",
-    "title": "No More Snoozing Alarms",
-    "description": "Practical ways to stop hitting snooze, including sunrise light alarm clocks, runaway wheels, and step-on rug pressure alarm mats.",
-    "lead": "Hitting snooze 5 times disrupts your sleep cycles and leaves you groggy. A sunrise simulation alarm light or a runaway wheel alarm gets you out of bed energized on the first attempt.",
-    "chips": [
-      "Energy Booster",
-      "Gentle Light Wakeup",
-      "Heavy Sleeper Approved"
-    ],
-    "cover_image": "images/sunrise_cover.jpg",
-    "cover_alt": "Sunrise alarm clock glowing on a bedside table at dawn",
-    "start_h2": "If you only try one thing, get a sunrise alarm clock.",
-    "start_copy": "The most natural fix for morning fatigue is a Sunrise Simulation Alarm Clock . It gradually brightens your bedroom 30 minutes before your alarm time, signalling your brain naturally to wake up.",
-    "start_link": "https://www.amazon.com/dp/B0093162RM",
-    "picks": [
-      {
-        "rank": "Best overall fix",
-        "name": "Philips SmartSleep Sunrise Alarm Clock",
-        "image": "images/sunrise_clock.jpg",
-        "alt": "Philips SmartSleep sunrise alarm light",
-        "desc": "Clinically proven to wake you up feeling more refreshed using natural light progression and bird sounds.",
-        "bullets": [
-          "Simulates natural sunrise & sunset",
-          "5 natural wake-up sounds & FM radio",
-          "Built-in soft nightlight lamp"
-        ],
-        "link": "https://www.amazon.com/dp/B0093162RM",
-        "asin": "B0093162RM"
-      },
-      {
-        "rank": "Best heavy sleeper fix",
-        "name": "Clocky Extra Loud Alarm Clock on Wheels",
-        "image": "images/clocky_runner.jpg",
-        "alt": "Wheeled runaway alarm clock on a nightstand",
-        "desc": "When the alarm goes off, it jumps 3 feet off your nightstand and rolls away beeping, forcing you out of bed!",
-        "bullets": [
-          "Jumps from up to 3ft high",
-          "Loud beep pattern forces physical action",
-          "Rugged shockproof wheels"
-        ],
-        "link": "https://www.amazon.com/dp/B004MSMUGI",
-        "asin": "B004MSMUGI"
-      }
-    ],
-    "why_h2": "Snoozing is caused by waking up abruptly in deep sleep.",
-    "why_copy": "Jolting awake to a harsh phone alarm forces your brain into \"sleep inertia.\" Light therapy alarms gradually shift your body into light sleep phase so waking up feels effortless.",
-    "tip_title": "The Across-the-Room Phone Trick",
-    "tip_copy": "Place your smartphone charging station on the far side of your bedroom. Standing up to silence your alarm breaks the physical inertia of staying in bed.",
-    "more": [
-      {
-        "rank": "",
-        "name": "Ruggie Step-On Pressure Alarm Mat",
-        "image": "images/pressure_alarm_mat.jpg",
-        "alt": "Alarm mat on the floor beside a bed",
-        "desc": "Requires you to place both feet on the memory foam floor mat for 3 full seconds to turn off.",
-        "bullets": [
-          "Plush memory foam rug top",
-          "Plays customizable motivational audio",
-          "Guarantees you stand up out of bed"
-        ],
-        "link": "https://www.amazon.com/s?k=ruggie+step+on+alarm+mat"
-      },
-      {
-        "rank": "",
-        "name": "Sonic Bomb Loud Alarm with Bed Shaker",
-        "image": "images/sonic_alarm_shaker.jpg",
-        "alt": "Loud alarm clock with a wired bed shaker on a nightstand",
-        "desc": "Features a 113dB extra-loud alarm and a vibrating pad under your mattress for deep sleepers.",
-        "bullets": [
-          "113dB adjustable volume",
-          "Powerful mattress bed shaker puck",
-          "Red alert flashing lights"
-        ],
-        "link": "https://www.amazon.com/s?k=sonic+bomb+alarm+with+bed+shaker"
-      },
-      {
-        "rank": "",
-        "name": "Smart Wi-Fi Plug Outlet 2-Pack",
-        "image": "images/smart_plug.jpg",
-        "alt": "Smart plug plugged into a wall outlet",
-        "desc": "Automates your bedroom lamp to turn on automatically at 6:30 AM every morning.",
-        "bullets": [
-          "Schedules via smartphone app",
-          "Voice control compatible",
-          "Super affordable lighting fix"
-        ],
-        "link": "https://www.amazon.com/s?k=smart+wifi+plug+outlet+2pack"
-      }
-    ],
-    "rec_h2": "The ultimate wake-up formula",
-    "rec_copy": "Use a sunrise alarm clock for gentle light progression and set a smart plug timer to turn your room lights on automatically.",
-    "rec_links": [
-      {
-        "link": "https://www.amazon.com/dp/B0093162RM",
-        "label": "View Sunrise Clock"
-      },
-      {
-        "link": "https://www.amazon.com/dp/B004MSMUGI",
-        "label": "View Rolling Alarm"
-      }
-    ],
-    "table_rows": [
-      {
-        "name": "Product",
-        "link": "",
-        "cells": [
-          "Best for",
-          "What it helps with",
-          "Why people like it"
-        ]
-      },
-      {
-        "name": "Sunrise Alarm Clock",
-        "link": "https://www.amazon.com/dp/B0093162RM",
-        "cells": [
-          "Gentle natural waking",
-          "Reducing morning sleep inertia",
-          "Simulates natural light & birds"
-        ]
-      },
-      {
-        "name": "Clocky Wheel Alarm",
-        "link": "https://www.amazon.com/dp/B004MSMUGI",
-        "cells": [
-          "Chronic snooze hitters",
-          "Forcing physical movement",
-          "Rolls off nightstand beeping"
-        ]
-      },
-      {
-        "name": "Ruggie Alarm Mat",
-        "link": "https://www.amazon.com/s?k=ruggie+step+on+alarm+mat",
-        "cells": [
-          "Getting feet on the floor",
-          "Standing up immediately",
-          "Plush memory foam pressure mat"
-        ]
-      },
-      {
-        "name": "Sonic Bomb Shaker",
-        "link": "https://www.amazon.com/s?k=sonic+bomb+alarm+with+bed+shaker",
-        "cells": [
-          "Heavy sleepers / hearing impaired",
-          "113dB volume & mattress shaker",
-          "Vibrates mattress to wake you up"
-        ]
-      }
+   },
+   {
+    "name": "65W Wall Charger",
+    "link": "https://www.amazon.com/dp/B0DBPPN3HW",
+    "cells": [
+     "Desk & nightstand",
+     "Ultra-fast 25-minute charging",
+     "Charges phone and laptop together"
     ]
-  },
-  {
-    "slug": "no-more-stained-shirts",
-    "problem": "a> / Stained Shirts",
-    "eyebrow": "Laundry & Clothing Care",
-    "h1": "No More Stained Shirts: 5 Fast Stain Removal Fixes",
-    "title": "No More Stained Shirts",
-    "description": "Practical ways to remove stubborn stains from shirts, including stain removers, pre-treaters, and easy laundry hacks.",
-    "lead": "Spills and splatters ruin favorite shirts fast. A powerful stain pre-treater and an enzyme-based spray can lift tough marks before they set permanently.",
-    "chips": [
-      "Quick Action Required",
-      "Works on All Fabrics",
-      "No Bleach Needed"
-    ],
-    "cover_image": "images/stain_cover.jpg",
-    "cover_alt": "A white shirt being spot-treated with stain remover",
-    "start_h2": "If you only try one thing, get an enzyme stain remover spray.",
-    "start_copy": "The single most effective tool for stains is an Enzyme-Based Stain Remover Spray . It breaks down protein, oil, and tannin stains at the molecular level before they set.",
-    "start_link": "https://www.amazon.com/dp/B0BVY2XKJX",
-    "picks": [
-      {
-        "rank": "Best overall fix",
-        "name": "OxiClean MaxForce Stain Remover Spray",
-        "image": "images/stain_spray.jpg",
-        "alt": "OxiClean stain remover spray bottle",
-        "desc": "Best for everyday food, coffee, and grease stains that happen during meals.",
-        "bullets": [
-          "5-in-1 stain fighting power",
-          "Works on set-in stains",
-          "Safe for colors and whites"
-        ],
-        "link": "https://www.amazon.com/dp/B0BVY2XKJX",
-        "asin": "B0BVY2XKJX"
-      },
-      {
-        "rank": "Best budget fix",
-        "name": "Shout Advanced Stain Remover Gel",
-        "image": "images/shout_gel.jpg",
-        "alt": "Shout stain remover gel bottle",
-        "desc": "Thick gel formula that clings to fabric for deep penetration on tough grease and oil stains.",
-        "bullets": [
-          "Ultra-concentrated gel formula",
-          "Brush applicator scrubs in",
-          "Great for collar and cuff stains"
-        ],
-        "link": "https://www.amazon.com/dp/B00I9JKBH6",
-        "asin": "B00I9JKBH6"
-      }
-    ],
-    "why_h2": "Stains set permanently when they dry or get heated in the dryer.",
-    "why_copy": "Most people toss stained clothes straight into the laundry hamper and forget about them for days. By the time the washing machine runs, the stain has already bonded to the fabric fibers.",
-    "tip_title": "The 5-Minute Pre-Treat Rule",
-    "tip_copy": "Treat every stain within 5 minutes of it happening. Even just running cold water through the back of the fabric immediately can prevent 80% of stains from becoming permanent.",
-    "more": [
-      {
-        "rank": "",
-        "name": "Carbona Stain Devils Complete Kit",
-        "image": "images/carbona_kit.jpg",
-        "alt": "Carbona stain removal kit",
-        "desc": "A targeted 9-bottle kit where each formula tackles one specific stain type: ink, blood, rust, and more.",
-        "bullets": [
-          "9 specialized formulas",
-          "Targets specific stain types",
-          "Includes treatment guide"
-        ],
-        "link": "https://www.amazon.com/s?k=carbona+stain+devils+kit"
-      },
-      {
-        "rank": "",
-        "name": "Grandma's Secret Spot Remover",
-        "image": "images/grandma_spot.jpg",
-        "alt": "Spot remover dropper bottle resting on a folded white shirt",
-        "desc": "A tiny bottle of concentrated spot cleaner that works miracles on oil-based stains and ring-around-the-collar.",
-        "bullets": [
-          "Concentrated formula",
-          "Works on oil and grease",
-          "Small bottle lasts months"
-        ],
-        "link": "https://www.amazon.com/s?k=grandmas+secret+spot+remover"
-      },
-      {
-        "rank": "",
-        "name": "Tide To Go Instant Stain Remover Pen",
-        "image": "images/tide_pen.jpg",
-        "alt": "Tide To Go stain remover pen",
-        "desc": "A pocket-sized pen that erases fresh stains on the spot before they have time to set.",
-        "bullets": [
-          "Fits in pocket or purse",
-          "No water needed",
-          "Works in under 60 seconds"
-        ],
-        "link": "https://www.amazon.com/s?k=tide+to+go+stain+remover+pen"
-      }
-    ],
-    "rec_h2": "The best stain-fighting combo",
-    "rec_copy": "Keep a spray bottle of OxiClean at home and a Tide pen in your bag for emergencies. That pair handles 95% of everyday stains.",
-    "rec_links": [
-      {
-        "link": "https://www.amazon.com/dp/B0BVY2XKJX",
-        "label": "View Stain Spray"
-      },
-      {
-        "link": "https://www.amazon.com/s?k=tide+to+go+stain+remover+pen",
-        "label": "View Tide Pen"
-      }
-    ],
-    "table_rows": [
-      {
-        "name": "Product",
-        "link": "",
-        "cells": [
-          "Best for",
-          "What it helps with",
-          "Why people like it"
-        ]
-      },
-      {
-        "name": "OxiClean MaxForce",
-        "link": "https://www.amazon.com/dp/B0BVY2XKJX",
-        "cells": [
-          "Everyday food stains",
-          "Breaking down proteins & tannins",
-          "5-in-1 cleaning power, safe on colors"
-        ]
-      },
-      {
-        "name": "Shout Advanced Gel",
-        "link": "https://www.amazon.com/s?k=shout+advanced+gel",
-        "cells": [
-          "Grease & oil stains",
-          "Deep scrub penetration",
-          "Brush applicator for tough marks"
-        ]
-      },
-      {
-        "name": "Carbona Stain Devils Kit",
-        "link": "https://www.amazon.com/s?k=carbona+stain+devils+kit",
-        "cells": [
-          "Specific tough stains",
-          "Targeting ink, blood, rust individually",
-          "9-bottle specialist formula set"
-        ]
-      },
-      {
-        "name": "Tide To Go Pen",
-        "link": "https://www.amazon.com/s?k=tide+to+go+pen",
-        "cells": [
-          "On-the-go emergencies",
-          "Instant spot treatment anywhere",
-          "Pocket size, no water needed"
-        ]
-      }
+   },
+   {
+    "name": "Fast Car Charger",
+    "link": "https://www.amazon.com/s?k=metal+fast+car+charger",
+    "cells": [
+     "Commuters & drivers",
+     "Powering during navigation",
+     "Compact flush metal design"
     ]
-  },
-  {
-    "slug": "no-more-tangled-cables",
-    "problem": "a> / Tangled Cables",
-    "eyebrow": "Desk & Charger Organization",
-    "h1": "No More Tangled Cables: 5 Smart Desk & Cord Fixes",
-    "title": "No More Tangled Cables",
-    "description": "Practical ways to stop messy desk wires and charger cords, including silicone cable clips, under-desk power boxes, and velcro ties.",
-    "lead": "Cables slipping behind desks or coiling on the floor create visual chaos and slow you down. A few adhesive silicone clips and velcro straps keep your workspace completely clean.",
-    "chips": [
-      "Under $20 Fixes",
-      "Instant Clean Desk",
-      "Zero Setup Effort"
-    ],
-    "cover_image": "images/desk_cables_cover.jpg",
-    "cover_alt": "A tidy desk with cables kept in place",
-    "start_h2": "If you only try one thing, make it adhesive cable clips.",
-    "start_copy": "The fastest desk fix is a pack of Silicone Cable Organizer Clips . They lock phone, smartwatch, and laptop chargers to the edge of your desk so cords never fall to the floor.",
-    "start_link": "https://www.amazon.com/dp/B07Y6HZFB3",
-    "picks": [
-      {
-        "rank": "Best overall fix",
-        "name": "TviewSmart Adhesive Cord Clips (5-Pack)",
-        "image": "images/cable_clips.jpg",
-        "alt": "Adhesive silicone cable clips holding charging cables along a desk edge",
-        "desc": "Best for nightstands and desks where charging cables constantly fall behind furniture.",
-        "bullets": [
-          "Strong 3M adhesive backing",
-          "Holds up to 5 cords per channel",
-          "Flexible durable silicone"
-        ],
-        "link": "https://www.amazon.com/dp/B07Y6HZFB3",
-        "asin": "B07Y6HZFB3"
-      },
-      {
-        "rank": "Best for power strips",
-        "name": "D-Line Cable Management Box",
-        "image": "images/cable_management_box.jpg",
-        "alt": "Black cable management box with a power strip inside",
-        "desc": "Hides bulky power strips, surge protectors, and messy wire coils inside a clean ventilated box.",
-        "bullets": [
-          "Hides all power blocks from view",
-          "Keeps dust away from outlets",
-          "Child & pet proof cover"
-        ],
-        "link": "https://www.amazon.com/dp/B00846FO0I",
-        "asin": "B00846FO0I"
-      }
-    ],
-    "why_h2": "Wires tangle when excess length has nowhere to rest.",
-    "why_copy": "Cables tangle because long 6ft cords lie loosely on floors and desks. Bundling excess wire length with reusable velcro ties prevents knotting and keeps cords taut.",
-    "tip_title": "The 30-Second Desk Cable Reset",
-    "tip_copy": "Stick clips along the back edge of your desk, bundle power strip wires into a box underneath, and anchor your daily charger tips right next to your keyboard.",
-    "more": [
-      {
-        "rank": "",
-        "name": "Reusable Velcro Cable Ties 50-Pack",
-        "image": "images/velcro_ties.jpg",
-        "alt": "Roll of hook-and-loop cable ties with loose ties",
-        "desc": "Reusable fabric straps for wrapping laptop chargers, appliance cords, and headphone cables.",
-        "bullets": [
-          "Adjustable velcro closure",
-          "No cutting or zip-ties required",
-          "Great for travel bags"
-        ],
-        "link": "https://www.amazon.com/s?k=reusable+velcro+cable+ties"
-      },
-      {
-        "rank": "",
-        "name": "Under-Desk Wire Mesh Tray",
-        "image": "images/under_desk_cable_tray.jpg",
-        "alt": "Under-desk cable tray holding a power strip and coiled cables",
-        "desc": "Clamps directly onto the underside of your desk to carry heavy power bricks out of sight.",
-        "bullets": [
-          "No-drill clamp mounting",
-          "Heavy-duty steel wire construction",
-          "Fits any standing desk"
-        ],
-        "link": "https://www.amazon.com/s?k=under+desk+cable+tray+clamp"
-      },
-      {
-        "rank": "",
-        "name": "Flexible Neoprene Cable Sleeve",
-        "image": "images/cable_sleeve.jpg",
-        "alt": "Black zippered cable sleeve holding cables",
-        "desc": "Zips multiple cords together into one clean unified tube for TV setups and monitor arms.",
-        "bullets": [
-          "Zippers join sleeves together",
-          "Neoprene heat-resistant fabric",
-          "Instant clean bundle look"
-        ],
-        "link": "https://www.amazon.com/s?k=neoprene+cable+sleeve"
-      }
-    ],
-    "rec_h2": "The ultimate clean-desk formula",
-    "rec_copy": "Use cable clips on your desk surface and an under-desk cable box for your power strip. Your desk will look completely cord-free.",
-    "rec_links": [
-      {
-        "link": "https://www.amazon.com/dp/B07Y6HZFB3",
-        "label": "View Cable Clips"
-      },
-      {
-        "link": "https://www.amazon.com/dp/B00846FO0I",
-        "label": "View Cable Box"
-      }
-    ],
-    "table_rows": [
-      {
-        "name": "Product",
-        "link": "",
-        "cells": [
-          "Best for",
-          "What it helps with",
-          "Why people like it"
-        ]
-      },
-      {
-        "name": "Silicone Cable Clips",
-        "link": "https://www.amazon.com/dp/B07Y6HZFB3",
-        "cells": [
-          "Desk edges & nightstands",
-          "Keeping daily charger tips accessible",
-          "Strong adhesive, easy to use"
-        ]
-      },
-      {
-        "name": "Cable Hider Box",
-        "link": "https://www.amazon.com/dp/B00846FO0I",
-        "cells": [
-          "Power strips & surge blocks",
-          "Hiding messy outlet clusters",
-          "Clean white box aesthetic"
-        ]
-      },
-      {
-        "name": "Velcro Cable Ties",
-        "link": "https://www.amazon.com/s?k=reusable+velcro+cable+ties",
-        "cells": [
-          "Travel & coiling excess length",
-          "Preventing loose wire tangling",
-          "Reusable and cheap 50-pack"
-        ]
-      },
-      {
-        "name": "Neoprene Cable Sleeve",
-        "link": "https://www.amazon.com/s?k=neoprene+cable+sleeve",
-        "cells": [
-          "TVs & dual monitor setups",
-          "Bundling multiple wires into one tube",
-          "Zip closure and flexible fabric"
-        ]
-      }
+   },
+   {
+    "name": "Braided Cable Pack",
+    "link": "https://www.amazon.com/s?k=braided+fast+charging+cables+3pack",
+    "cells": [
+     "Everyday durable use",
+     "Replacing broken fraying cords",
+     "Nylon strength and extra length"
     ]
-  },
-  {
-    "slug": "no-more-wrinkled-clothes",
-    "problem": "a> / Wrinkled Clothes",
-    "eyebrow": "Fast Clothing Care",
-    "h1": "No More Wrinkled Clothes: 5 Steamer & Wrinkle Fixes",
-    "title": "No More Wrinkled Clothes",
-    "description": "Practical ways to remove fabric wrinkles fast, including handheld garment steamers, anti-wrinkle sprays, and travel folding sleeves.",
-    "lead": "Dragging out an ironing board takes up too much time. A compact handheld garment steamer or anti-wrinkle fabric spray smooths shirts and suits right on the hanger in under 2 minutes.",
-    "chips": [
-      "2-Minute Routine",
-      "Travel Essential",
-      "No Ironing Board"
+   }
+  ]
+ },
+ {
+  "slug": "no-more-lost-keys",
+  "problem": "a> / Lost Keys",
+  "eyebrow": "A simple everyday fix",
+  "h1": "No More Lost Keys: 5 Smart Fixes That Actually Work",
+  "title": "No More Lost Keys",
+  "description": "Practical ways to stop losing your keys, including trackers, key holders, and simple entryway organizers that make life easier.",
+  "lead": "When people lose their keys, they are not browsing for inspiration. They want a fix now. The best solution is a small system: one tracker, one obvious drop zone, and one backup that matches how you live.",
+  "chips": [
+   "Easy to try",
+   "Works for different budgets",
+   "Simple to set up"
+  ],
+  "cover_image": "images/NoLostKeysHomeImage.jpg",
+  "cover_alt": "Keys with an Apple AirTag attached",
+  "start_h2": "If you only try one thing, make it this.",
+  "start_copy": "The fastest fix for most people is an Apple AirTag . It is easy to understand, easy to trust, and solves the exact panic people feel when their keys disappear.",
+  "start_link": "https://www.amazon.com/dp/B0GJTFXNRX",
+  "picks": [
+   {
+    "rank": "Best overall fix",
+    "name": "Apple AirTag (2nd Generation) - 1 Pack",
+    "image": "images/AppleAirTag.jpg",
+    "alt": "Apple AirTag on a keyring",
+    "desc": "Best for iPhone users who want the fastest possible recovery option with almost no learning curve.",
+    "bullets": [
+     "Easy to set up",
+     "Fast to check when keys go missing",
+     "Great if you want one clear solution"
     ],
-    "cover_image": "images/NoMoreWrinkledClothesHome.jpg",
-    "cover_alt": "Clothes steamer cover",
-    "start_h2": "If you only try one thing, get a compact handheld steamer.",
-    "start_copy": "The fastest fix for morning prep is a handheld garment steamer . It heats up in 20 seconds and relaxes wrinkles on dress shirts, skirts, and curtains effortlessly.",
-    "start_link": "https://www.amazon.com/dp/B006CR9KGA",
-    "picks": [
-      {
-        "rank": "Best overall fix",
-        "name": "Conair Portable Handheld Fabric Steamer",
-        "image": "images/fast_steamer.jpg",
-        "alt": "Handheld steamer freshening a shirt on a hanger",
-        "desc": "Compact, powerful continuous steam output, and leakproof at any angle for quick morning touch-ups.",
-        "bullets": [
-          "20-second fast heat up",
-          "Continuous steam lock switch",
-          "Compact enough for a carry-on"
-        ],
-        "link": "https://www.amazon.com/dp/B006CR9KGA",
-        "asin": "B006CR9KGA"
-      },
-      {
-        "rank": "Best no-heat fix",
-        "name": "Downy Wrinkle Releaser Spray (33.8 oz)",
-        "image": "images/wrinkle_spray.jpg",
-        "alt": "Blue wrinkle releaser spray bottle",
-        "desc": "Spray, tug, and smooth with your hands! Perfect for hotel rooms or casual T-shirts without electricity.",
-        "bullets": [
-          "Instant spray and smooth action",
-          "Leaves a fresh clean scent",
-          "One bottle lasts months"
-        ],
-        "link": "https://www.amazon.com/dp/B00JKSYPNQ",
-        "asin": "B00JKSYPNQ"
-      }
+    "link": "https://www.amazon.com/dp/B0GJTFXNRX",
+    "asin": "B0GJTFXNRX"
+   },
+   {
+    "rank": "Best budget / Android-friendly",
+    "name": "Tile Mate",
+    "image": "images/Tile.jpg",
+    "alt": "Tile Mate tracker",
+    "desc": "A simple backup pick for people who want a familiar tracker without jumping to the Apple ecosystem.",
+    "bullets": [
+     "Good lower-cost alternative",
+     "Easy to understand and use",
+     "Helpful if you want something simple"
     ],
-    "why_h2": "Clothes wrinkle when stored tightly packed or left in dryers.",
-    "why_copy": "Suitcases and overfilled laundry hampers crush fabric fibers. Steaming uses gentle heat and moisture to relax thread memory without damaging delicate fabrics like silk or wool.",
-    "tip_title": "The Shower Steam Hack",
-    "tip_copy": "Traveling without a steamer? Hang your shirt on the bathroom door while taking a hot shower. The ambient humidity smooths out minor packing creases automatically.",
-    "more": [
-      {
-        "rank": "",
-        "name": "Eagle Creek Garment Packing Folder",
-        "image": "images/clothes_folder.jpg",
-        "alt": "Garment packing folder",
-        "desc": "A rigid packing board that keeps button-down shirts and dress pants crease-free in carry-on luggage.",
-        "bullets": [
-          "Holds up to 12 garments",
-          "Fits standard carry-on bags",
-          "Includes folding template board"
-        ],
-        "link": "https://www.amazon.com/s?k=garment+packing+folder+board"
-      },
-      {
-        "rank": "",
-        "name": "Heat-Resistant Silicone Ironing Mat",
-        "image": "images/iron_matt.jpg",
-        "alt": "Silicone ironing mat with a steam iron and a folded shirt",
-        "desc": "Turns any tabletop, dryer top, or desk into an instant ironing surface without a clunky board.",
-        "bullets": [
-          "Heat resistant up to 450°F",
-          "Non-slip silicone backing",
-          "Rolls up for easy storage"
-        ],
-        "link": "https://www.amazon.com/s?k=silicone+ironing+mat"
-      },
-      {
-        "rank": "",
-        "name": "Organic New Zealand Wool Dryer Balls 6-Pack",
-        "image": "images/dryer_balls.jpg",
-        "alt": "Wool dryer balls in a basket beside folded towels",
-        "desc": "Reduces static and wrinkles in the dryer naturally while cutting drying time by 25%.",
-        "bullets": [
-          "100% organic wool",
-          "Replaces chemical dryer sheets",
-          "Reusable for 1,000+ loads"
-        ],
-        "link": "https://www.amazon.com/s?k=wool+dryer+balls+6pack"
-      }
+    "link": "https://www.amazon.com/dp/B0D632MHWP",
+    "asin": "B0D632MHWP"
+   }
+  ],
+  "why_h2": "Losing keys is usually a system failure, not a memory failure.",
+  "why_copy": "Keys go missing when they are allowed to land in too many temporary places: jacket pockets, counters, bags, cup holders, and random flat surfaces. A good setup does not just help you find keys after the fact. It reduces the chance of losing them in the first place.",
+  "tip_title": "Why most people fail at this",
+  "tip_copy": "Most people try random solutions. What works better is one smart tracker plus one visible home base. That combination solves the panic problem and the habit problem at the same time.",
+  "more": [
+   {
+    "rank": "",
+    "name": "Esky RF Item Locator",
+    "image": "images/Esky RF Item Locator1.jpg",
+    "alt": "Esky RF Item Locator placeholder",
+    "desc": "A nice choice if you do not want to depend on an app and prefer a simple remote-style finder.",
+    "bullets": [
+     "No app required",
+     "Very straightforward to understand",
+     "Good if you like simple gadgets"
     ],
-    "rec_h2": "The best anti-wrinkle combination",
-    "rec_copy": "Use a handheld steamer at home for morning outfits and pack a bottle of wrinkle release spray in your luggage for trips.",
-    "rec_links": [
-      {
-        "link": "https://www.amazon.com/dp/B006CR9KGA",
-        "label": "View Handheld Steamer"
-      },
-      {
-        "link": "https://www.amazon.com/dp/B00JKSYPNQ",
-        "label": "View Wrinkle Spray"
-      }
+    "link": "https://www.amazon.com/s?k=Esky+RF+Item+Locator"
+   },
+   {
+    "rank": "",
+    "name": "Lwenki Key Holder Wall Mount",
+    "image": "images/Lwenki Key Holder Wall Mount.jpg",
+    "alt": "Wall key holder placeholder",
+    "desc": "A simple wall mount can make a big difference if your keys never seem to land in the same place twice.",
+    "bullets": [
+     "Easy to place by the door",
+     "Helps create one consistent home for your keys",
+     "Cheap and practical"
     ],
-    "table_rows": [
-      {
-        "name": "Product",
-        "link": "",
-        "cells": [
-          "Best for",
-          "What it helps with",
-          "Why people like it"
-        ]
-      },
-      {
-        "name": "Handheld Steamer",
-        "link": "https://www.amazon.com/dp/B006CR9KGA",
-        "cells": [
-          "Daily morning prep",
-          "Fast 20-second wrinkle relaxation",
-          "No iron board, leakproof steam"
-        ]
-      },
-      {
-        "name": "Wrinkle Release Spray",
-        "link": "https://www.amazon.com/dp/B00JKSYPNQ",
-        "cells": [
-          "Hotels & travel",
-          "Instant no-heat fabric smoothing",
-          "Spray & smooth with hands"
-        ]
-      },
-      {
-        "name": "Packing Folder Board",
-        "link": "https://www.amazon.com/s?k=garment+packing+folder+board",
-        "cells": [
-          "Suitcase packing",
-          "Preventing creases during flights",
-          "Holds 12 folded dress shirts"
-        ]
-      },
-      {
-        "name": "Wool Dryer Balls",
-        "link": "https://www.amazon.com/s?k=wool+dryer+balls+6pack",
-        "cells": [
-          "Laundry routine",
-          "Softening clothes & cutting static",
-          "Natural, reusable 1,000+ loads"
-        ]
-      }
+    "link": "https://www.amazon.com/s?k=Lwenki+Key+Holder+Wall+Mount"
+   },
+   {
+    "rank": "",
+    "name": "Umbra Trigg Entryway Organizer",
+    "image": "images/Umbra Trigg Entryway Organizer.jpg",
+    "alt": "Home base organizer placeholder",
+    "desc": "A good pick if you want a dedicated drop zone that helps your entryway feel calmer and more put together.",
+    "bullets": [
+     "Keeps small essentials together",
+     "Looks nicer than a random pile on the counter",
+     "Pairs naturally with a hook or tracker"
+    ],
+    "link": "https://www.amazon.com/s?k=Umbra+Trigg+Organizer"
+   }
+  ],
+  "rec_h2": "The best combination for most people",
+  "rec_copy": "Get an AirTag and a wall key holder. That pairing covers both major failure points: finding keys after they disappear and keeping them from wandering in the first place.",
+  "rec_links": [
+   {
+    "link": "https://www.amazon.com/s?k=Lwenki+Key+Holder+Wall+Mount",
+    "label": "View Wall Key Holder"
+   },
+   {
+    "link": "https://www.amazon.com/s?k=Umbra+Trigg+Organizer",
+    "label": "View Home Base Organizer"
+   }
+  ],
+  "table_rows": [
+   {
+    "name": "Product",
+    "link": "",
+    "cells": [
+     "Best for",
+     "What it helps with",
+     "Why people like it"
     ]
-  }
+   },
+   {
+    "name": "Apple AirTag",
+    "link": "https://www.amazon.com/dp/B0GJTFXNRX",
+    "cells": [
+     "Fastest overall fix",
+     "Finding keys quickly",
+     "Simple, trusted, and easy to use"
+    ]
+   },
+   {
+    "name": "Tile Mate",
+    "link": "https://www.amazon.com/dp/B0D632MHWP",
+    "cells": [
+     "Lower-cost tracker option",
+     "Everyday backup tracking",
+     "Good alternative if you want a more budget-friendly tracker"
+    ]
+   },
+   {
+    "name": "Esky RF Item Locator",
+    "link": "https://www.amazon.com/s?k=esky+rf+item+locator",
+    "cells": [
+     "No-app simplicity",
+     "Simple remote-based finding",
+     "Easy to understand if you do not want an app"
+    ]
+   },
+   {
+    "name": "Lwenki Key Holder Wall Mount",
+    "link": "https://www.amazon.com/s?k=Lwenki+Key+Holder+Wall+Mount",
+    "cells": [
+     "Daily habit fix",
+     "Keeping keys in one visible place",
+     "Cheap, practical, and easy to install"
+    ]
+   },
+   {
+    "name": "Umbra Trigg Organizer",
+    "link": "https://www.amazon.com/s?k=Umbra+Trigg+Organizer",
+    "cells": [
+     "Entryway system builder",
+     "Creating a drop zone for small essentials",
+     "Makes the entryway feel more organized"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "no-more-messy-car",
+  "problem": "a> / Messy Car",
+  "eyebrow": "On-the-Go Car Organization",
+  "h1": "No More Messy Car: 5 Smart Automotive Fixes",
+  "title": "No More Messy Car",
+  "description": "Practical ways to keep your car organized and clean, including seat back organizers, waterproof trash cans, and seat gap fillers.",
+  "lead": "Fast food wrappers, water bottles, and loose items rolling on seats turn commutes into stressful clutter. A leakproof car trash can and seat gap fillers keep your interior spotless.",
+  "chips": [
+   "Commuter Favorite",
+   "Kid & Pet Friendly",
+   "Leakproof Fixes"
+  ],
+  "cover_image": "images/clean_car_cover.jpg",
+  "cover_alt": "Clean car back seat with a seat-back organizer",
+  "start_h2": "If you only try one thing, get a waterproof car trash can.",
+  "start_copy": "The single best upgrade for any car is a Waterproof Hanging Car Trash Can . Having a dedicated leakproof bin stops trash from landing in door pockets or under seats.",
+  "start_link": "https://www.amazon.com/dp/B009FREAGO",
+  "picks": [
+   {
+    "rank": "Best overall fix",
+    "name": "Waterproof Hanging Car Trash Can",
+    "image": "images/car_trash_can.jpg",
+    "alt": "Car trash can hanging on the back of a car seat",
+    "desc": "Best for commuters and families who want a leakproof place for tissues, wrappers, and coffee cups.",
+    "bullets": [
+     "100% leakproof vinyl lining",
+     "Adjustable strap attaches anywhere",
+     "Leakproof lining wipes clean"
+    ],
+    "link": "https://www.amazon.com/dp/B009FREAGO",
+    "asin": "B009FREAGO"
+   },
+   {
+    "rank": "Best drop protection",
+    "name": "Car Seat Gap Filler Organizers Pair",
+    "image": "images/car_seat_gap_filler.jpg",
+    "alt": "Car seat gap filler organizers pair",
+    "desc": "Blocks the annoying gap between your seat and center console so phones and keys never fall through.",
+    "bullets": [
+     "Fills the \"drop zone\" gap",
+     "Moves smoothly with seat adjustment",
+     "Doubles as a small storage pocket"
+    ],
+    "link": "https://www.amazon.com/dp/B0CBJTXH64",
+    "asin": "B0CBJTXH64"
+   }
+  ],
+  "why_h2": "Cars lack built-in storage for everyday trash and accessories.",
+  "why_copy": "Automakers design sleek dashboards but leave zero room for trash bags or tissue boxes. Adding aftermarket seat-back organizers creates dedicated compartments for everything.",
+  "tip_title": "The Gas Station Clean-Out Trick",
+  "tip_copy": "Empty your hanging car trash can every single time you stop to get gas. Keeping the bin empty ensures trash never overflows onto your floor mats.",
+  "more": [
+   {
+    "rank": "",
+    "name": "Backseat Organizer with Touchscreen Tablet Holder",
+    "image": "images/backseat_organizer.jpg",
+    "alt": "Backseat organizer with touchscreen tablet holder",
+    "desc": "Keeps kids' snacks, drinks, toys, and iPads organized on long road trips.",
+    "bullets": [
+     "Clear touchscreen tablet window",
+     "9 spacious mesh pockets",
+     "Durable waterproof fabric"
+    ],
+    "link": "https://www.amazon.com/s?k=backseat+organizer+tablet+holder"
+   },
+   {
+    "rank": "",
+    "name": "Collapsible Trunk Organizer with Tie-Down Straps",
+    "image": "images/trunk_organizer.jpg",
+    "alt": "Collapsible trunk organizer with tie-down straps",
+    "desc": "Prevents groceries, sports gear, and emergency tools from sliding around your trunk.",
+    "bullets": [
+     "Non-slip bottom rubber pads",
+     "Adjustable compartment dividers",
+     "Folds completely flat"
+    ],
+    "link": "https://www.amazon.com/s?k=collapsible+trunk+organizer"
+   },
+   {
+    "rank": "",
+    "name": "Car Headrest Purse & Grocery Hooks 4-Pack",
+    "image": "images/headrest_hooks.jpg",
+    "alt": "Car headrest purse and grocery bag hooks 4-pack",
+    "desc": "Heavy-duty metal hooks that hang purses, backpacks, and grocery bags off seat backs.",
+    "bullets": [
+     "Holds up to 44 lbs per hook",
+     "Rotates 360 degrees out of sight",
+     "No headrest removal required"
+    ],
+    "link": "https://www.amazon.com/s?k=car+headrest+hooks"
+   }
+  ],
+  "rec_h2": "The ultimate car cleanup combo",
+  "rec_copy": "Hang a leakproof trash bin on your console and pop gap fillers between your seats. That pair keeps your cabin completely clean.",
+  "rec_links": [
+   {
+    "link": "https://www.amazon.com/dp/B009FREAGO",
+    "label": "View Car Trash Can"
+   },
+   {
+    "link": "https://www.amazon.com/dp/B0CBJTXH64",
+    "label": "View Gap Fillers"
+   }
+  ],
+  "table_rows": [
+   {
+    "name": "Product",
+    "link": "",
+    "cells": [
+     "Best for",
+     "What it helps with",
+     "Why people like it"
+    ]
+   },
+   {
+    "name": "Car Trash Can",
+    "link": "https://www.amazon.com/dp/B009FREAGO",
+    "cells": [
+     "Daily commuters",
+     "Containing food wrappers & receipts",
+     "100% leakproof vinyl lining"
+    ]
+   },
+   {
+    "name": "Seat Gap Fillers",
+    "link": "https://www.amazon.com/dp/B0CBJTXH64",
+    "cells": [
+     "Driver seat area",
+     "Blocking dropped phones & keys",
+     "Fits snugly without slipping"
+    ]
+   },
+   {
+    "name": "Backseat Organizer",
+    "link": "https://www.amazon.com/s?k=backseat+organizer+tablet+holder",
+    "cells": [
+     "Families & road trips",
+     "Storing toys, drinks, and iPads",
+     "Clear touchscreen tablet pouch"
+    ]
+   },
+   {
+    "name": "Trunk Organizer",
+    "link": "https://www.amazon.com/s?k=collapsible+trunk+organizer",
+    "cells": [
+     "Groceries & sports gear",
+     "Preventing trunk sliding",
+     "Collapsible rigid walls"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "no-more-pet-hair",
+  "problem": "a> / Pet Hair",
+  "eyebrow": "Cleaner Pet-Friendly Home",
+  "h1": "No More Pet Hair Everywhere: Smart Fur Cleanup Fixes",
+  "title": "No More Pet Hair Everywhere",
+  "description": "Practical ways to stop pet fur buildup, including reusable couch rollers, pet vacuums, rubber brooms, and washable furniture covers.",
+  "lead": "Cat and dog fur clings stubbornly to couches, rugs, and clothing. A reusable pet hair roller and a rubber squeegee broom remove fur twice as fast as sticky lint tape.",
+  "chips": [
+   "Viral Favorite",
+   "No Sticky Tape Waste",
+   "Couches & Rugs"
+  ],
+  "cover_image": "images/pet_hair_cover.jpg",
+  "cover_alt": "Removing pet hair from a couch with a reusable roller",
+  "start_h2": "If you only try one thing, get a reusable pet hair couch roller.",
+  "start_copy": "The most satisfying fur tool is a ChomChom Reusable Pet Hair Roller . Rolling back and forth traps fur inside a built-in dust compartment without sticky sheets.",
+  "start_link": "https://www.amazon.com/dp/B00BAGTNAQ",
+  "picks": [
+   {
+    "rank": "Best overall fix",
+    "name": "ChomChom Reusable Pet Hair Roller",
+    "image": "images/pet_hair_remover.jpg",
+    "alt": "Reusable pet hair couch roller",
+    "desc": "Best for couches, armchairs, bedding, and car seats where fur embeds into fabric.",
+    "bullets": [
+     "No battery or sticky tape needed",
+     "Empties with one click",
+     "Works on dogs & cats fur"
+    ],
+    "link": "https://www.amazon.com/dp/B00BAGTNAQ",
+    "asin": "B00BAGTNAQ"
+   },
+   {
+    "rank": "Best budget fix",
+    "name": "Washable Sticky Lint Roller (4-Pack)",
+    "image": "images/washable_lint_roller.jpg",
+    "alt": "Washable sticky lint roller with two travel-size rollers",
+    "desc": "Washable sticky roller that lifts fur off clothes and furniture with no refills to buy.",
+    "bullets": [
+     "Easy one-handed use",
+     "Washable sheets, no refills to buy",
+     "Perfect for furniture and clothes"
+    ],
+    "link": "https://www.amazon.com/dp/B0899CS5K5",
+    "asin": "B0899CS5K5"
+   }
+  ],
+  "why_h2": "Vacuum brushes often clog or wrap fur around the roller bar.",
+  "why_copy": "Standard vacuums scatter fur airborne or tangle their roller heads. Rubber tools generate electrostatic friction that binds fur together into easy-to-grab rolls.",
+  "tip_title": "The 2-Minute Furniture Reset",
+  "tip_copy": "Run a rubber squeegee roller over your couch cushions before vacuuming. It lifts 90% of fur in seconds, leaving your vacuum filter clean.",
+  "more": [
+   {
+    "rank": "",
+    "name": "HEPA Air Purifier for Pet Dander & Fur",
+    "image": "images/hepa_air_purifier.jpg",
+    "alt": "HEPA air purifier for pet dander and fur",
+    "desc": "Traps floating airborne fur, dander, and odors before they land on furniture.",
+    "bullets": [
+     "H13 True HEPA filtration",
+     "Quiet sleep mode",
+     "Reduces allergy symptoms"
+    ],
+    "link": "https://www.amazon.com/s?k=hepa+air+purifier+pet+dander"
+   },
+   {
+    "rank": "",
+    "name": "Waterproof Washable Pet Couch Protector",
+    "image": "images/pet_couch_protector.jpg",
+    "alt": "Waterproof washable pet couch protector",
+    "desc": "Shields your main sofa from fur, mud, and scratches. Throw it in the washing machine weekly.",
+    "bullets": [
+     "Non-slip rubber backing",
+     "Water-resistant quilted fabric",
+     "Machine washable"
+    ],
+    "link": "https://www.amazon.com/s?k=waterproof+washable+pet+couch+cover"
+   },
+   {
+    "rank": "",
+    "name": "Deshedding Pet Grooming Gloves Pair",
+    "image": "images/deshedding_gloves.jpg",
+    "alt": "Deshedding pet grooming gloves pair",
+    "desc": "Groom your pet while petting them! Removes loose undercoat fur directly from the source.",
+    "bullets": [
+     "Soft silicone tips",
+     "Pets love the gentle massage",
+     "Fur peels off in one sheet"
+    ],
+    "link": "https://www.amazon.com/s?k=deshedding+pet+grooming+gloves"
+   },
+   {
+    "rank": "",
+    "name": "Car Seat Pet Hair Brush",
+    "image": "images/car_seat_pet_brush2.jpg",
+    "alt": "Rubber brush lifting pet hair from a car seat",
+    "desc": "Scrubs fur from car upholstery and travel gear so your ride stays clean between trips.",
+    "bullets": [
+     "Works on seats, carpets, and crevices",
+     "Compact enough for glove boxes",
+     "Clears fur without sticky tape"
+    ],
+    "link": "https://www.amazon.com/s?k=car+pet+hair+brush"
+   }
+  ],
+  "rec_h2": "The best fur-control combo",
+  "rec_copy": "Use a reusable ChomChom roller for daily couch touch-ups and a rubber broom for carpets once a week.",
+  "rec_links": [
+   {
+    "link": "https://www.amazon.com/dp/B00BAGTNAQ",
+    "label": "View Couch Roller"
+   },
+   {
+    "link": "https://www.amazon.com/s?k=rubber+squeegee+carpet+pet+hair+broom",
+    "label": "View Rubber Broom"
+   }
+  ],
+  "table_rows": [
+   {
+    "name": "Product",
+    "link": "",
+    "cells": [
+     "Best for",
+     "What it helps with",
+     "Why people like it"
+    ]
+   },
+   {
+    "name": "ChomChom Couch Roller",
+    "link": "https://www.amazon.com/dp/B00BAGTNAQ",
+    "cells": [
+     "Couches & bedding",
+     "Instant fabric fur removal",
+     "No sticky paper waste, push-button clean"
+    ]
+   },
+   {
+    "name": "Rubber Squeegee Broom",
+    "link": "https://www.amazon.com/s?k=rubber+squeegee+carpet+pet+hair+broom",
+    "cells": [
+     "Carpets & area rugs",
+     "Deep carpet fur extraction",
+     "Rubber bristles attract embedded hair"
+    ]
+   },
+   {
+    "name": "HEPA Air Purifier",
+    "link": "https://www.amazon.com/s?k=hepa+air+purifier+pet+dander",
+    "cells": [
+     "Airborne dander & fur",
+     "Reducing allergy triggers",
+     "Quiet H13 HEPA filtration"
+    ]
+   },
+   {
+    "name": "Grooming Gloves Pair",
+    "link": "https://www.amazon.com/s?k=deshedding+pet+grooming+gloves",
+    "cells": [
+     "Direct pet grooming",
+     "Stopping shedding at the source",
+     "Pets enjoy the petting motion"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "no-more-slow-wifi",
+  "problem": "a> / Slow WiFi",
+  "eyebrow": "Home Tech & Connectivity",
+  "h1": "No More Slow WiFi: 5 Upgrades For Seamless Internet",
+  "title": "No More Slow WiFi",
+  "description": "Practical ways to fix weak home WiFi, including mesh router systems, range extenders, and ethernet cables for lag-free streaming.",
+  "lead": "Buffering movies and dead zones in upstairs bedrooms are frustrating. Upgrading to a mesh WiFi system or adding a target range extender covers your whole home with high-speed internet.",
+  "chips": [
+   "Whole Home Speed",
+   "Eliminate Dead Zones",
+   "Easy App Setup"
+  ],
+  "cover_image": "images/slow_wifi_mesh.jpg",
+  "cover_alt": "Sleek white mesh WiFi node on desk",
+  "start_h2": "If you only try one thing, get a Mesh WiFi System.",
+  "start_copy": "The most reliable fix for homes over 1,500 sq ft is a Mesh WiFi System (3-Pack) . Instead of one router straining to reach every room, mesh nodes blanket your entire house in seamless coverage.",
+  "start_link": "https://www.amazon.com/dp/B09PRB1MZM",
+  "picks": [
+   {
+    "rank": "Best overall fix",
+    "name": "TP-Link Deco Mesh WiFi 6 System (3-Pack)",
+    "image": "images/mesh_wifi_system.jpg",
+    "alt": "Three white mesh wifi nodes on a wooden shelf",
+    "desc": "Covers up to 5,500 sq ft, eliminates dead zones, and seamlessly hands off devices as you walk from room to room.",
+    "bullets": [
+     "Super fast WiFi 6 speeds",
+     "Simple smartphone app setup",
+     "Supports 150+ connected devices"
+    ],
+    "link": "https://www.amazon.com/dp/B09PRB1MZM",
+    "asin": "B09PRB1MZM"
+   },
+   {
+    "rank": "Best budget fix",
+    "name": "Plug-In WiFi Range Extender",
+    "image": "images/wifi_extender.jpg",
+    "alt": "Plug-in WiFi range extender",
+    "desc": "Great if you only have one single weak spot, such as a garage or back patio, and don't want a full mesh setup.",
+    "bullets": [
+     "Plugs into standard wall outlet",
+     "One-touch WPS button sync",
+     "Compact discreet design"
+    ],
+    "link": "https://www.amazon.com/dp/B083R46CV8",
+    "asin": "B083R46CV8"
+   }
+  ],
+  "why_h2": "Old ISP routers cannot penetrate thick walls or multiple floors.",
+  "why_copy": "Standard ISP-provided single routers struggle to broadcast through drywall, brick, and plumbing pipes. Placing mesh nodes in open central areas allows signals to bypass structural obstacles easily.",
+  "tip_title": "The Router Height Rule",
+  "tip_copy": "Elevate your router or mesh nodes onto a shelf or desk rather than putting them on the floor or behind a TV. Elevated placement improves signal distribution by up to 30%.",
+  "more": [
+   {
+    "rank": "",
+    "name": "Cat 8 Flat Ethernet Cable 50ft",
+    "image": "images/ethernet_cable.jpg",
+    "alt": "Coiled white ethernet cable with RJ45 connectors",
+    "desc": "The ultimate zero-lag fix for gaming consoles, smart TVs, and desktop PCs.",
+    "bullets": [
+     "Supports 40Gbps ultra-fast speeds",
+     "Flat design hides easily under rugs",
+     "Zero wireless interference"
+    ],
+    "link": "https://www.amazon.com/s?k=cat8+flat+ethernet+cable+50ft"
+   },
+   {
+    "rank": "",
+    "name": "Powerline Ethernet Adapter Kit",
+    "image": "images/powerline_adapter.jpg",
+    "alt": "Powerline Ethernet adapter kit",
+    "desc": "Uses your home's existing electrical wiring to send internet directly from your router to distant rooms.",
+    "bullets": [
+     "No long wires through hallways",
+     "Plug-and-play installation",
+     "Includes gigabit ethernet port"
+    ],
+    "link": "https://www.amazon.com/s?k=powerline+ethernet+adapter+kit"
+   },
+   {
+    "rank": "",
+    "name": "Minimalist Floating Router Wall Shelf",
+    "image": "images/router_wall_shelf.jpg",
+    "alt": "Minimalist floating router wall shelf",
+    "desc": "Mounts your router higher up on a wall for optimal omnidirectional signal broadcasting.",
+    "bullets": [
+     "Clean acrylic shelf design",
+     "Built-in cord pass-through",
+     "Includes wall mounting hardware"
+    ],
+    "link": "https://www.amazon.com/s?k=floating+router+wall+shelf"
+   }
+  ],
+  "rec_h2": "The best WiFi setup for large homes",
+  "rec_copy": "Get a Mesh WiFi system for whole-house wireless coverage, and use a flat Ethernet cable for your main gaming console or TV.",
+  "rec_links": [
+   {
+    "link": "https://www.amazon.com/dp/B09PRB1MZM",
+    "label": "View Mesh System"
+   },
+   {
+    "link": "https://www.amazon.com/s?k=cat8+flat+ethernet+cable+50ft",
+    "label": "View Ethernet Cable"
+   }
+  ],
+  "table_rows": [
+   {
+    "name": "Product",
+    "link": "",
+    "cells": [
+     "Best for",
+     "What it helps with",
+     "Why people like it"
+    ]
+   },
+   {
+    "name": "Deco Mesh System",
+    "link": "https://www.amazon.com/dp/B09PRB1MZM",
+    "cells": [
+     "Whole home (1500+ sq ft)",
+     "Eliminating all house dead zones",
+     "Seamless single WiFi network name"
+    ]
+   },
+   {
+    "name": "Plug-In Extender",
+    "link": "https://www.amazon.com/dp/B083R46CV8",
+    "cells": [
+     "Single weak rooms",
+     "Boosting signal to patio/garage",
+     "Budget-friendly plug-and-play"
+    ]
+   },
+   {
+    "name": "Cat 8 Ethernet Cable",
+    "link": "https://www.amazon.com/s?k=cat8+flat+ethernet+cable+50ft",
+    "cells": [
+     "Gaming & 4K TVs",
+     "Zero-lag hardwired speed",
+     "Flat profile hides under trim"
+    ]
+   },
+   {
+    "name": "Powerline Adapter",
+    "link": "https://www.amazon.com/s?k=powerline+ethernet+adapter+kit",
+    "cells": [
+     "Distant basements/attics",
+     "Using home electrical wires for data",
+     "No long ethernet cables needed"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "no-more-smelly-shoes",
+  "problem": "a> / Smelly Shoes",
+  "eyebrow": "Footwear Care & Freshness",
+  "h1": "No More Smelly Shoes: 5 Natural Odor Eliminators",
+  "title": "No More Smelly Shoes",
+  "description": "Practical ways to eliminate shoe odor, including bamboo charcoal bags, electric UV shoe dryers, and natural cedar shoe trees.",
+  "lead": "Masking sneaker odor with scented sprays only creates worse smells. Activated bamboo charcoal insert bags and UV shoe dryers eliminate moisture and bacteria at the root.",
+  "chips": [
+   "Natural & Non-Toxic",
+   "Reusable for 2 Years",
+   "Works for Boots & Sneakers"
+  ],
+  "cover_image": "images/fresh_shoes_cover.jpg",
+  "cover_alt": "Clean white sneakers with bamboo charcoal deodorizer bags",
+  "start_h2": "If you only try one thing, get bamboo charcoal deodorizer bags.",
+  "start_copy": "The easiest non-toxic fix is a set of Activated Bamboo Charcoal Shoe Bags . Drop them into your shoes overnight; porous charcoal traps moisture and neutralizes odor naturally.",
+  "start_link": "https://www.amazon.com/dp/B07GQF718S",
+  "picks": [
+   {
+    "rank": "Best overall fix",
+    "name": "Bamboo Charcoal Shoe Deodorizer Bags (24-Pack)",
+    "image": "images/charcoal_bags.jpg",
+    "alt": "Bamboo charcoal shoe deodorizer insert bags",
+    "desc": "Fragrance-free, chemical-free, and reusable for up to 2 years by placing in sunlight once a month.",
+    "bullets": [
+     "100% activated bamboo charcoal",
+     "Absorbs sweat moisture overnight",
+     "Eco-friendly & reusable for 24 months"
+    ],
+    "link": "https://www.amazon.com/dp/B07GQF718S",
+    "asin": "B07GQF718S"
+   },
+   {
+    "rank": "Best for work boots & athletic shoes",
+    "name": "PEET Original Electric Shoe Dryer",
+    "image": "images/boot_dryer.jpg",
+    "alt": "Electric boot dryer holding a pair of leather boots",
+    "desc": "Gently warms and circulates air inside damp work boots and running shoes to eliminate bacteria.",
+    "bullets": [
+     "Silent thermal convection drying",
+     "Safe for leather, canvas, & rubber",
+     "Prevents mold & fungus growth"
+    ],
+    "link": "https://www.amazon.com/dp/B001J4HQ76",
+    "asin": "B001J4HQ76"
+   }
+  ],
+  "why_h2": "Shoe odor is caused by trapped sweat moisture breeding bacteria.",
+  "why_copy": "Enclosed shoes trap foot perspiration. When shoes are worn every day without drying completely, bacteria multiply rapidly. Removing moisture overnight stops odor before it begins.",
+  "tip_title": "The 24-Hour Shoe Rotation Rule",
+  "tip_copy": "Avoid wearing the exact same pair of shoes two days in a row. Giving shoes 24 hours to air out with charcoal bags extends shoe lifespan and prevents bacteria buildup.",
+  "more": [
+   {
+    "rank": "",
+    "name": "Woodlore Aromatic Red Cedar Shoe Trees Pair",
+    "image": "images/cedar_shoe_trees.jpg",
+    "alt": "Cedar shoe trees inside brown leather shoes",
+    "desc": "Crafted from natural red cedar to absorb moisture and maintain leather dress shoe shape.",
+    "bullets": [
+     "Natural fresh cedar fragrance",
+     "Prevents leather cracking & creasing",
+     "Brass expansion spring fitting"
+    ],
+    "link": "https://www.amazon.com/s?k=cedar+shoe+trees+pair"
+   },
+   {
+    "rank": "",
+    "name": "FunkAway Max Strength Shoe Odor Spray",
+    "image": "images/odor_spray.jpg",
+    "alt": "White shoe deodorizer spray bottle beside sneakers",
+    "desc": "A heavy-duty compound spray that breaks down tough sweat molecules instead of masking them.",
+    "bullets": [
+     "OMIX-4 odor encap technology",
+     "Great for gym bags & cleats",
+     "Non-aerosol fine mist"
+    ],
+    "link": "https://www.amazon.com/s?k=funkaway+shoe+odor+spray"
+   },
+   {
+    "rank": "",
+    "name": "Odor-Eaters Washable Odor Insoles 3-Pack",
+    "image": "images/odor_insoles.jpg",
+    "alt": "Washable shoe insoles beside a white sneaker",
+    "desc": "Cushioned insoles activated with charcoal and baking soda that fit into any sneaker.",
+    "bullets": [
+     "Destroys odor on contact",
+     "Trim-to-fit shoe sizing",
+     "Hand washable & reusable"
+    ],
+    "link": "https://www.amazon.com/s?k=odoreaters+washable+insoles"
+   }
+  ],
+  "rec_h2": "The best shoe care combination",
+  "rec_copy": "Drop charcoal bags into everyday sneakers overnight and use an electric shoe dryer for wet work boots or post-workout running shoes.",
+  "rec_links": [
+   {
+    "link": "https://www.amazon.com/dp/B07GQF718S",
+    "label": "View Charcoal Bags"
+   },
+   {
+    "link": "https://www.amazon.com/dp/B001J4HQ76",
+    "label": "View Shoe Dryer"
+   }
+  ],
+  "table_rows": [
+   {
+    "name": "Product",
+    "link": "",
+    "cells": [
+     "Best for",
+     "What it helps with",
+     "Why people like it"
+    ]
+   },
+   {
+    "name": "Charcoal Deodorizer Bags",
+    "link": "https://www.amazon.com/dp/B07GQF718S",
+    "cells": [
+     "Sneakers & casual shoes",
+     "Overnight moisture absorption",
+     "100% natural, reusable 2 years"
+    ]
+   },
+   {
+    "name": "Electric Shoe Dryer",
+    "link": "https://www.amazon.com/dp/B001J4HQ76",
+    "cells": [
+     "Work boots & sports gear",
+     "Drying wet sweat & rain dampness",
+     "Silent thermal gentle warm drying"
+    ]
+   },
+   {
+    "name": "Cedar Shoe Trees",
+    "link": "https://www.amazon.com/s?k=cedar+shoe+trees+pair",
+    "cells": [
+     "Dress shoes & leather boots",
+     "Preserving shape & cedar aroma",
+     "Aromatic natural red cedar wood"
+    ]
+   },
+   {
+    "name": "FunkAway Odor Spray",
+    "link": "https://www.amazon.com/s?k=funkaway+shoe+odor+spray",
+    "cells": [
+     "Gym bags & cleats",
+     "Breaking down heavy sweat molecules",
+     "Fast-acting molecular spray"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "no-more-snoozing-alarms",
+  "problem": "a> / Snoozing Alarms",
+  "eyebrow": "Wake Up & Sleep Habits",
+  "h1": "No More Snoozing Alarms: 5 Hacks To Wake Up Rested",
+  "title": "No More Snoozing Alarms",
+  "description": "Practical ways to stop hitting snooze, including sunrise light alarm clocks, runaway wheels, and step-on rug pressure alarm mats.",
+  "lead": "Hitting snooze 5 times disrupts your sleep cycles and leaves you groggy. A sunrise simulation alarm light or a runaway wheel alarm gets you out of bed energized on the first attempt.",
+  "chips": [
+   "Energy Booster",
+   "Gentle Light Wakeup",
+   "Heavy Sleeper Approved"
+  ],
+  "cover_image": "images/sunrise_cover.jpg",
+  "cover_alt": "Sunrise alarm clock glowing on a bedside table at dawn",
+  "start_h2": "If you only try one thing, get a sunrise alarm clock.",
+  "start_copy": "The most natural fix for morning fatigue is a Sunrise Simulation Alarm Clock . It gradually brightens your bedroom 30 minutes before your alarm time, signalling your brain naturally to wake up.",
+  "start_link": "https://www.amazon.com/dp/B0093162RM",
+  "picks": [
+   {
+    "rank": "Best overall fix",
+    "name": "Philips SmartSleep Sunrise Alarm Clock",
+    "image": "images/sunrise_clock.jpg",
+    "alt": "Philips SmartSleep sunrise alarm light",
+    "desc": "Clinically proven to wake you up feeling more refreshed using natural light progression and bird sounds.",
+    "bullets": [
+     "Simulates natural sunrise & sunset",
+     "5 natural wake-up sounds & FM radio",
+     "Built-in soft nightlight lamp"
+    ],
+    "link": "https://www.amazon.com/dp/B0093162RM",
+    "asin": "B0093162RM"
+   },
+   {
+    "rank": "Best heavy sleeper fix",
+    "name": "Clocky Extra Loud Alarm Clock on Wheels",
+    "image": "images/clocky_runner.jpg",
+    "alt": "Wheeled runaway alarm clock on a nightstand",
+    "desc": "When the alarm goes off, it jumps 3 feet off your nightstand and rolls away beeping, forcing you out of bed!",
+    "bullets": [
+     "Jumps from up to 3ft high",
+     "Loud beep pattern forces physical action",
+     "Rugged shockproof wheels"
+    ],
+    "link": "https://www.amazon.com/dp/B004MSMUGI",
+    "asin": "B004MSMUGI"
+   }
+  ],
+  "why_h2": "Snoozing is caused by waking up abruptly in deep sleep.",
+  "why_copy": "Jolting awake to a harsh phone alarm forces your brain into \"sleep inertia.\" Light therapy alarms gradually shift your body into light sleep phase so waking up feels effortless.",
+  "tip_title": "The Across-the-Room Phone Trick",
+  "tip_copy": "Place your smartphone charging station on the far side of your bedroom. Standing up to silence your alarm breaks the physical inertia of staying in bed.",
+  "more": [
+   {
+    "rank": "",
+    "name": "Ruggie Step-On Pressure Alarm Mat",
+    "image": "images/pressure_alarm_mat.jpg",
+    "alt": "Alarm mat on the floor beside a bed",
+    "desc": "Requires you to place both feet on the memory foam floor mat for 3 full seconds to turn off.",
+    "bullets": [
+     "Plush memory foam rug top",
+     "Plays customizable motivational audio",
+     "Guarantees you stand up out of bed"
+    ],
+    "link": "https://www.amazon.com/s?k=ruggie+step+on+alarm+mat"
+   },
+   {
+    "rank": "",
+    "name": "Sonic Bomb Loud Alarm with Bed Shaker",
+    "image": "images/sonic_alarm_shaker.jpg",
+    "alt": "Loud alarm clock with a wired bed shaker on a nightstand",
+    "desc": "Features a 113dB extra-loud alarm and a vibrating pad under your mattress for deep sleepers.",
+    "bullets": [
+     "113dB adjustable volume",
+     "Powerful mattress bed shaker puck",
+     "Red alert flashing lights"
+    ],
+    "link": "https://www.amazon.com/s?k=sonic+bomb+alarm+with+bed+shaker"
+   },
+   {
+    "rank": "",
+    "name": "Smart Wi-Fi Plug Outlet 2-Pack",
+    "image": "images/smart_plug.jpg",
+    "alt": "Smart plug plugged into a wall outlet",
+    "desc": "Automates your bedroom lamp to turn on automatically at 6:30 AM every morning.",
+    "bullets": [
+     "Schedules via smartphone app",
+     "Voice control compatible",
+     "Super affordable lighting fix"
+    ],
+    "link": "https://www.amazon.com/s?k=smart+wifi+plug+outlet+2pack"
+   }
+  ],
+  "rec_h2": "The ultimate wake-up formula",
+  "rec_copy": "Use a sunrise alarm clock for gentle light progression and set a smart plug timer to turn your room lights on automatically.",
+  "rec_links": [
+   {
+    "link": "https://www.amazon.com/dp/B0093162RM",
+    "label": "View Sunrise Clock"
+   },
+   {
+    "link": "https://www.amazon.com/dp/B004MSMUGI",
+    "label": "View Rolling Alarm"
+   }
+  ],
+  "table_rows": [
+   {
+    "name": "Product",
+    "link": "",
+    "cells": [
+     "Best for",
+     "What it helps with",
+     "Why people like it"
+    ]
+   },
+   {
+    "name": "Sunrise Alarm Clock",
+    "link": "https://www.amazon.com/dp/B0093162RM",
+    "cells": [
+     "Gentle natural waking",
+     "Reducing morning sleep inertia",
+     "Simulates natural light & birds"
+    ]
+   },
+   {
+    "name": "Clocky Wheel Alarm",
+    "link": "https://www.amazon.com/dp/B004MSMUGI",
+    "cells": [
+     "Chronic snooze hitters",
+     "Forcing physical movement",
+     "Rolls off nightstand beeping"
+    ]
+   },
+   {
+    "name": "Ruggie Alarm Mat",
+    "link": "https://www.amazon.com/s?k=ruggie+step+on+alarm+mat",
+    "cells": [
+     "Getting feet on the floor",
+     "Standing up immediately",
+     "Plush memory foam pressure mat"
+    ]
+   },
+   {
+    "name": "Sonic Bomb Shaker",
+    "link": "https://www.amazon.com/s?k=sonic+bomb+alarm+with+bed+shaker",
+    "cells": [
+     "Heavy sleepers / hearing impaired",
+     "113dB volume & mattress shaker",
+     "Vibrates mattress to wake you up"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "no-more-stained-shirts",
+  "problem": "a> / Stained Shirts",
+  "eyebrow": "Laundry & Clothing Care",
+  "h1": "No More Stained Shirts: 5 Fast Stain Removal Fixes",
+  "title": "No More Stained Shirts",
+  "description": "Practical ways to remove stubborn stains from shirts, including stain removers, pre-treaters, and easy laundry hacks.",
+  "lead": "Spills and splatters ruin favorite shirts fast. A powerful stain pre-treater and an enzyme-based spray can lift tough marks before they set permanently.",
+  "chips": [
+   "Quick Action Required",
+   "Works on All Fabrics",
+   "No Bleach Needed"
+  ],
+  "cover_image": "images/stain_cover.jpg",
+  "cover_alt": "A white shirt being spot-treated with stain remover",
+  "start_h2": "If you only try one thing, get an enzyme stain remover spray.",
+  "start_copy": "The single most effective tool for stains is an Enzyme-Based Stain Remover Spray . It breaks down protein, oil, and tannin stains at the molecular level before they set.",
+  "start_link": "https://www.amazon.com/dp/B0BVY2XKJX",
+  "picks": [
+   {
+    "rank": "Best overall fix",
+    "name": "OxiClean MaxForce Stain Remover Spray",
+    "image": "images/stain_spray.jpg",
+    "alt": "OxiClean stain remover spray bottle",
+    "desc": "Best for everyday food, coffee, and grease stains that happen during meals.",
+    "bullets": [
+     "5-in-1 stain fighting power",
+     "Works on set-in stains",
+     "Safe for colors and whites"
+    ],
+    "link": "https://www.amazon.com/dp/B0BVY2XKJX",
+    "asin": "B0BVY2XKJX"
+   },
+   {
+    "rank": "Best budget fix",
+    "name": "Shout Advanced Stain Remover Gel",
+    "image": "images/shout_gel.jpg",
+    "alt": "Shout stain remover gel bottle",
+    "desc": "Thick gel formula that clings to fabric for deep penetration on tough grease and oil stains.",
+    "bullets": [
+     "Ultra-concentrated gel formula",
+     "Brush applicator scrubs in",
+     "Great for collar and cuff stains"
+    ],
+    "link": "https://www.amazon.com/dp/B00I9JKBH6",
+    "asin": "B00I9JKBH6"
+   }
+  ],
+  "why_h2": "Stains set permanently when they dry or get heated in the dryer.",
+  "why_copy": "Most people toss stained clothes straight into the laundry hamper and forget about them for days. By the time the washing machine runs, the stain has already bonded to the fabric fibers.",
+  "tip_title": "The 5-Minute Pre-Treat Rule",
+  "tip_copy": "Treat every stain within 5 minutes of it happening. Even just running cold water through the back of the fabric immediately can prevent 80% of stains from becoming permanent.",
+  "more": [
+   {
+    "rank": "",
+    "name": "Carbona Stain Devils Complete Kit",
+    "image": "images/carbona_kit.jpg",
+    "alt": "Carbona stain removal kit",
+    "desc": "A targeted 9-bottle kit where each formula tackles one specific stain type: ink, blood, rust, and more.",
+    "bullets": [
+     "9 specialized formulas",
+     "Targets specific stain types",
+     "Includes treatment guide"
+    ],
+    "link": "https://www.amazon.com/s?k=carbona+stain+devils+kit"
+   },
+   {
+    "rank": "",
+    "name": "Grandma's Secret Spot Remover",
+    "image": "images/grandma_spot.jpg",
+    "alt": "Spot remover dropper bottle resting on a folded white shirt",
+    "desc": "A tiny bottle of concentrated spot cleaner that works miracles on oil-based stains and ring-around-the-collar.",
+    "bullets": [
+     "Concentrated formula",
+     "Works on oil and grease",
+     "Small bottle lasts months"
+    ],
+    "link": "https://www.amazon.com/s?k=grandmas+secret+spot+remover"
+   },
+   {
+    "rank": "",
+    "name": "Tide To Go Instant Stain Remover Pen",
+    "image": "images/tide_pen.jpg",
+    "alt": "Tide To Go stain remover pen",
+    "desc": "A pocket-sized pen that erases fresh stains on the spot before they have time to set.",
+    "bullets": [
+     "Fits in pocket or purse",
+     "No water needed",
+     "Works in under 60 seconds"
+    ],
+    "link": "https://www.amazon.com/s?k=tide+to+go+stain+remover+pen"
+   }
+  ],
+  "rec_h2": "The best stain-fighting combo",
+  "rec_copy": "Keep a spray bottle of OxiClean at home and a Tide pen in your bag for emergencies. That pair handles 95% of everyday stains.",
+  "rec_links": [
+   {
+    "link": "https://www.amazon.com/dp/B0BVY2XKJX",
+    "label": "View Stain Spray"
+   },
+   {
+    "link": "https://www.amazon.com/s?k=tide+to+go+stain+remover+pen",
+    "label": "View Tide Pen"
+   }
+  ],
+  "table_rows": [
+   {
+    "name": "Product",
+    "link": "",
+    "cells": [
+     "Best for",
+     "What it helps with",
+     "Why people like it"
+    ]
+   },
+   {
+    "name": "OxiClean MaxForce",
+    "link": "https://www.amazon.com/dp/B0BVY2XKJX",
+    "cells": [
+     "Everyday food stains",
+     "Breaking down proteins & tannins",
+     "5-in-1 cleaning power, safe on colors"
+    ]
+   },
+   {
+    "name": "Shout Advanced Gel",
+    "link": "https://www.amazon.com/s?k=shout+advanced+gel",
+    "cells": [
+     "Grease & oil stains",
+     "Deep scrub penetration",
+     "Brush applicator for tough marks"
+    ]
+   },
+   {
+    "name": "Carbona Stain Devils Kit",
+    "link": "https://www.amazon.com/s?k=carbona+stain+devils+kit",
+    "cells": [
+     "Specific tough stains",
+     "Targeting ink, blood, rust individually",
+     "9-bottle specialist formula set"
+    ]
+   },
+   {
+    "name": "Tide To Go Pen",
+    "link": "https://www.amazon.com/s?k=tide+to+go+pen",
+    "cells": [
+     "On-the-go emergencies",
+     "Instant spot treatment anywhere",
+     "Pocket size, no water needed"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "no-more-tangled-cables",
+  "problem": "a> / Tangled Cables",
+  "eyebrow": "Desk & Charger Organization",
+  "h1": "No More Tangled Cables: 5 Smart Desk & Cord Fixes",
+  "title": "No More Tangled Cables",
+  "description": "Practical ways to stop messy desk wires and charger cords, including silicone cable clips, under-desk power boxes, and velcro ties.",
+  "lead": "Cables slipping behind desks or coiling on the floor create visual chaos and slow you down. A few adhesive silicone clips and velcro straps keep your workspace completely clean.",
+  "chips": [
+   "Under $20 Fixes",
+   "Instant Clean Desk",
+   "Zero Setup Effort"
+  ],
+  "cover_image": "images/desk_cables_cover.jpg",
+  "cover_alt": "A tidy desk with cables kept in place",
+  "start_h2": "If you only try one thing, make it adhesive cable clips.",
+  "start_copy": "The fastest desk fix is a pack of Silicone Cable Organizer Clips . They lock phone, smartwatch, and laptop chargers to the edge of your desk so cords never fall to the floor.",
+  "start_link": "https://www.amazon.com/dp/B07Y6HZFB3",
+  "picks": [
+   {
+    "rank": "Best overall fix",
+    "name": "TviewSmart Adhesive Cord Clips (5-Pack)",
+    "image": "images/cable_clips.jpg",
+    "alt": "Adhesive silicone cable clips holding charging cables along a desk edge",
+    "desc": "Best for nightstands and desks where charging cables constantly fall behind furniture.",
+    "bullets": [
+     "Strong 3M adhesive backing",
+     "Holds up to 5 cords per channel",
+     "Flexible durable silicone"
+    ],
+    "link": "https://www.amazon.com/dp/B07Y6HZFB3",
+    "asin": "B07Y6HZFB3"
+   },
+   {
+    "rank": "Best for power strips",
+    "name": "D-Line Cable Management Box",
+    "image": "images/cable_management_box.jpg",
+    "alt": "Black cable management box with a power strip inside",
+    "desc": "Hides bulky power strips, surge protectors, and messy wire coils inside a clean ventilated box.",
+    "bullets": [
+     "Hides all power blocks from view",
+     "Keeps dust away from outlets",
+     "Child & pet proof cover"
+    ],
+    "link": "https://www.amazon.com/dp/B00846FO0I",
+    "asin": "B00846FO0I"
+   }
+  ],
+  "why_h2": "Wires tangle when excess length has nowhere to rest.",
+  "why_copy": "Cables tangle because long 6ft cords lie loosely on floors and desks. Bundling excess wire length with reusable velcro ties prevents knotting and keeps cords taut.",
+  "tip_title": "The 30-Second Desk Cable Reset",
+  "tip_copy": "Stick clips along the back edge of your desk, bundle power strip wires into a box underneath, and anchor your daily charger tips right next to your keyboard.",
+  "more": [
+   {
+    "rank": "",
+    "name": "Reusable Velcro Cable Ties 50-Pack",
+    "image": "images/velcro_ties.jpg",
+    "alt": "Roll of hook-and-loop cable ties with loose ties",
+    "desc": "Reusable fabric straps for wrapping laptop chargers, appliance cords, and headphone cables.",
+    "bullets": [
+     "Adjustable velcro closure",
+     "No cutting or zip-ties required",
+     "Great for travel bags"
+    ],
+    "link": "https://www.amazon.com/s?k=reusable+velcro+cable+ties"
+   },
+   {
+    "rank": "",
+    "name": "Under-Desk Wire Mesh Tray",
+    "image": "images/under_desk_cable_tray.jpg",
+    "alt": "Under-desk cable tray holding a power strip and coiled cables",
+    "desc": "Clamps directly onto the underside of your desk to carry heavy power bricks out of sight.",
+    "bullets": [
+     "No-drill clamp mounting",
+     "Heavy-duty steel wire construction",
+     "Fits any standing desk"
+    ],
+    "link": "https://www.amazon.com/s?k=under+desk+cable+tray+clamp"
+   },
+   {
+    "rank": "",
+    "name": "Flexible Neoprene Cable Sleeve",
+    "image": "images/cable_sleeve.jpg",
+    "alt": "Black zippered cable sleeve holding cables",
+    "desc": "Zips multiple cords together into one clean unified tube for TV setups and monitor arms.",
+    "bullets": [
+     "Zippers join sleeves together",
+     "Neoprene heat-resistant fabric",
+     "Instant clean bundle look"
+    ],
+    "link": "https://www.amazon.com/s?k=neoprene+cable+sleeve"
+   }
+  ],
+  "rec_h2": "The ultimate clean-desk formula",
+  "rec_copy": "Use cable clips on your desk surface and an under-desk cable box for your power strip. Your desk will look completely cord-free.",
+  "rec_links": [
+   {
+    "link": "https://www.amazon.com/dp/B07Y6HZFB3",
+    "label": "View Cable Clips"
+   },
+   {
+    "link": "https://www.amazon.com/dp/B00846FO0I",
+    "label": "View Cable Box"
+   }
+  ],
+  "table_rows": [
+   {
+    "name": "Product",
+    "link": "",
+    "cells": [
+     "Best for",
+     "What it helps with",
+     "Why people like it"
+    ]
+   },
+   {
+    "name": "Silicone Cable Clips",
+    "link": "https://www.amazon.com/dp/B07Y6HZFB3",
+    "cells": [
+     "Desk edges & nightstands",
+     "Keeping daily charger tips accessible",
+     "Strong adhesive, easy to use"
+    ]
+   },
+   {
+    "name": "Cable Hider Box",
+    "link": "https://www.amazon.com/dp/B00846FO0I",
+    "cells": [
+     "Power strips & surge blocks",
+     "Hiding messy outlet clusters",
+     "Clean white box aesthetic"
+    ]
+   },
+   {
+    "name": "Velcro Cable Ties",
+    "link": "https://www.amazon.com/s?k=reusable+velcro+cable+ties",
+    "cells": [
+     "Travel & coiling excess length",
+     "Preventing loose wire tangling",
+     "Reusable and cheap 50-pack"
+    ]
+   },
+   {
+    "name": "Neoprene Cable Sleeve",
+    "link": "https://www.amazon.com/s?k=neoprene+cable+sleeve",
+    "cells": [
+     "TVs & dual monitor setups",
+     "Bundling multiple wires into one tube",
+     "Zip closure and flexible fabric"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "no-more-wrinkled-clothes",
+  "problem": "a> / Wrinkled Clothes",
+  "eyebrow": "Fast Clothing Care",
+  "h1": "No More Wrinkled Clothes: 5 Steamer & Wrinkle Fixes",
+  "title": "No More Wrinkled Clothes",
+  "description": "Practical ways to remove fabric wrinkles fast, including handheld garment steamers, anti-wrinkle sprays, and travel folding sleeves.",
+  "lead": "Dragging out an ironing board takes up too much time. A compact handheld garment steamer or anti-wrinkle fabric spray smooths shirts and suits right on the hanger in under 2 minutes.",
+  "chips": [
+   "2-Minute Routine",
+   "Travel Essential",
+   "No Ironing Board"
+  ],
+  "cover_image": "images/NoMoreWrinkledClothesHome.jpg",
+  "cover_alt": "Clothes steamer cover",
+  "start_h2": "If you only try one thing, get a compact handheld steamer.",
+  "start_copy": "The fastest fix for morning prep is a handheld garment steamer . It heats up in 20 seconds and relaxes wrinkles on dress shirts, skirts, and curtains effortlessly.",
+  "start_link": "https://www.amazon.com/dp/B006CR9KGA",
+  "picks": [
+   {
+    "rank": "Best overall fix",
+    "name": "Conair Portable Handheld Fabric Steamer",
+    "image": "images/fast_steamer.jpg",
+    "alt": "Handheld steamer freshening a shirt on a hanger",
+    "desc": "Compact, powerful continuous steam output, and leakproof at any angle for quick morning touch-ups.",
+    "bullets": [
+     "20-second fast heat up",
+     "Continuous steam lock switch",
+     "Compact enough for a carry-on"
+    ],
+    "link": "https://www.amazon.com/dp/B006CR9KGA",
+    "asin": "B006CR9KGA"
+   },
+   {
+    "rank": "Best no-heat fix",
+    "name": "Downy Wrinkle Releaser Spray (33.8 oz)",
+    "image": "images/wrinkle_spray.jpg",
+    "alt": "Blue wrinkle releaser spray bottle",
+    "desc": "Spray, tug, and smooth with your hands! Perfect for hotel rooms or casual T-shirts without electricity.",
+    "bullets": [
+     "Instant spray and smooth action",
+     "Leaves a fresh clean scent",
+     "One bottle lasts months"
+    ],
+    "link": "https://www.amazon.com/dp/B00JKSYPNQ",
+    "asin": "B00JKSYPNQ"
+   }
+  ],
+  "why_h2": "Clothes wrinkle when stored tightly packed or left in dryers.",
+  "why_copy": "Suitcases and overfilled laundry hampers crush fabric fibers. Steaming uses gentle heat and moisture to relax thread memory without damaging delicate fabrics like silk or wool.",
+  "tip_title": "The Shower Steam Hack",
+  "tip_copy": "Traveling without a steamer? Hang your shirt on the bathroom door while taking a hot shower. The ambient humidity smooths out minor packing creases automatically.",
+  "more": [
+   {
+    "rank": "",
+    "name": "Eagle Creek Garment Packing Folder",
+    "image": "images/clothes_folder.jpg",
+    "alt": "Garment packing folder",
+    "desc": "A rigid packing board that keeps button-down shirts and dress pants crease-free in carry-on luggage.",
+    "bullets": [
+     "Holds up to 12 garments",
+     "Fits standard carry-on bags",
+     "Includes folding template board"
+    ],
+    "link": "https://www.amazon.com/s?k=garment+packing+folder+board"
+   },
+   {
+    "rank": "",
+    "name": "Heat-Resistant Silicone Ironing Mat",
+    "image": "images/iron_matt.jpg",
+    "alt": "Silicone ironing mat with a steam iron and a folded shirt",
+    "desc": "Turns any tabletop, dryer top, or desk into an instant ironing surface without a clunky board.",
+    "bullets": [
+     "Heat resistant up to 450°F",
+     "Non-slip silicone backing",
+     "Rolls up for easy storage"
+    ],
+    "link": "https://www.amazon.com/s?k=silicone+ironing+mat"
+   },
+   {
+    "rank": "",
+    "name": "Organic New Zealand Wool Dryer Balls 6-Pack",
+    "image": "images/dryer_balls.jpg",
+    "alt": "Wool dryer balls in a basket beside folded towels",
+    "desc": "Reduces static and wrinkles in the dryer naturally while cutting drying time by 25%.",
+    "bullets": [
+     "100% organic wool",
+     "Replaces chemical dryer sheets",
+     "Reusable for 1,000+ loads"
+    ],
+    "link": "https://www.amazon.com/s?k=wool+dryer+balls+6pack"
+   }
+  ],
+  "rec_h2": "The best anti-wrinkle combination",
+  "rec_copy": "Use a handheld steamer at home for morning outfits and pack a bottle of wrinkle release spray in your luggage for trips.",
+  "rec_links": [
+   {
+    "link": "https://www.amazon.com/dp/B006CR9KGA",
+    "label": "View Handheld Steamer"
+   },
+   {
+    "link": "https://www.amazon.com/dp/B00JKSYPNQ",
+    "label": "View Wrinkle Spray"
+   }
+  ],
+  "table_rows": [
+   {
+    "name": "Product",
+    "link": "",
+    "cells": [
+     "Best for",
+     "What it helps with",
+     "Why people like it"
+    ]
+   },
+   {
+    "name": "Handheld Steamer",
+    "link": "https://www.amazon.com/dp/B006CR9KGA",
+    "cells": [
+     "Daily morning prep",
+     "Fast 20-second wrinkle relaxation",
+     "No iron board, leakproof steam"
+    ]
+   },
+   {
+    "name": "Wrinkle Release Spray",
+    "link": "https://www.amazon.com/dp/B00JKSYPNQ",
+    "cells": [
+     "Hotels & travel",
+     "Instant no-heat fabric smoothing",
+     "Spray & smooth with hands"
+    ]
+   },
+   {
+    "name": "Packing Folder Board",
+    "link": "https://www.amazon.com/s?k=garment+packing+folder+board",
+    "cells": [
+     "Suitcase packing",
+     "Preventing creases during flights",
+     "Holds 12 folded dress shirts"
+    ]
+   },
+   {
+    "name": "Wool Dryer Balls",
+    "link": "https://www.amazon.com/s?k=wool+dryer+balls+6pack",
+    "cells": [
+     "Laundry routine",
+     "Softening clothes & cutting static",
+     "Natural, reusable 1,000+ loads"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "no-more-dead-car",
+  "problem": "Dead Car",
+  "eyebrow": "Roadside Readiness",
+  "h1": "No More Dead Car: Keep a Jump Starter and an Inflator in the Boot",
+  "title": "No More Dead Car",
+  "description": "Two trunk essentials that end the dead-battery morning and the slow puncture: a lithium jump starter and a cordless tyre inflator.",
+  "lead": "A flat battery only ruins your day when the fix is at home in the garage. A lithium jump starter and a cordless inflator turn the two most common roadside failures into a two-minute stop instead of a tow-truck wait.",
+  "chips": [
+   "Fits In A Glovebox",
+   "No Second Car Needed",
+   "Petrol & Diesel"
+  ],
+  "cover_image": "images/dead_car_cover.jpg",
+  "cover_alt": "Jump starter cables connected inside an open car engine bay",
+  "start_h2": "If you buy one thing, make it a lithium jump starter.",
+  "start_copy": "A pack like the NOCO Boost GB40 sits in the boot for months and starts a flat battery without a donor car, a phone call or a wait. Top it up twice a year and it will still have charge when the morning goes wrong.",
+  "start_link": "https://www.amazon.com/dp/B015TKUPIC",
+  "picks": [
+   {
+    "rank": "Best overall fix",
+    "name": "NOCO Boost GB40 1000A Jump Starter",
+    "image": "images/jump_starter.jpg",
+    "alt": "Portable lithium jump starter with red and black clamp cables coiled beside it",
+    "desc": "A 1000-amp lithium pack that starts petrol engines up to 6.0L and diesels up to 3.0L, then recharges your phone from its USB port.",
+    "bullets": [
+     "Spark-proof clamps with reverse-polarity protection",
+     "Holds its charge in the boot for months",
+     "Doubles as a power bank and LED torch"
+    ],
+    "link": "https://www.amazon.com/dp/B015TKUPIC",
+    "asin": "B015TKUPIC"
+   },
+   {
+    "rank": "Best for slow leaks and soft tyres",
+    "name": "AstroAI L7 Cordless Tyre Inflator",
+    "image": "images/tire_inflator.jpg",
+    "alt": "Cordless digital tyre inflator with its hose attached to a car tyre",
+    "desc": "A palm-sized 150 PSI pump with a digital gauge and auto shut-off, so you set the pressure, press start and walk away.",
+    "bullets": [
+     "Stops automatically at your target pressure",
+     "Cordless, with a 12V car lead as backup",
+     "Weighs just over a pound, so it lives in the glovebox"
+    ],
+    "link": "https://www.amazon.com/dp/B0CS3B7MD8",
+    "asin": "B0CS3B7MD8"
+   }
+  ],
+  "why_h2": "Batteries fail slowly, then all at once.",
+  "why_copy": "A car battery loses capacity with age, cold weather and short trips that never let the alternator finish recharging it. The last of that capacity tends to disappear on the coldest morning of the year. A jump starter buys you the ten-minute drive to a garage instead of a recovery truck, and a pressure check once a month catches the slow puncture long before it becomes a roadside wheel change.",
+  "tip_title": "The Twice-A-Year Boot Check",
+  "tip_copy": "Put a reminder in your calendar for the first weekend of spring and autumn: top up the jump starter, check the tyre pressures cold, and look at the date on any sealant can. Ten minutes, twice a year, and neither kit is flat when you need it.",
+  "more": [
+   {
+    "rank": "",
+    "name": "NOCO Boost GB70 2000A Jump Starter",
+    "image": "images/jump_starter_alt.jpg",
+    "alt": "Clamp cables and power pack of a portable jump starter",
+    "desc": "The bigger brother for vans, SUVs and larger diesels up to 8.0L, with enough output for repeated attempts.",
+    "bullets": [
+     "2000 amps for big engines",
+     "Same spark-proof clamp design",
+     "Heavier, so it lives in the boot"
+    ],
+    "link": "https://www.amazon.com/s?k=noco+boost+gb70"
+   },
+   {
+    "rank": "",
+    "name": "VIAIR 88P Portable Air Compressor",
+    "image": "images/tire_inflator_alt.jpg",
+    "alt": "Portable air compressor hose and gauge beside a tyre",
+    "desc": "A corded compressor that runs from the 12V socket and fills faster than a battery unit on long trips.",
+    "bullets": [
+     "Faster fill for large tyres",
+     "No battery to keep charged",
+     "Screws onto the valve stem"
+    ],
+    "link": "https://www.amazon.com/s?k=viair+88p+portable+air+compressor"
+   }
+  ],
+  "rec_h2": "The pair that covers both failures",
+  "rec_copy": "One starts the car, the other gets you safely to the garage. Together they fit in the space of a laptop bag and cover the two breakdowns that are actually fixable at the roadside.",
+  "rec_links": [
+   {
+    "label": "Get the jump starter",
+    "link": "https://www.amazon.com/dp/B015TKUPIC"
+   },
+   {
+    "label": "Get the inflator",
+    "link": "https://www.amazon.com/dp/B0CS3B7MD8"
+   }
+  ],
+  "table_rows": [
+   {
+    "name": "NOCO GB40",
+    "cells": [
+     "Petrol up to 6.0L",
+     "A battery that will not crank",
+     "Spark-proof, one-button start"
+    ],
+    "link": "https://www.amazon.com/dp/B015TKUPIC"
+   },
+   {
+    "name": "AstroAI L7",
+    "cells": [
+     "Slow leaks & monthly checks",
+     "Tyres at an exact pressure",
+     "Auto shut-off, glovebox size"
+    ],
+    "link": "https://www.amazon.com/dp/B0CS3B7MD8"
+   }
+  ]
+ },
+ {
+  "slug": "no-more-cold-drafts",
+  "problem": "Cold Drafts",
+  "eyebrow": "Winter Warmth & Sealing",
+  "h1": "No More Cold Drafts: Seal the Two Gaps That Cool the Whole Room",
+  "title": "No More Cold Drafts",
+  "description": "Stop winter draughts at the door and the window with a two-sided draft stopper and a 3M heat-shrink window kit.",
+  "lead": "Most of the cold in a draughty room comes from two places: the gap under the door and the glass itself. Sealing both costs less than a takeaway and takes an afternoon.",
+  "chips": [
+   "Renter-Friendly",
+   "Fits Standard Doors",
+   "Cuts Heating Bills"
+  ],
+  "cover_image": "images/cold_drafts_cover.jpg",
+  "cover_alt": "Warm living room with a fabric draft stopper along the door",
+  "start_h2": "Start with the gap under the door.",
+  "start_copy": "A two-sided fabric stopper slides under the door and blocks the cold channel that runs along the floor. The Holikme adjustable version fits doors up to 32 inches with no tools and no adhesive, so it moves with the door instead of peeling off.",
+  "start_link": "https://www.amazon.com/dp/B0DB5BXWCK",
+  "picks": [
+   {
+    "rank": "Best overall fix",
+    "name": "Holikme Two-Sided Door Draft Stopper",
+    "image": "images/door_draft_stopper.jpg",
+    "alt": "Fabric draft stopper fitted along the bottom of a white interior door",
+    "desc": "A foam-filled fabric tube that blocks under-door airflow from both sides, so it keeps working whichever way the door swings.",
+    "bullets": [
+     "Adjustable 32-inch fit, no tools",
+     "Slides with the door instead of dragging",
+     "Also dulls hallway noise"
+    ],
+    "link": "https://www.amazon.com/dp/B0DB5BXWCK",
+    "asin": "B0DB5BXWCK"
+   },
+   {
+    "rank": "Best for single-glazed windows",
+    "name": "3M Indoor Window Insulator Kit (5 Windows)",
+    "image": "images/window_film.jpg",
+    "alt": "Clear heat-shrink film sealed over a sash window",
+    "desc": "Double-sided tape plus heat-shrink film that turns a cold single pane into an insulated one for a whole winter.",
+    "bullets": [
+     "Covers five standard windows",
+     "Invisible once it is shrunk tight",
+     "Lifts off in spring without residue"
+    ],
+    "link": "https://www.amazon.com/dp/B00002NCJI",
+    "asin": "B00002NCJI"
+   }
+  ],
+  "why_h2": "Cold air does not need a wide gap, just a continuous one.",
+  "why_copy": "A two-millimetre gap under a door runs the full width of the room, and warm air leaves through it as fast as cold air arrives. That is why a room can feel cold while the radiator is hot: the heat is being replaced all evening. Sealing the door stops the exchange at floor level, and film over the glass stops the pane itself acting like a radiator turned the wrong way.",
+  "tip_title": "The Incense Test",
+  "tip_copy": "Light an incense stick and run it slowly around door frames, window edges and skirting boards. Where the smoke flicks sideways, you have found a leak. Seal the biggest one first; the difference is usually obvious within an hour of the heating coming on.",
+  "more": [
+   {
+    "rank": "",
+    "name": "Adhesive Under-Door Seal Strip",
+    "image": "images/door_draft_stopper_alt.jpg",
+    "alt": "Self-adhesive sweep fitted beneath a door",
+    "desc": "A slim silicone sweep for doors with less than half an inch of clearance, where a fabric tube will not fit.",
+    "bullets": [
+     "Under 10mm clearance",
+     "Trim to length with scissors",
+     "Discreet on tiled floors"
+    ],
+    "link": "https://www.amazon.com/s?k=under+door+draft+seal+strip"
+   },
+   {
+    "rank": "",
+    "name": "Patio & Large Window Insulation Kit",
+    "image": "images/window_film_alt.jpg",
+    "alt": "Shrink film covering a large window or patio door",
+    "desc": "The oversized version of the same film for sliding doors and floor-to-ceiling glazing, where a standard kit runs short.",
+    "bullets": [
+     "Covers patio doors",
+     "Same heat-shrink method",
+     "One kit per large opening"
+    ],
+    "link": "https://www.amazon.com/s?k=patio+door+window+insulation+kit"
+   }
+  ],
+  "rec_h2": "Stopper plus window film",
+  "rec_copy": "One fixes the floor-level channel, the other fixes the glass. Do both on the coldest room in the house and you stop heating the street.",
+  "rec_links": [
+   {
+    "label": "Get the door stopper",
+    "link": "https://www.amazon.com/dp/B0DB5BXWCK"
+   },
+   {
+    "label": "Get the window kit",
+    "link": "https://www.amazon.com/dp/B00002NCJI"
+   }
+  ],
+  "table_rows": [
+   {
+    "name": "Holikme two-sided stopper",
+    "cells": [
+     "Interior doors",
+     "The under-door channel",
+     "Slides with the door, no fixing"
+    ],
+    "link": "https://www.amazon.com/dp/B0DB5BXWCK"
+   },
+   {
+    "name": "3M window insulator kit",
+    "cells": [
+     "Single-glazed windows",
+     "Cold glass and condensation",
+     "Invisible and removable"
+    ],
+    "link": "https://www.amazon.com/dp/B00002NCJI"
+   }
+  ]
+ },
+ {
+  "slug": "no-more-smelly-fridge",
+  "problem": "Smelly Fridge",
+  "eyebrow": "Kitchen Freshness",
+  "h1": "No More Smelly Fridge: Kill the Odour Instead of Covering It",
+  "title": "No More Smelly Fridge",
+  "description": "A catalytic fridge deodorizer and a set of airtight containers stop the smell at the source, so the fridge stops smelling of last night's fish.",
+  "lead": "Baking soda absorbs some of the smell, but it does not break the cycle: open food releases odour, the fan spreads it through every shelf, and the ice tastes of it. Two small changes end that cycle.",
+  "chips": [
+   "Fragrance-Free",
+   "No Refills Needed",
+   "Stops Transfer To Ice"
+  ],
+  "cover_image": "images/smelly_fridge_cover.jpg",
+  "cover_alt": "Clean open fridge with neatly stacked containers and fresh food",
+  "start_h2": "Start with a reusable catalytic deodorizer.",
+  "start_copy": "A stainless catalytic unit such as the FLAWNT deodorizer breaks odour molecules down instead of masking them, and unlike a box of baking soda it does not need replacing every month.",
+  "start_link": "https://www.amazon.com/dp/B0FBGHGFFG",
+  "picks": [
+   {
+    "rank": "Best overall fix",
+    "name": "FLAWNT Fridge Deodorizer",
+    "image": "images/fridge_deodorizer.jpg",
+    "alt": "Small stainless steel fridge deodorizer on a glass fridge shelf",
+    "desc": "A fragrance-free stainless cube that runs passively for years, breaking down odour rather than scenting the air around it.",
+    "bullets": [
+     "No refills, filters or batteries",
+     "Fragrance-free, so it will not taint food",
+     "Small enough for a door shelf"
+    ],
+    "link": "https://www.amazon.com/dp/B0FBGHGFFG",
+    "asin": "B0FBGHGFFG"
+   },
+   {
+    "rank": "Best for stopping the smell at the source",
+    "name": "Rubbermaid Brilliance 24-Piece Container Set",
+    "image": "images/airtight_containers.jpg",
+    "alt": "Stack of clear airtight food containers holding prepped food",
+    "desc": "Latching, leak-proof containers that keep leftovers sealed, so the smell never reaches the fan in the first place.",
+    "bullets": [
+     "Airtight latch lids, genuinely leak-proof",
+     "Clear bases so nothing gets forgotten",
+     "Stain and odour resistant, dishwasher safe"
+    ],
+    "link": "https://www.amazon.com/dp/B07X5Y11CB",
+    "asin": "B07X5Y11CB"
+   }
+  ],
+  "why_h2": "Most fridge odour is open food plus a fan.",
+  "why_copy": "A fridge circulates air through a single fan, so one unwrapped onion or a plate of last night's fish is spread across every shelf within an hour. Cold slows bacteria but does not stop them, and the smell compounds until the whole box tastes of it. Sealing food removes the source; a catalytic unit handles whatever is left in the air.",
+  "tip_title": "The Drip Tray Nobody Cleans",
+  "tip_copy": "Pull the fridge out once a year and clean the drip tray and condenser coils underneath. It is the most common hidden source of a smell that survives every shelf wipe, and it takes ten minutes with a vacuum brush.",
+  "more": [
+   {
+    "rank": "",
+    "name": "Exluvon Refrigerator Deodorizer",
+    "image": "images/fridge_deodorizer_alt.jpg",
+    "alt": "Compact stainless deodorizer unit inside a refrigerator",
+    "desc": "A cheaper stainless alternative with a similar catalytic approach, small enough for a freezer drawer.",
+    "bullets": [
+     "Budget alternative",
+     "Also suits closets and cars",
+     "No power required"
+    ],
+    "link": "https://www.amazon.com/s?k=exluvon+refrigerator+deodorizer"
+   },
+   {
+    "rank": "",
+    "name": "Glass Container Set With Bamboo Lids",
+    "image": "images/airtight_containers_alt.jpg",
+    "alt": "Glass storage containers with lids stacked on a counter",
+    "desc": "Glass does not hold onto smells the way plastic eventually does, which matters if you keep leftovers for days.",
+    "bullets": [
+     "No odour retention",
+     "Oven and dishwasher safe",
+     "Heavier than plastic"
+    ],
+    "link": "https://www.amazon.com/s?k=glass+food+storage+containers+bamboo+lids"
+   }
+  ],
+  "rec_h2": "Deodorizer plus sealed containers",
+  "rec_copy": "The containers stop the smell being released, the deodorizer clears what is already in the air. Together they fix the fridge rather than the symptoms.",
+  "rec_links": [
+   {
+    "label": "Get the deodorizer",
+    "link": "https://www.amazon.com/dp/B0FBGHGFFG"
+   },
+   {
+    "label": "Get the containers",
+    "link": "https://www.amazon.com/dp/B07X5Y11CB"
+   }
+  ],
+  "table_rows": [
+   {
+    "name": "FLAWNT deodorizer",
+    "cells": [
+     "Everyday fridge odour",
+     "Odour already in the air",
+     "Reusable, no refills"
+    ],
+    "link": "https://www.amazon.com/dp/B0FBGHGFFG"
+   },
+   {
+    "name": "Brilliance 24-piece set",
+    "cells": [
+     "Open and leftover food",
+     "Smell escaping into the fan",
+     "Leak-proof and stain-resistant"
+    ],
+    "link": "https://www.amazon.com/dp/B07X5Y11CB"
+   }
+  ]
+ },
+ {
+  "slug": "no-more-clogged-drain",
+  "problem": "Clogged Drain",
+  "eyebrow": "Bathroom & Plumbing",
+  "h1": "No More Clogged Drain: Catch the Hair Before It Becomes a Blockage",
+  "title": "No More Clogged Drain",
+  "description": "A TubShroom hair catcher and a flexible drain snake clear the shower clog that makes water pool around your ankles, without chemicals.",
+  "lead": "A slow drain is hair, soap and shampoo bonding into a mat just past the grate. Catching hair at the surface is a two-dollar habit; clearing a full blockage is a Sunday afternoon on your knees.",
+  "chips": [
+   "No Chemicals",
+   "Fits Standard Drains",
+   "Cleared In Minutes"
+  ],
+  "cover_image": "images/clogged_drain_cover.jpg",
+  "cover_alt": "Shower drain with water pooling on tiled floor",
+  "start_h2": "Start by catching hair at the drain.",
+  "start_copy": "The TubShroom Ultra sits inside the drain and traps hair around its centre basket, so you lift out a neat ring once a week instead of pushing a mat deeper into the pipe.",
+  "start_link": "https://www.amazon.com/dp/B07MKPMBCJ",
+  "picks": [
+   {
+    "rank": "Best overall fix",
+    "name": "TubShroom Ultra Drain Hair Catcher",
+    "image": "images/drain_hair_catcher.jpg",
+    "alt": "Basket-style hair catcher fitted inside a bathtub drain",
+    "desc": "A stainless and silicone insert that catches hair in the drain mouth and rinses clean in seconds, so it never reaches the trap.",
+    "bullets": [
+     "Fits standard 1.5 to 1.75 inch drains",
+     "Catches hair out of sight, not in the water",
+     "Lifts out for a weekly rinse"
+    ],
+    "link": "https://www.amazon.com/dp/B07MKPMBCJ",
+    "asin": "B07MKPMBCJ"
+   },
+   {
+    "rank": "Best for the blockage you already have",
+    "name": "Drain Snake Hair Clog Remover Set (9-Piece)",
+    "image": "images/drain_snake.jpg",
+    "alt": "Flexible drain snake tool beside a bathroom sink drain",
+    "desc": "Long flexible wands with hooked and clawed tips that reach past the grate and pull the hair mat out instead of dissolving it.",
+    "bullets": [
+     "25 and 35 inch wands for tubs and sinks",
+     "No chemicals and no plumber call-out",
+     "Brushes included for the pipe walls"
+    ],
+    "link": "https://www.amazon.com/dp/B0C3L7FKCQ",
+    "asin": "B0C3L7FKCQ"
+   }
+  ],
+  "why_h2": "Hair does not dissolve, it builds.",
+  "why_copy": "Every shower sends a few strands into the pipe, where they catch on the first rough joint and collect soap scum. That mat grows slowly, so the drain does not block, it just gets slower, until one day the water is at your ankles. Removing the mat restores flow, but only a catcher at the drain mouth stops the next one forming.",
+  "tip_title": "Mechanical First, Chemicals Last",
+  "tip_copy": "Never pour a chemical clearer into a drain you have not tried to snake. If the pipe is fully blocked, the chemical sits against the blockage, heats up and can damage older plastic or a septic system. Pull the hair out first, then treat the pipe walls if you still need to.",
+  "more": [
+   {
+    "rank": "",
+    "name": "ShowerShroom Standalone Hair Catcher",
+    "image": "images/drain_hair_catcher_alt.jpg",
+    "alt": "Hair catcher sitting in a shower drain",
+    "desc": "The shower-specific version for a stand-up cubicle, where a tub drain insert will not seat properly.",
+    "bullets": [
+     "Made for shower drains",
+     "Same lift-and-rinse routine",
+     "Sits flush with the tray"
+    ],
+    "link": "https://www.amazon.com/s?k=showershroom+shower+drain+hair+catcher"
+   },
+   {
+    "rank": "",
+    "name": "FlexiSnake Drain Weasel",
+    "image": "images/drain_snake_alt.jpg",
+    "alt": "Short flexible drain snake with hooked tip",
+    "desc": "A shorter, reusable wand with a rotating micro-hook for shallow sink and tub clogs.",
+    "bullets": [
+     "Reusable wands",
+     "Rotating hook grips hair",
+     "Good for bathroom sinks"
+    ],
+    "link": "https://www.amazon.com/s?k=flexisnake+drain+weasel"
+   }
+  ],
+  "rec_h2": "Catcher plus snake",
+  "rec_copy": "Use the snake once to clear what is already in the pipe, then leave the catcher in place so you never repeat the job. Ten minutes now, a weekly rinse after.",
+  "rec_links": [
+   {
+    "label": "Get the hair catcher",
+    "link": "https://www.amazon.com/dp/B07MKPMBCJ"
+   },
+   {
+    "label": "Get the drain snake",
+    "link": "https://www.amazon.com/dp/B0C3L7FKCQ"
+   }
+  ],
+  "table_rows": [
+   {
+    "name": "TubShroom Ultra",
+    "cells": [
+     "Preventing the next clog",
+     "Hair before the trap",
+     "Lifts out and rinses clean"
+    ],
+    "link": "https://www.amazon.com/dp/B07MKPMBCJ"
+   },
+   {
+    "name": "Drain snake 9-piece set",
+    "cells": [
+     "A drain that already drains slowly",
+     "The mat already in the pipe",
+     "No chemicals, no plumber"
+    ],
+    "link": "https://www.amazon.com/dp/B0C3L7FKCQ"
+   }
+  ]
+ },
+ {
+  "slug": "no-more-light-sleep",
+  "problem": "Light Sleep",
+  "eyebrow": "Sleep Environment",
+  "h1": "No More Light Sleep: Darken the Room and Mask the Noise",
+  "title": "No More Light Sleep",
+  "description": "Blackout curtains and a fan-based white noise machine remove the two things that wake light sleepers: early light and unpredictable sound.",
+  "lead": "Light sleepers rarely have one problem, they have two. A sliver of morning light and a neighbour's car door are each enough to end the night at five in the morning. Fix both and the room stops interrupting you.",
+  "chips": [
+   "100% Blackout",
+   "No Apps Or Screens",
+   "Works For Shift Work"
+  ],
+  "cover_image": "images/light_sleep_cover.jpg",
+  "cover_alt": "Dark bedroom with blackout curtains fully closed",
+  "start_h2": "Start with the light, because that is what sets your clock.",
+  "start_copy": "Blackout curtains that overlap the frame stop the sunrise waking you an hour early. The NICETOWN 100% blackout pair blocks light at the curtain edges rather than just dimming the room.",
+  "start_link": "https://www.amazon.com/dp/B0DJXRPYQM",
+  "picks": [
+   {
+    "rank": "Best overall fix",
+    "name": "NICETOWN 100% Blackout Curtains (2 Panels)",
+    "image": "images/blackout_curtains.jpg",
+    "alt": "Dark grey blackout curtain panel hanging beside a window",
+    "desc": "Two thermal, triple-weave panels that block daylight properly and also take the edge off street noise and winter cold.",
+    "bullets": [
+     "Full blackout, thick triple weave",
+     "Thermal backing keeps heat in",
+     "Machine washable, standard grommets"
+    ],
+    "link": "https://www.amazon.com/dp/B0DJXRPYQM",
+    "asin": "B0DJXRPYQM"
+   },
+   {
+    "rank": "Best for noise",
+    "name": "Yogasleep Dohm White Noise Machine",
+    "image": "images/white_noise_machine.jpg",
+    "alt": "Small white noise machine on a wooden nightstand",
+    "desc": "A real fan inside a housing, with adjustable tone and volume, that masks traffic, neighbours and floorboard creaks without a loop.",
+    "bullets": [
+     "Natural fan sound, not a digital loop",
+     "Adjustable tone and volume dials",
+     "Mains powered, no app or account"
+    ],
+    "link": "https://www.amazon.com/dp/B07NJSDBQ3",
+    "asin": "B07NJSDBQ3"
+   }
+  ],
+  "why_h2": "Your brain treats light and sound as wake signals.",
+  "why_copy": "Morning light through the eyelids suppresses melatonin before your alarm ever goes off, which is why a thin curtain can leave you tired after eight hours in bed. Sudden sound does the same thing by triggering a startle response. Removing light and steadying the sound floor gives your brain no reason to surface between sleep cycles.",
+  "tip_title": "The 60-Minute Dim-Down",
+  "tip_copy": "An hour before bed, drop the room to lamp light and keep the phone out of arm's reach. Blackout curtains help most when your body has already started producing melatonin, and bright screens delay that by roughly an hour.",
+  "more": [
+   {
+    "rank": "",
+    "name": "Blackout Curtain Rod With Wrap-Around Brackets",
+    "image": "images/blackout_curtains_alt.jpg",
+    "alt": "Curtain panel hanging close to a window frame",
+    "desc": "Brackets that return the curtain to the wall, closing the light gap at the sides that ordinary rods leave open.",
+    "bullets": [
+     "Closes side light gaps",
+     "Works with any blackout panel",
+     "Fixes the last sliver of dawn"
+    ],
+    "link": "https://www.amazon.com/s?k=wrap+around+curtain+rod+blackout"
+   },
+   {
+    "rank": "",
+    "name": "LectroFan Evo White Noise Machine",
+    "image": "images/white_noise_machine_alt.jpg",
+    "alt": "Compact white noise machine beside a bed",
+    "desc": "A digital alternative with twenty fan and white-noise tones and no moving parts, for anyone who finds a real fan too mechanical.",
+    "bullets": [
+     "Twenty selectable tones",
+     "Timer and headphone jack",
+     "Smaller footprint"
+    ],
+    "link": "https://www.amazon.com/s?k=lectrofan+evo+white+noise+machine"
+   }
+  ],
+  "rec_h2": "Curtains plus white noise",
+  "rec_copy": "Darkness handles the light half of the problem, a steady sound floor handles the noise half. Together they turn a room that wakes you into one you sleep through.",
+  "rec_links": [
+   {
+    "label": "Get the curtains",
+    "link": "https://www.amazon.com/dp/B0DJXRPYQM"
+   },
+   {
+    "label": "Get the white noise machine",
+    "link": "https://www.amazon.com/dp/B07NJSDBQ3"
+   }
+  ],
+  "table_rows": [
+   {
+    "name": "NICETOWN blackout curtains",
+    "cells": [
+     "Early morning light",
+     "Light at the window edges",
+     "Thermal backing, washable"
+    ],
+    "link": "https://www.amazon.com/dp/B0DJXRPYQM"
+   },
+   {
+    "name": "Yogasleep Dohm",
+    "cells": [
+     "Street and household noise",
+     "Unpredictable sound",
+     "Real fan, no loop, no app"
+    ],
+    "link": "https://www.amazon.com/dp/B07NJSDBQ3"
+   }
+  ]
+ },
+ {
+  "slug": "no-more-shoe-pile",
+  "problem": "Shoe Pile",
+  "eyebrow": "Entryway Storage",
+  "h1": "No More Shoe Pile: A Rack for the Daily Pairs, a Tray for the Wet Ones",
+  "title": "No More Shoe Pile",
+  "description": "A Simple Houseware shoe rack and a waterproof boot tray give every pair a place at the door, so the pile stops creeping into the hallway.",
+  "lead": "A shoe pile is not a storage problem, it is a landing problem. Nobody wants to walk a wet pair through the house, so the shoes stop exactly where you do. Give that spot a rack and a tray and the pile stops growing.",
+  "chips": [
+   "Holds 9-16 Pairs",
+   "Fits Narrow Hallways",
+   "Catches Mud & Snow"
+  ],
+  "cover_image": "images/shoe_pile_cover.jpg",
+  "cover_alt": "Tidy entryway with a wooden shoe rack beside the door",
+  "start_h2": "Start with a rack that fits your hallway.",
+  "start_copy": "A three-tier rack holds nine to sixteen pairs in about a metre of floor, which is usually enough to get the daily shoes off the ground and the rest out of the walkway.",
+  "start_link": "https://www.amazon.com/dp/B08576RHN4",
+  "picks": [
+   {
+    "rank": "Best overall fix",
+    "name": "Simple Houseware 3-Tier Shoe Rack",
+    "image": "images/shoe_rack.jpg",
+    "alt": "Three-tier shoe rack holding sneakers and boots",
+    "desc": "A metal frame with fabric shelves that holds nine to sixteen pairs, angled so you can see what is on each tier.",
+    "bullets": [
+     "Holds 9 to 16 pairs depending on size",
+     "Narrow profile for hallways",
+     "Assembles in minutes, no tools beyond the included key"
+    ],
+    "link": "https://www.amazon.com/dp/B08576RHN4",
+    "asin": "B08576RHN4"
+   },
+   {
+    "rank": "Best for wet weather",
+    "name": "SUPENUIN Waterproof Boot Tray",
+    "image": "images/boot_tray.jpg",
+    "alt": "Grey boot tray holding wet boots in an entryway",
+    "desc": "A rubber tray with a raised lip that catches snow, mud and grit before it reaches the floor, sized for two or three pairs.",
+    "bullets": [
+     "Raised lip holds water and grit",
+     "Heavy rubber that does not slide",
+     "Rinses clean in the sink or garden"
+    ],
+    "link": "https://www.amazon.com/dp/B0C58DWX1Z",
+    "asin": "B0C58DWX1Z"
+   }
+  ],
+  "why_h2": "Shoes land where they come off.",
+  "why_copy": "Most shoe piles form within a metre of the door, because that is where the decision happens: carry them upstairs or leave them here. Adding storage somewhere else in the house does not change that decision, which is why hallway closets fill up while the pile stays by the door. Put the rack where the shoes already land.",
+  "tip_title": "Three Pairs at the Door",
+  "tip_copy": "Give each person three spots on the rack for the shoes they actually wear this week, and send everything else to a bedroom or a box. The rack then has room to work, and putting shoes away stops being a chore that needs doing.",
+  "more": [
+   {
+    "rank": "",
+    "name": "Over-the-Door Shoe Organiser",
+    "image": "images/shoe_rack_alt.jpg",
+    "alt": "Shoes stored on a rack near a doorway",
+    "desc": "Hangs on the back of the door and holds a dozen pairs in zero floor space, for hallways too narrow for a rack.",
+    "bullets": [
+     "No floor space used",
+     "Good for flats and slippers",
+     "Hidden behind the door"
+    ],
+    "link": "https://www.amazon.com/s?k=over+the+door+shoe+organizer"
+   },
+   {
+    "rank": "",
+    "name": "Extra-Large 47-Inch Boot Tray",
+    "image": "images/boot_tray_alt.jpg",
+    "alt": "Wide boot tray holding several pairs of shoes",
+    "desc": "The wider version for a family, sized to take four pairs side by side instead of two.",
+    "bullets": [
+     "Four pairs wide",
+     "Same raised lip",
+     "Fits under a bench"
+    ],
+    "link": "https://www.amazon.com/s?k=47+inch+boot+tray+waterproof"
+   }
+  ],
+  "rec_h2": "Rack plus boot tray",
+  "rec_copy": "The rack gets dry shoes off the floor, the tray catches the wet ones before they mark it. That is the whole system, and it takes about a metre of wall.",
+  "rec_links": [
+   {
+    "label": "Get the shoe rack",
+    "link": "https://www.amazon.com/dp/B08576RHN4"
+   },
+   {
+    "label": "Get the boot tray",
+    "link": "https://www.amazon.com/dp/B0C58DWX1Z"
+   }
+  ],
+  "table_rows": [
+   {
+    "name": "Simple Houseware 3-tier",
+    "cells": [
+     "Daily pairs",
+     "Shoes off the floor",
+     "Holds 9-16 pairs in a metre"
+    ],
+    "link": "https://www.amazon.com/dp/B08576RHN4"
+   },
+   {
+    "name": "SUPENUIN boot tray",
+    "cells": [
+     "Wet and muddy days",
+     "Water, grit and snow",
+     "Raised lip, waterproof rubber"
+    ],
+    "link": "https://www.amazon.com/dp/B0C58DWX1Z"
+   }
+  ]
+ }
 ]
