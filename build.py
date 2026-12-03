@@ -18,7 +18,7 @@ import re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://nomoreeverydayproblems.com"
-UPDATED = "November 2026"
+UPDATED = "December 2026"
 MAILERLITE_FORM = "0HCgMH"
 # Bump when styles.css or the scripts change, so returning visitors get the new
 # files instead of a year-old immutable cache.
@@ -192,9 +192,12 @@ def fix_case(path):
         return path
     name = os.path.basename(path)
     real = IMAGE_LOOKUP.get(name.lower())
-    if not real:
-        raise SystemExit(f"Build stopped: missing image: {path}")
-    return f"images/{real}?v={IMAGE_VERSION}"
+    if real:
+        return f"images/{real}?v={IMAGE_VERSION}"
+    # generated subfolders (images/og/) keep their own exact paths
+    if os.path.exists(os.path.join(ROOT, path.replace("/", os.sep))):
+        return f"{path}?v={IMAGE_VERSION}"
+    raise SystemExit(f"Build stopped: missing image: {path}")
 
 
 def clean_copy(text):
@@ -628,12 +631,33 @@ def aside_pick(number, item):
                 </li>"""
 
 
+
+# Hand-picked topical neighbours per guide; related_cards falls back to
+# the rest of the catalogue after these.
+RELATED = {
+    "no-more-lost-keys": ['no-more-shoe-pile', 'no-more-clutter', 'no-more-messy-car'],
+    "no-more-clutter": ['no-more-shoe-pile', 'no-more-tangled-cables', 'no-more-smelly-fridge'],
+    "no-more-dead-phone": ['no-more-tangled-cables', 'no-more-dead-car', 'no-more-slow-wifi'],
+    "no-more-messy-car": ['no-more-dead-car', 'no-more-lost-keys', 'no-more-clutter'],
+    "no-more-pet-hair": ['no-more-smelly-shoes', 'no-more-stained-shirts', 'no-more-clutter'],
+    "no-more-slow-wifi": ['no-more-tangled-cables', 'no-more-dead-phone', 'no-more-light-sleep'],
+    "no-more-smelly-shoes": ['no-more-shoe-pile', 'no-more-smelly-fridge', 'no-more-stained-shirts'],
+    "no-more-snoozing-alarms": ['no-more-light-sleep', 'no-more-dead-phone', 'no-more-wrinkled-clothes'],
+    "no-more-stained-shirts": ['no-more-wrinkled-clothes', 'no-more-smelly-shoes', 'no-more-pet-hair'],
+    "no-more-tangled-cables": ['no-more-clutter', 'no-more-slow-wifi', 'no-more-dead-phone'],
+    "no-more-wrinkled-clothes": ['no-more-stained-shirts', 'no-more-snoozing-alarms', 'no-more-smelly-shoes'],
+    "no-more-dead-car": ['no-more-messy-car', 'no-more-cold-drafts', 'no-more-lost-keys'],
+    "no-more-cold-drafts": ['no-more-dead-car', 'no-more-light-sleep', 'no-more-smelly-fridge'],
+    "no-more-smelly-fridge": ['no-more-clogged-drain', 'no-more-clutter', 'no-more-smelly-shoes'],
+    "no-more-clogged-drain": ['no-more-smelly-fridge', 'no-more-pet-hair', 'no-more-stained-shirts'],
+    "no-more-light-sleep": ['no-more-snoozing-alarms', 'no-more-cold-drafts', 'no-more-slow-wifi'],
+    "no-more-shoe-pile": ['no-more-lost-keys', 'no-more-smelly-shoes', 'no-more-clutter'],
+}
+
 def related_cards(slug, articles):
-    meta = GUIDES[slug]
-    options = [
-        (s, m) for s, m in GUIDES.items() if s != slug and m["category"] == meta["category"]
-    ]
-    options += [(s, m) for s, m in GUIDES.items() if s != slug and m["category"] != meta["category"]]
+    picks = [s for s in RELATED.get(slug, []) if s in GUIDES and s != slug]
+    picks += [s for s in GUIDES if s != slug and s not in picks]
+    options = [(s, GUIDES[s]) for s in picks]
     cards = []
     for other, other_meta in options[:3]:
         data = articles[other]
@@ -720,6 +744,12 @@ def build_guide(slug, data, articles):
     )
 
     seo = SEO.get(slug, {})
+    og_image = f"images/og/{slug}.jpg"
+    if not os.path.exists(os.path.join(ROOT, og_image)):
+        raise SystemExit(
+            f"Build stopped: no share card at {og_image}.\n"
+            "Run: python tools/make_og.py"
+        )
     faq = seo.get("faq") or []
     faq_html, faq_jsonld = faq_block(faq)
     faq_toc = '<a href="#faq">Common questions</a>' if faq else ""
@@ -887,7 +917,7 @@ def build_guide(slug, data, articles):
         seo.get("seo_title") or f"{title} | No More Everyday Problems",
         data["description"],
         f"/{slug}",
-        data["cover_image"],
+        og_image,
         body,
         jsonld,
         active=meta["category"],

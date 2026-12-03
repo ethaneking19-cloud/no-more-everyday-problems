@@ -1,0 +1,22 @@
+name: Product link check
+
+# Amazon listings disappear without warning. This runs weekly so a dead main
+# pick shows up as a red build instead of as traffic that stops converting.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  asins:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check every recommended ASIN
+        run: python tools/check_asins.py
