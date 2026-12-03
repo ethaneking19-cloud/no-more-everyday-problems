@@ -1,8 +1,8 @@
 name: Deploy
 
-# Push-to-deploy for the static site. Until the two repository secrets exist the
-# workflow checks out nothing and exits green with a notice, so a missed secret
-# never shows up as a failed build.
+# Push-to-deploy for the static site. Until the two repository secrets exist a
+# push skips with a notice (never a failed build), and a manual run fails so it
+# cannot report success while publishing nothing.
 on:
   push:
     branches: [main]
@@ -22,12 +22,20 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
+      # A push without secrets stays green with a notice, so a missing token
+      # never blocks normal work. A manual "Run workflow" is different: it is
+      # someone asking for a deploy, so it must fail loudly instead of reporting
+      # success while publishing nothing.
       - name: Check Cloudflare secrets
         id: gate
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
             echo "::notice title=Deploy skipped::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID to this repository's Actions secrets."
             echo "ready=false" >> "$GITHUB_OUTPUT"
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+              echo "::error title=Deploy not configured::No Cloudflare credentials, so nothing was published."
+              exit 1
+            fi
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
