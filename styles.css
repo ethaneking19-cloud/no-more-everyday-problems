@@ -1706,3 +1706,13 @@ tbody tr:hover th {
     scroll-behavior: auto !important;
   }
 }
+
+/* self-hosted Inter, latin subset, variable 400-800 */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("fonts/inter-latin.woff2?v=1") format("woff2");
+}

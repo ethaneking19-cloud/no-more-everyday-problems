@@ -22,13 +22,23 @@ UPDATED = "November 2026"
 MAILERLITE_FORM = "0HCgMH"
 # Bump when styles.css or the scripts change, so returning visitors get the new
 # files instead of a year-old immutable cache.
-ASSET_VERSION = "5"
+ASSET_VERSION = "6"
 # Bump when a photo is replaced in place, so browsers fetch the new file instead
 # of reusing the old one from cache.
-IMAGE_VERSION = "6"
+IMAGE_VERSION = "7"
 
 # 1200x630 social preview for the pages that have no cover photo of their own.
 SOCIAL_IMAGE = "images/social_card.jpg"
+
+# Named author for the About page and the structured data that points at it.
+FOUNDER = "Ethan King"
+
+# Optional third-party wiring. Leave empty and nothing is emitted. Paste the
+# value from the Google Search Console / Bing Webmaster Tools / Cloudflare Web
+# Analytics dashboard and the tag is added to every page on the next build.
+GOOGLE_VERIFICATION = ""
+BING_VERIFICATION = ""
+ANALYTICS_TOKEN = ""
 MAILERLITE_LOADER = """<script>
     (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
     .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
@@ -240,6 +250,7 @@ def footer():
         <div class="footer-col">
           <h2 class="footer-title">Site</h2>
           <a class="footer-link" href="/">Home</a>
+          <a class="footer-link" href="/about">About this site</a>
           <a class="footer-link" href="/#how">How this site works</a>
           <a class="footer-link" href="/privacy">Privacy &amp; disclosure</a>
           <a class="footer-link" href="/terms">Terms of use</a>
@@ -254,6 +265,45 @@ def footer():
         <p class="footer-copy">&copy; <span data-year></span> No More Everyday Problems.</p>
       </div>
     </footer>"""
+
+
+def verification_tags():
+    """Search-engine ownership meta tags, emitted only once a value is set."""
+    tags = ""
+    if GOOGLE_VERIFICATION:
+        tags += f'    <meta name="google-site-verification" content="{esc(GOOGLE_VERIFICATION)}" />\n'
+    if BING_VERIFICATION:
+        tags += f'    <meta name="msvalidate.01" content="{esc(BING_VERIFICATION)}" />\n'
+    return tags
+
+
+def analytics_tag():
+    """Cloudflare Web Analytics beacon, emitted only once a token is set."""
+    if not ANALYTICS_TOKEN:
+        return ""
+    token = json.dumps(ANALYTICS_TOKEN)
+    return (
+        '    <script defer src="https://static.cloudflareinsights.com/beacon.min.js"'
+        " data-cf-beacon='{\"token\": " + token + "}'></script>\n"
+    )
+
+
+def breadcrumb_schema(items):
+    """BreadcrumbList JSON-LD for a list of (name, url) pairs."""
+    data = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": index + 1,
+                "name": name,
+                "item": BASE + url,
+            }
+            for index, (name, url) in enumerate(items)
+        ],
+    }
+    return '    <script type="application/ld+json">\n' + json.dumps(data, indent=2) + '\n    </script>\n'
 
 
 def head(title, description, canonical, og_image, jsonld=None):
@@ -274,11 +324,9 @@ def head(title, description, canonical, og_image, jsonld=None):
     <meta name="theme-color" content="#0d1626" />
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
     <link rel="icon" type="image/png" href="images/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin />
     <link rel="stylesheet" href="styles.css?v={ASSET_VERSION}" />
-{jsonld or ""}  </head>"""
+{verification_tags()}{jsonld or ""}  </head>"""
 
 
 def page(title, description, canonical, og_image, body, jsonld=None, active=""):
@@ -291,7 +339,7 @@ def page(title, description, canonical, og_image, body, jsonld=None, active=""):
 {body}
     </main>
     {footer()}
-    {MAILERLITE_LOADER if 'ml-embedded' in body else ''}
+    {analytics_tag()}{MAILERLITE_LOADER if 'ml-embedded' in body else ''}
     <script src="affiliate.js?v={ASSET_VERSION}"></script>
     <script src="app.js?v={ASSET_VERSION}"></script>
   </body>
@@ -813,7 +861,7 @@ def build_guide(slug, data, articles):
       "mainEntityOfPage": "{BASE}/{slug}"
     }}
     </script>
-{faq_jsonld}"""
+{breadcrumb_schema([('Home', '/'), (cat['label'], '/?cat=' + meta['category']), (short_title(data['title']), '/' + slug)])}{faq_jsonld}"""
 
     return page(
         seo.get("seo_title") or f"{title} | No More Everyday Problems",
@@ -854,6 +902,7 @@ def build_legal(key, filename, title, description):
       </div>
 """
     with open(os.path.join(ROOT, filename), "w", encoding="utf-8") as fh:
+        crumbs = breadcrumb_schema([("Home", "/"), (heading, "/" + filename.replace(".html", ""))])
         fh.write(
             page(
                 f"{title} | No More Everyday Problems",
@@ -861,9 +910,129 @@ def build_legal(key, filename, title, description):
                 f"/{filename.replace('.html', '')}",
                 SOCIAL_IMAGE,
                 body,
+                crumbs,
             )
         )
     print(f"  wrote {filename}")
+
+
+def build_about():
+    body = f"""      <div class="container article-shell legal-shell">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span><span>About this site</span>
+        </nav>
+        <header class="article-head">
+          <span class="eyebrow">About</span>
+          <h1>About No More Everyday Problems</h1>
+          <p class="lead">
+            One annoying problem, one honest explanation, and the few products that
+            actually fix it.
+          </p>
+        </header>
+        <div class="prose legal-body">
+          <section class="legal-block">
+            <h2>What this site is</h2>
+            <p class="article-copy">
+              A small library of guides to the annoyances that cost a few minutes every
+              day: keys that vanish, a fridge that smells, a car that will not start on a
+              cold morning, a hallway with a pile of shoes in it. Each guide explains why
+              the problem keeps happening, names the two or three products that fix it,
+              and mentions alternatives for the cases the main picks do not cover.
+            </p>
+          </section>
+
+          <section class="legal-block">
+            <h2>How the picks are chosen</h2>
+            <p class="article-copy">
+              Picks come from published specifications, the pattern across hundreds of
+              verified buyer reviews, and price. Nothing here has been through a testing
+              lab, and this site does not claim hands-on testing it has not done. What it
+              does claim is that every recommendation has been checked against the real
+              situation it is meant for &mdash; whether the thing actually fits under a
+              door, whether the size on the box matches the size of the gap.
+            </p>
+            <p class="article-copy">
+              Where a product only suits a narrow case &mdash; one iPhone model, one width
+              of doorway, one size of shoe tree &mdash; the guide says so rather than
+              pretending the pick is universal.
+            </p>
+          </section>
+
+          <section class="legal-block">
+            <h2>How the site makes money</h2>
+            <p class="article-copy">
+              Some links on this site go to Amazon with an affiliate tag. If you buy
+              through one, Amazon pays a small commission. The price you pay is exactly
+              the same either way, and the commission does not change which products are
+              recommended. No brand has paid for a placement here, because placements are
+              not for sale.
+            </p>
+          </section>
+
+          <section class="legal-block">
+            <h2>What this site does not do</h2>
+            <p class="article-copy">
+              No sponsored posts and no padding a guide out to ten products when two will
+              do. No prices copied onto these pages, because they change constantly &mdash;
+              Amazon always shows the current one. No description of a product that claims
+              more than the listing does. And no selling or sharing of the email addresses
+              of people who subscribe to the newsletter.
+            </p>
+          </section>
+
+          <section class="legal-block">
+            <h2>Who writes it</h2>
+            <p class="article-copy">
+              No More Everyday Problems is written and maintained by {esc(FOUNDER)}. It
+              started as a list of fixes for problems that should have been easy to solve
+              and somehow were not. When a pick stops being right &mdash; the product is
+              discontinued, the fit is wrong, the reviews stop holding up &mdash; it gets
+              replaced rather than left up.
+            </p>
+          </section>
+
+          <section class="legal-block">
+            <h2>Suggest a guide</h2>
+            <p class="article-copy">
+              If something in your house annoys you every week and there is no guide for
+              it yet, reply to any newsletter email and say so. What gets written next
+              comes from those replies more often than from anything else.
+            </p>
+          </section>
+        </div>
+      </div>
+"""
+    jsonld = (
+        '    <script type="application/ld+json">\n'
+        + json.dumps(
+            {
+                "@context": "https://schema.org",
+                "@type": "AboutPage",
+                "name": "About No More Everyday Problems",
+                "url": BASE + "/about",
+                "author": {"@type": "Person", "name": FOUNDER},
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "No More Everyday Problems",
+                },
+            },
+            indent=2,
+        )
+        + "\n    </script>\n"
+        + breadcrumb_schema([("Home", "/"), ("About this site", "/about")])
+    )
+    with open(os.path.join(ROOT, "about.html"), "w", encoding="utf-8") as fh:
+        fh.write(
+            page(
+                "About No More Everyday Problems | How the picks are chosen",
+                "Who writes No More Everyday Problems, how the product picks are chosen, and how the site makes money.",
+                "/about",
+                SOCIAL_IMAGE,
+                body,
+                jsonld,
+            )
+        )
+    print("  wrote about.html")
 
 
 # --------------------------------------------------------------------------
@@ -873,7 +1042,7 @@ def build_legal(key, filename, title, description):
 def build_sitemap(articles):
     urls = [("/", "1.0", "weekly")] + [
         (f"/{slug}", "0.8", "monthly") for slug in GUIDES
-    ] + [("/privacy", "0.3", "yearly"), ("/terms", "0.3", "yearly")]
+    ] + [("/about", "0.6", "yearly"), ("/privacy", "0.3", "yearly"), ("/terms", "0.3", "yearly")]
     entries = "\n".join(
         f"""  <url>
     <loc>{BASE}{path}</loc>
@@ -972,6 +1141,7 @@ def main():
         "Terms of Use",
         "Terms of use for No More Everyday Problems.",
     )
+    build_about()
     build_sitemap(articles)
     print("\nBuild complete.")
 
