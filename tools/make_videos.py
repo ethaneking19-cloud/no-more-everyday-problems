@@ -3,6 +3,7 @@
 
     python tools/make_videos.py                 # every guide, one MP4 each
     python tools/make_videos.py --only no-more-lost-keys
+    python tools/make_videos.py --frame pinterest   # safe-area cut for pins
     python tools/make_videos.py --no-audio      # silent files
 
 Output is 1080x1920, 30 fps, 14.6 s, H.264 + AAC, ready for Reels, TikTok,
@@ -43,7 +44,6 @@ CACHE = os.path.join(OUT, ".cache")
 
 W, H = 1080, 1920
 FPS = 30
-SAFE = 96
 
 INK = (12, 20, 36)
 CARD_INK = (23, 33, 53)
@@ -55,8 +55,63 @@ BLACK = "C:/Windows/Fonts/seguibl.ttf"
 REGULAR = "C:/Windows/Fonts/segoeui.ttf"
 SEMIBOLD = "C:/Windows/Fonts/seguisb.ttf"
 
-CARD_X, CARD_Y, CARD_W, CARD_H = SAFE, 360, 888, 620
-NAME_Y = CARD_Y + CARD_H + 82
+# Two compositions from the same scene code. `standard` is the TikTok / Reels /
+# Shorts cut; `pinterest` keeps every word inside the rectangle Pinterest's own
+# interface leaves visible (x 65-885, y 270-1130 of the 1080x1920 frame).
+FRAMES = {
+    "standard": {
+        "safe_l": 96, "safe_r": 96,
+        "hook_head": 104, "hook_tail": 52, "hook_kicker": 26,
+        "hook_span": 1920, "hook_bias": 20, "hook_foot_y": 1590,
+        "pick_kicker_y": 226, "pick_kicker_size": 26,
+        "pick_rank_y": 268, "pick_rank_size": 38,
+        "card": (96, 360, 888, 620),
+        "name_y": 1062, "name_size": 64, "name_max": 3,
+        "desc_size": 36, "desc_max": 3,
+        "brand_y": 1440,
+        "combo_kick_y": 470, "combo_kick_size": 28,
+        "combo_head_y": 540, "combo_head_size": 72,
+        "combo_thumb_top": 900, "combo_thumb": 360, "combo_gap": 96,
+        "combo_foot_y": 1530,
+        "end_name_y": 560, "end_name_size": 104,
+        "end_tag_y": 700, "end_tag_size": 32, "end_rule_y": 800,
+        "end_label_y": 880, "end_label_size": 34,
+        "end_domain_y": 936, "end_domain_size": 46,
+        "end_slug_y": 1002, "end_slug_size": 46,
+        "end_save_y": 1122, "end_save_size": 32,
+        "end_note_y": 1288, "end_note_size": 28,
+    },
+    "pinterest": {
+        "safe_l": 65, "safe_r": 195,
+        "hook_head": 88, "hook_tail": 44, "hook_kicker": 22,
+        "hook_span": 1400, "hook_bias": 0, "hook_foot_y": 1072,
+        "pick_kicker_y": 272, "pick_kicker_size": 24,
+        "pick_rank_y": 306, "pick_rank_size": 34,
+        "card": (65, 360, 820, 472),
+        "name_y": 856, "name_size": 54, "name_max": 2,
+        "desc_size": 30, "desc_max": 3,
+        "brand_y": None,
+        "combo_kick_y": 300, "combo_kick_size": 26,
+        "combo_head_y": 352, "combo_head_size": 60,
+        "combo_thumb_top": 590, "combo_thumb": 340, "combo_gap": 90,
+        "combo_foot_y": 1080,
+        "end_name_y": 320, "end_name_size": 92,
+        "end_tag_y": 428, "end_tag_size": 28, "end_rule_y": 492,
+        "end_label_y": 546, "end_label_size": 30,
+        "end_domain_y": 594, "end_domain_size": 42,
+        "end_slug_y": 648, "end_slug_size": 42,
+        "end_save_y": 738, "end_save_size": 28,
+        "end_note_y": 840, "end_note_size": 26,
+    },
+}
+
+
+def usable_width(L):
+    return W - L["safe_l"] - L["safe_r"]
+
+
+def center_x(L):
+    return L["safe_l"] + usable_width(L) / 2
 
 DUR = {"hook": 2.8, "pick": 3.2, "combo": 2.4, "end": 3.0}
 
@@ -186,9 +241,9 @@ def tracked(d, xy, text, face, fill, tracking=2):
         x += d.textlength(ch, font=face) + tracking
 
 
-def tracked_center(d, y, text, face, fill, tracking=2):
+def tracked_center(d, y, text, face, fill, tracking=2, cx=W / 2):
     width = tracked_width(d, text, face, tracking)
-    tracked(d, ((W - width) / 2, y), text, face, fill, tracking)
+    tracked(d, (cx - width / 2, y), text, face, fill, tracking)
 
 
 def ease_out(t):
@@ -263,7 +318,7 @@ def photo_fit(src, box_w, box_h, zoom):
     return im.crop((left, top, left + cw, top + ch))
 
 
-def spotlight(src, w=CARD_W, h=CARD_H, zoom=1.0, radius=28, inset=12):
+def spotlight(src, w, h, zoom=1.0, radius=28, inset=12):
     """A rounded card holding the whole product at one zoom level.
 
     Every frame is resampled from the original photo, so the content inside the
@@ -295,18 +350,20 @@ def split_hook(h1):
     return h1.strip(), ""
 
 
-def hook_scene(article, bg):
+def hook_scene(article, bg, L):
     n = scene_frames("hook")
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
+    safe = L["safe_l"]
+    maxw = usable_width(L)
 
     head, tail = split_hook(clean(article["h1"]))
-    head_face, head_lines = fit(d, head, BLACK, 104, W - SAFE * 2, 4, 66)
+    head_face, head_lines = fit(d, head, BLACK, L["hook_head"], maxw, 4, 66)
     tail_face, tail_lines = (None, [])
     if tail:
-        tail_face, tail_lines = fit(d, tail, SEMIBOLD, 52, W - SAFE * 2, 3, 34)
+        tail_face, tail_lines = fit(d, tail, SEMIBOLD, L["hook_tail"], maxw, 3, 34)
 
-    kicker = F(SEMIBOLD, 26)
+    kicker = F(SEMIBOLD, L["hook_kicker"])
     label = clean(article.get("eyebrow") or "No More Everyday Problems").upper()
     rule_after = 34
 
@@ -314,66 +371,72 @@ def hook_scene(article, bg):
     tail_h = (len(tail_lines) * tail_face.size * 1.22 + 30) if tail_lines else 0
     total = 26 + 28 + head_h + rule_after + 6 + tail_h
 
-    y = (H - total) / 2 + 20
+    y = (L["hook_span"] - total) / 2 + L["hook_bias"]
 
-    tracked(d, (SAFE, y), "NO MORE EVERYDAY PROBLEMS", F(SEMIBOLD, 22), ORANGE, 3.2)
+    tracked(d, (safe, y), "NO MORE EVERYDAY PROBLEMS", F(SEMIBOLD, 22), ORANGE, 3.2)
     y += 52
-    tracked(d, (SAFE, y), label[:44], kicker, (255, 255, 255, 150), 1.6)
+    tracked(d, (safe, y), label[:44], kicker, (255, 255, 255, 150), 1.6)
     y += 56
 
     for line in head_lines:
-        d.text((SAFE, y), line, font=head_face, fill=PAPER)
+        d.text((safe, y), line, font=head_face, fill=PAPER)
         y += head_face.size * 1.05
 
     y += rule_after
-    d.rectangle([SAFE, y, SAFE + 92, y + 7], fill=ORANGE)
+    d.rectangle([safe, y, safe + 92, y + 7], fill=ORANGE)
     y += 6 + 30
 
     for line in tail_lines:
-        d.text((SAFE, y), line, font=tail_face, fill=(214, 220, 232))
+        d.text((safe, y), line, font=tail_face, fill=(214, 220, 232))
         y += tail_face.size * 1.22
 
     foot = F(REGULAR, 30)
-    d.text((SAFE, H - 330), "Two products. One fix.", font=foot, fill=(255, 255, 255, 132))
+    d.text((safe, L["hook_foot_y"]), "Two products. One fix.", font=foot, fill=(255, 255, 255, 132))
 
     # Legible within ~0.35 s: the first second is what decides the scroll.
     yield from play(bg, layer, n, drift=34, fade=0.12)
 
 
-def pick_scene(pick, number, bg):
+def pick_scene(pick, number, bg, L):
     n = scene_frames("pick")
     path = os.path.join(ROOT, pick["image"].replace("/", os.sep))
     src = Image.open(path).convert("RGB")
+    safe = L["safe_l"]
+    maxw = usable_width(L)
+    card_x, card_y, card_w, card_h = L["card"]
 
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
 
-    tracked(d, (SAFE, 226), f"PICK 0{number}", F(SEMIBOLD, 26), ORANGE, 3.2)
+    tracked(d, (safe, L["pick_kicker_y"]), f"PICK 0{number}", F(SEMIBOLD, L["pick_kicker_size"]), ORANGE, 3.2)
     rank = clean(pick.get("rank") or "Also worth it")
-    rank_face, rank_lines = fit(d, rank, SEMIBOLD, 38, W - SAFE * 2, 1, 26)
-    d.text((SAFE, 268), rank_lines[0], font=rank_face, fill=(255, 255, 255, 200))
+    rank_face, rank_lines = fit(d, rank, SEMIBOLD, L["pick_rank_size"], maxw, 1, 26)
+    d.text((safe, L["pick_rank_y"]), rank_lines[0], font=rank_face, fill=(255, 255, 255, 200))
 
-    name_face, name_lines = fit(d, clean(pick["name"]), BLACK, 64, W - SAFE * 2, 3, 42)
-    y = NAME_Y
+    name_face, name_lines = fit(d, clean(pick["name"]), BLACK, L["name_size"], maxw, L["name_max"], 42)
+    y = L["name_y"]
     for line in name_lines:
-        d.text((SAFE, y), line, font=name_face, fill=PAPER)
+        d.text((safe, y), line, font=name_face, fill=PAPER)
         y += name_face.size * 1.08
 
-    desc_face, desc_lines = fit(d, clean(pick.get("desc") or pick.get("alt") or ""), REGULAR, 36, W - SAFE * 2, 3, 27)
+    desc_face, desc_lines = fit(
+        d, clean(pick.get("desc") or pick.get("alt") or ""), REGULAR, L["desc_size"], maxw, L["desc_max"], 27
+    )
     y += 26
     for line in desc_lines:
-        d.text((SAFE, y), line, font=desc_face, fill=BODY)
+        d.text((safe, y), line, font=desc_face, fill=BODY)
         y += desc_face.size * 1.32
 
-    brand = F(REGULAR, 27)
-    d.rectangle([SAFE, 1462, SAFE + 26, 1466], fill=ORANGE)
-    d.text((SAFE + 40, 1440), "nomoreeverydayproblems.com", font=brand, fill=(255, 255, 255, 110))
+    if L["brand_y"] is not None:
+        brand = F(REGULAR, 27)
+        d.rectangle([safe, L["brand_y"] + 22, safe + 26, L["brand_y"] + 26], fill=ORANGE)
+        d.text((safe + 40, L["brand_y"]), "nomoreeverydayproblems.com", font=brand, fill=(255, 255, 255, 110))
 
     for i in range(n):
         t = i / (n - 1) if n > 1 else 1
         img = bg.copy()
-        card = spotlight(src, CARD_W, CARD_H, zoom=1.0 + 0.05 * t)
-        img.paste(card, (CARD_X, CARD_Y), card)
+        card = spotlight(src, card_w, card_h, zoom=1.0 + 0.05 * t)
+        img.paste(card, (card_x, card_y), card)
 
         ta = clamp01((t - 0.10) / 0.30)
         if ta > 0:
@@ -382,25 +445,28 @@ def pick_scene(pick, number, bg):
         yield edge(img, bg, i, n)
 
 
-def combo_scene(article, bg):
+def combo_scene(article, bg, L):
     n = scene_frames("combo")
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
+    safe = L["safe_l"]
+    maxw = usable_width(L)
+    cx = center_x(L)
 
-    tracked_center(d, 470, "THE TWO-ITEM FIX", F(SEMIBOLD, 28), ORANGE, 3.4)
+    tracked_center(d, L["combo_kick_y"], "THE TWO-ITEM FIX", F(SEMIBOLD, L["combo_kick_size"]), ORANGE, 3.4, cx)
 
     heading = clean(article.get("rec_h2") or "The best combination")
-    face, lines = fit(d, heading, BLACK, 72, W - SAFE * 2, 3, 46)
-    y = 540
+    face, lines = fit(d, heading, BLACK, L["combo_head_size"], maxw, 3, 46)
+    y = L["combo_head_y"]
     for line in lines:
         width = d.textlength(line, font=face)
-        d.text(((W - width) / 2, y), line, font=face, fill=PAPER)
+        d.text((cx - width / 2, y), line, font=face, fill=PAPER)
         y += face.size * 1.12
 
-    thumb, gap = 360, 96
-    top = 900
+    thumb, gap = L["combo_thumb"], L["combo_gap"]
+    top = L["combo_thumb_top"]
     total = thumb * 2 + gap
-    left = (W - total) // 2
+    left = safe + (maxw - total) // 2
     picks = article["picks"][:2]
 
     for index, pick in enumerate(picks):
@@ -415,57 +481,59 @@ def combo_scene(article, bg):
             d.text((x + (thumb - width) / 2, ny), line, font=name_face, fill=(226, 231, 240))
             ny += name_face.size * 1.28
 
-    cx, cy = W // 2, top + thumb // 2
+    cy = top + thumb // 2
     d.ellipse([cx - 34, cy - 34, cx + 34, cy + 34], fill=INK + (245,))
     d.ellipse([cx - 34, cy - 34, cx + 34, cy + 34], outline=ORANGE, width=3)
     d.line([cx - 15, cy, cx + 15, cy], fill=ORANGE, width=5)
     d.line([cx, cy - 15, cx, cy + 15], fill=ORANGE, width=5)
 
-    d.text((SAFE, 1530), "Both picks are linked in the guide", font=F(REGULAR, 30), fill=(255, 255, 255, 120))
+    d.text((safe, L["combo_foot_y"]), "Both picks are linked in the guide", font=F(REGULAR, 30), fill=(255, 255, 255, 120))
 
     yield from play(bg, layer, n, drift=26)
 
 
-def end_scene(article, bg):
+def end_scene(article, bg, L):
     n = scene_frames("end")
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
+    cx = center_x(L)
+    maxw = usable_width(L)
 
-    no_more = F(BLACK, 104)
+    no_more = F(BLACK, L["end_name_size"])
     width = d.textlength("NO MORE", font=no_more)
-    d.text(((W - width) / 2, 560), "NO MORE", font=no_more, fill=PAPER)
-    tracked_center(d, 700, "EVERYDAY PROBLEMS", F(SEMIBOLD, 32), ORANGE, 5.0)
+    d.text((cx - width / 2, L["end_name_y"]), "NO MORE", font=no_more, fill=PAPER)
+    tracked_center(d, L["end_tag_y"], "EVERYDAY PROBLEMS", F(SEMIBOLD, L["end_tag_size"]), ORANGE, 5.0, cx)
 
-    d.rectangle([W / 2 - 46, 800, W / 2 + 46, 806], fill=(255, 255, 255, 60))
+    d.rectangle([cx - 46, L["end_rule_y"], cx + 46, L["end_rule_y"] + 6], fill=(255, 255, 255, 60))
 
-    label = F(REGULAR, 34)
+    label = F(REGULAR, L["end_label_size"])
     text = "The full guide"
     width = d.textlength(text, font=label)
-    d.text(((W - width) / 2, 880), text, font=label, fill=(255, 255, 255, 140))
+    d.text((cx - width / 2, L["end_label_y"]), text, font=label, fill=(255, 255, 255, 140))
 
-    domain = F(SEMIBOLD, 46)
+    domain = F(SEMIBOLD, L["end_domain_size"])
     text = "nomoreeverydayproblems.com"
     width = d.textlength(text, font=domain)
-    d.text(((W - width) / 2, 936), text, font=domain, fill=PAPER)
+    d.text((cx - width / 2, L["end_domain_y"]), text, font=domain, fill=PAPER)
 
-    path_face = F(SEMIBOLD, 46)
+    path_face = F(SEMIBOLD, L["end_slug_size"])
     text = "/" + article["slug"]
     width = d.textlength(text, font=path_face)
-    d.text(((W - width) / 2, 1002), text, font=path_face, fill=ORANGE)
+    d.text((cx - width / 2, L["end_slug_y"]), text, font=path_face, fill=ORANGE)
 
-    save_face = F(REGULAR, 32)
+    save_face = F(REGULAR, L["end_save_size"])
     text = "Save this for the next time it happens."
     width = d.textlength(text, font=save_face)
-    d.text(((W - width) / 2, 1122), text, font=save_face, fill=(255, 255, 255, 130))
+    d.text((cx - width / 2, L["end_save_y"]), text, font=save_face, fill=(255, 255, 255, 130))
 
-    # Sits well above the caption/UI band on TikTok and Reels: the disclosure
-    # has to be readable in the frame, not behind a username.
-    note = F(REGULAR, 28)
+    # Kept inside the frame's safe box: the disclosure has to be readable in the
+    # video, not behind a platform's own interface.
+    note = F(REGULAR, L["end_note_size"])
     for line_index, line in enumerate(
-        wrap(d, "Affiliate link: as an Amazon Associate I earn from qualifying purchases.", note, W - SAFE * 2)
+        wrap(d, "Affiliate link: as an Amazon Associate I earn from qualifying purchases.", note, maxw)
     ):
         width = d.textlength(line, font=note)
-        d.text(((W - width) / 2, 1288 + line_index * 40), line, font=note, fill=(172, 180, 196))
+        d.text((cx - width / 2, L["end_note_y"] + line_index * 40), line, font=note, fill=(172, 180, 196))
 
     yield from play(bg, layer, n, fade=0.22)
 
@@ -528,22 +596,22 @@ def build_pad(seconds):
     return path
 
 
-def render(article, audio, log=print):
+def render(article, audio, layout, out_dir, poster_dir, log=print):
     slug = article["slug"]
-    os.makedirs(POSTERS, exist_ok=True)
-    mp4 = os.path.join(OUT, slug + ".mp4")
-    poster_path = os.path.join(POSTERS, slug + ".jpg")
+    os.makedirs(poster_dir, exist_ok=True)
+    mp4 = os.path.join(out_dir, slug + ".mp4")
+    poster_path = os.path.join(poster_dir, slug + ".jpg")
     started = time.time()
 
     bg = backdrop(article)
     end_bg = Image.blend(bg, Image.new("RGB", (W, H), INK), 0.42)
 
     scenes = [
-        hook_scene(article, bg),
-        pick_scene(article["picks"][0], 1, bg),
-        pick_scene(article["picks"][1], 2, bg),
-        combo_scene(article, bg),
-        end_scene(article, end_bg),
+        hook_scene(article, bg, layout),
+        pick_scene(article["picks"][0], 1, bg, layout),
+        pick_scene(article["picks"][1], 2, bg, layout),
+        combo_scene(article, bg, layout),
+        end_scene(article, end_bg, layout),
     ]
     total = TOTAL_FRAMES
     poster_at = scene_frames("hook") + 46
@@ -591,9 +659,21 @@ def render(article, audio, log=print):
     )
 
 
-def social_copy(article):
+def destination(article, source):
+    """The URL to post, tagged so traffic can be attributed to one channel."""
     slug = article["slug"]
-    url = "https://nomoreeverydayproblems.com/" + slug
+    return (
+        f"https://nomoreeverydayproblems.com/{slug}"
+        f"?utm_source={source}&utm_medium=video&utm_campaign={slug}"
+    )
+
+
+def social_copy(article, frame="standard"):
+    slug = article["slug"]
+    plain = "https://nomoreeverydayproblems.com/" + slug
+    # The tracking tag belongs in the pin's link field, not in the description
+    # people read: a raw ?utm_source=... line looks like spam on Pinterest.
+    url = destination(article, "pinterest") if frame == "pinterest" else plain
     tags = CATEGORY_TAGS[category_of(slug)] + TAGS.get(slug, [])
     hashtags = " ".join(dict.fromkeys("#" + tag for tag in tags))
     head, tail = split_hook(clean(article["h1"]))
@@ -610,7 +690,7 @@ def social_copy(article):
     summary = clean(article.get("description") or article.get("lead") or "")
     disclosure = "Affiliate link. As an Amazon Associate I earn from qualifying purchases."
     # Reserve room for the link and the disclosure so neither is ever truncated.
-    tail_text = f" Full guide, with both picks: {url} {disclosure}"
+    tail_text = f" Full guide, with both picks: {plain}\n{disclosure}"
     room = max(0, 500 - len(tail_text) - 1)
     intro = summary[:room].rstrip()
     if room < len(summary):
@@ -628,19 +708,20 @@ def social_copy(article):
     }
 
 
-def write_posts(articles):
+def write_posts(articles, frame, out_dir):
     """Rewrite the posting copy for every guide that has a rendered file.
 
     Reads the output folder rather than the current --only selection, so
-    re-rendering one guide never wipes the other sixteen entries.
+    re-rendering one guide never wipes the rest.
     """
+    sources = ("pinterest",) if frame == "pinterest" else ("tiktok", "instagram", "youtube")
     rows = []
     for article in articles:
-        mp4 = os.path.join(OUT, article["slug"] + ".mp4")
+        mp4 = os.path.join(out_dir, article["slug"] + ".mp4")
         if not os.path.exists(mp4):
             continue
-        poster = os.path.join(POSTERS, article["slug"] + ".jpg")
-        copy = social_copy(article)
+        poster = os.path.join(out_dir, "poster", article["slug"] + ".jpg")
+        copy = social_copy(article, frame)
         rows.append({
             "slug": article["slug"],
             "file": os.path.relpath(mp4, ROOT).replace(os.sep, "/"),
@@ -648,53 +729,87 @@ def write_posts(articles):
             "seconds": round(TOTAL_SECONDS, 2),
             "aspect": "9:16 (1080x1920)",
             "picks": [p["name"] for p in article["picks"]],
+            "alt": article["picks"][0].get("alt", ""),
+            "destinations": {source: destination(article, source) for source in sources},
             **copy,
         })
     rows.sort(key=lambda r: r["slug"])
 
-    with open(os.path.join(OUT, "posts.json"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(out_dir, "posts.json"), "w", encoding="utf-8") as fh:
         json.dump(rows, fh, indent=2, ensure_ascii=False)
         fh.write("\n")
 
-    lines = [
-        "# Product videos",
-        "",
-        f"{len(rows)} vertical clip{'s' if len(rows) != 1 else ''}, 1080x1920, ~{TOTAL_SECONDS:.1f} s each, "
-        "captions burned in so they work muted.",
-        "Regenerate with `python tools/make_videos.py`.",
-        "",
-    ]
-    for row in rows:
-        lines += [
-            f"## {row['title']}",
+    if frame == "pinterest":
+        lines = [
+            "# Pinterest video pins",
             "",
-            f"- File: `{row['file']}`",
-            f"- Poster: `{row['poster']}`",
-            f"- Products: {', '.join(row['picks'])}",
-            f"- Link: {row['url']}",
-            "",
-            "**TikTok / Reels / Shorts caption**",
-            "",
-            "```",
-            row["caption"],
-            "```",
-            "",
-            "**Pinterest**",
-            "",
-            f"Title: {row['pinterest_title']}",
-            "",
-            f"Description: {row['pinterest_description']}",
+            f"{len(rows)} vertical clips, 1080x1920, {TOTAL_SECONDS:.1f} s each. Every word sits inside",
+            "Pinterest's visible box (x 65-885, y 270-1130), the disclosure included.",
+            "Regenerate with `python tools/make_videos.py --frame pinterest`.",
             "",
         ]
-    with open(os.path.join(OUT, "posts.md"), "w", encoding="utf-8") as fh:
+        for row in rows:
+            lines += [
+                f"## {row['title']}",
+                "",
+                f"- File: `{row['file']}`",
+                f"- Poster: `{row['poster']}`",
+                f"- Destination: {row['destinations']['pinterest']}",
+                f"- Alt text: {row['alt']}",
+                "",
+                f"**Pin title**: {row['pinterest_title']}",
+                "",
+                f"**Pin description**: {row['pinterest_description']}",
+                "",
+            ]
+    else:
+        lines = [
+            "# Product videos",
+            "",
+            f"{len(rows)} vertical clip{'s' if len(rows) != 1 else ''}, 1080x1920, ~{TOTAL_SECONDS:.1f} s each, "
+            "captions burned in so they work muted.",
+            "Regenerate with `python tools/make_videos.py`.",
+            "",
+        ]
+        for row in rows:
+            lines += [
+                f"## {row['title']}",
+                "",
+                f"- File: `{row['file']}`",
+                f"- Poster: `{row['poster']}`",
+                f"- Products: {', '.join(row['picks'])}",
+                "",
+                "**TikTok / Reels / Shorts caption**",
+                "",
+                "```",
+                row["caption"],
+                "```",
+                "",
+                "**Where to point the link** (one per platform, so traffic is attributable)",
+                "",
+            ]
+            names = {"tiktok": "TikTok", "instagram": "Instagram", "youtube": "YouTube", "pinterest": "Pinterest"}
+            for source, url in row["destinations"].items():
+                lines.append(f"- {names[source]}: {url}")
+            lines += [
+                "",
+                f"**Pinterest title**: {row['pinterest_title']}",
+                "",
+                f"**Pinterest description**: {row['pinterest_description']}",
+                "",
+            ]
+
+    with open(os.path.join(out_dir, "posts.md"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines))
 
-    print(f"  wrote {len(rows)} entries to videos/posts.json and videos/posts.md")
+    print(f"  wrote {len(rows)} entries to {os.path.relpath(out_dir, ROOT)}/posts.json and posts.md")
 
 
 def main():
     parser = argparse.ArgumentParser(description="Render vertical product videos for every guide.")
     parser.add_argument("--only", action="append", default=[], help="slug to render (repeatable)")
+    parser.add_argument("--frame", choices=sorted(FRAMES), default="standard",
+                        help="standard = TikTok/Reels/Shorts, pinterest = safe-area cut")
     parser.add_argument("--no-audio", action="store_true", help="render silent files")
     parser.add_argument("--force", action="store_true", help="re-render files that already exist")
     args = parser.parse_args()
@@ -712,19 +827,24 @@ def main():
             raise SystemExit("Unknown slug(s): " + ", ".join(sorted(unknown)))
         articles = [a for a in articles if a["slug"] in wanted]
 
-    os.makedirs(OUT, exist_ok=True)
-    os.makedirs(POSTERS, exist_ok=True)
+    layout = FRAMES[args.frame]
+    if args.frame == "standard":
+        out_dir, poster_dir = OUT, POSTERS
+    else:
+        out_dir = os.path.join(OUT, args.frame)
+        poster_dir = os.path.join(out_dir, "poster")
+    os.makedirs(poster_dir, exist_ok=True)
     audio = None if args.no_audio else build_pad(TOTAL_SECONDS + 0.5)
 
-    print(f"Rendering {len(articles)} video(s) into videos/ ...")
+    print(f"Rendering {len(articles)} {args.frame} video(s) into {os.path.relpath(out_dir, ROOT)} ...")
     for article in articles:
-        target = os.path.join(OUT, article["slug"] + ".mp4")
+        target = os.path.join(out_dir, article["slug"] + ".mp4")
         if os.path.exists(target) and not args.force:
             print(f"  {article['slug']:<24} exists (use --force to re-render)")
             continue
-        render(article, audio)
+        render(article, audio, layout, out_dir, poster_dir)
 
-    write_posts(everything)
+    write_posts(everything, args.frame, out_dir)
     return 0
 
 

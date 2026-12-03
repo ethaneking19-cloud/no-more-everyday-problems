@@ -105,14 +105,21 @@ day.
 
 `tools/make_videos.py` renders one vertical clip per guide into `videos/`
 (1080×1920, ~15 s, captions burned in, quiet original music bed), plus a poster
-frame and `videos/posts.md` with the caption, hashtags and Pinterest copy for
-each file.
+frame and `videos/posts.md` with the caption, hashtags, one tracked destination
+link per channel, and the Pinterest copy for each file.
 
 ```bash
-python tools/make_videos.py                          # every guide
+python tools/make_videos.py                          # every guide, TikTok/Reels/Shorts cut
 python tools/make_videos.py --only no-more-lost-keys
+python tools/make_videos.py --frame pinterest        # Pinterest-safe cut
 python tools/make_videos.py --no-audio               # silent cut
 ```
+
+The default `standard` frame fills the whole 1080×1920 frame: that is the cut for
+TikTok, Reels and Shorts. `--frame pinterest` keeps every mark — headline, URL
+and the affiliate disclosure included — inside Pinterest's visible box
+(x 65–885, y 270–1130), and writes to `videos/pinterest/` with its own
+`posts.json` / `posts.md`. The two cuts never overwrite each other.
 
 It reads straight from `content/articles.json`, so a video always matches the
 live guide. Needs `python -m pip install imageio-ffmpeg` for the ffmpeg binary
