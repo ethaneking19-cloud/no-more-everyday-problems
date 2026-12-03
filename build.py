@@ -258,9 +258,9 @@ def footer():
       </div>
       <div class="container footer-legal">
         <p class="disclosure-line">
-          <strong>Affiliate disclosure:</strong> As an Amazon Associate, No More Everyday
-          Problems earns from qualifying purchases. Links on this site may be affiliate
-          links, which never change the price you pay.
+          <strong>Affiliate disclosure:</strong> As an Amazon Associate I earn from
+          qualifying purchases. Links on this site are affiliate links, which never
+          change the price you pay.
         </p>
         <p class="footer-copy">&copy; <span data-year></span> No More Everyday Problems.</p>
       </div>
@@ -726,8 +726,8 @@ def build_guide(slug, data, articles):
           </div>
           <div class="meta-chips">{chips}</div>
           <p class="inline-disclosure">
-            <strong>Affiliate note:</strong> we may earn a commission from links on this page.
-            It never changes what you pay, and it does not decide our picks.
+            <strong>Affiliate note:</strong> As an Amazon Associate I earn from qualifying
+            purchases. It never changes what you pay, and it does not decide our picks.
           </p>
         </header>
 
@@ -961,11 +961,11 @@ def build_about():
           <section class="legal-block">
             <h2>How the site makes money</h2>
             <p class="article-copy">
-              Some links on this site go to Amazon with an affiliate tag. If you buy
-              through one, Amazon pays a small commission. The price you pay is exactly
-              the same either way, and the commission does not change which products are
-              recommended. No brand has paid for a placement here, because placements are
-              not for sale.
+              As an Amazon Associate I earn from qualifying purchases. Some links on this
+              site go to Amazon with an affiliate tag, and if you buy through one, Amazon
+              pays a small commission. The price you pay is exactly the same either way,
+              and the commission does not change which products are recommended. No brand
+              has paid for a placement here, because placements are not for sale.
             </p>
           </section>
 
