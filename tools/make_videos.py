@@ -60,7 +60,8 @@ SEMIBOLD = "C:/Windows/Fonts/seguisb.ttf"
 # interface leaves visible (x 65-885, y 270-1130 of the 1080x1920 frame).
 FRAMES = {
     "standard": {
-        "safe_l": 96, "safe_r": 96,
+        "safe_l": 96, "safe_r": 96, "top": 0, "floor": None,
+        "bar_y": 0,  # progress bar along the very top edge
         "hook_head": 104, "hook_tail": 52, "hook_kicker": 26,
         "hook_span": 1920, "hook_bias": 20, "hook_foot_y": 1590,
         "pick_kicker_y": 226, "pick_kicker_size": 26,
@@ -82,7 +83,10 @@ FRAMES = {
         "end_note_y": 1288, "end_note_size": 28,
     },
     "pinterest": {
-        "safe_l": 65, "safe_r": 195,
+        "safe_l": 65, "safe_r": 195, "top": 270, "floor": 1130,
+        # Pinterest's player draws its own progress in the top strip, and ours
+        # would sit under the overlay, so this frame goes without one.
+        "bar_y": None,
         "hook_head": 88, "hook_tail": 44, "hook_kicker": 22,
         "hook_span": 1400, "hook_bias": 0, "hook_foot_y": 1072,
         "pick_kicker_y": 272, "pick_kicker_size": 24,
@@ -218,7 +222,11 @@ def fit(d, text, path, size, maxw, maxlines, minsize=30):
     while size >= minsize:
         face = F(path, size)
         lines = wrap(d, text, face, maxw)
-        if len(lines) <= maxlines:
+        # wrap() cannot split one long word, so also reject a line that still
+        # overhangs the column -- otherwise a future product name crosses the
+        # edge of the safe box without a word of warning.
+        widest = max((d.textlength(line, font=face) for line in lines), default=0)
+        if len(lines) <= maxlines and widest <= maxw:
             return face, lines
         size -= step
     face = F(path, minsize)
@@ -275,12 +283,22 @@ def edge(img, bg, i, n, fin=4, fout=5):
     return img
 
 
-def play(bg, layer, n, drift=0, fade=0.0):
-    """Settle one static layer onto the backdrop: fade in, drift up, hold."""
+def play(bg, layer, n, drift=0, fade=0.0, floor=None):
+    """Settle one static layer onto the backdrop: fade in, drift up, hold.
+
+    The drift sets every mark down by up to `drift` px before it settles, so a
+    frame with a `floor` -- the last row the platform leaves visible -- clips
+    that slide instead of letting the disclosure ride under the interface.
+    """
+    room = drift
+    if floor is not None:
+        box = layer.getchannel("A").getbbox()
+        if box:
+            room = max(0, min(drift, floor - box[3]))
     for i in range(n):
         t = i / (n - 1) if n > 1 else 1
         alpha = clamp01(t / fade) if fade else 1.0
-        y = int(round((1 - ease_out(min(1.0, t / 0.5))) * drift)) if drift else 0
+        y = int(round((1 - ease_out(min(1.0, t / 0.5))) * room)) if room else 0
         shown = with_alpha(layer, alpha) if alpha < 1 else layer
         img = bg.copy()
         img.paste(shown, (0, y), shown)
@@ -394,7 +412,7 @@ def hook_scene(article, bg, L):
     d.text((safe, L["hook_foot_y"]), "Two products. One fix.", font=foot, fill=(255, 255, 255, 132))
 
     # Legible within ~0.35 s: the first second is what decides the scroll.
-    yield from play(bg, layer, n, drift=34, fade=0.12)
+    yield from play(bg, layer, n, drift=34, fade=0.12, floor=L["floor"])
 
 
 def pick_scene(pick, number, bg, L):
@@ -404,7 +422,13 @@ def pick_scene(pick, number, bg, L):
     safe = L["safe_l"]
     maxw = usable_width(L)
     card_x, card_y, card_w, card_h = L["card"]
-
+    if not (
+        card_x >= safe
+        and card_x + card_w <= safe + maxw
+        and card_y >= L["top"]
+        and (L["floor"] is None or card_y + card_h <= L["floor"])
+    ):
+        raise ValueError(f"card {L['card']} falls outside the safe box (pick {number}: {pick['name']})")
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
 
@@ -489,7 +513,7 @@ def combo_scene(article, bg, L):
 
     d.text((safe, L["combo_foot_y"]), "Both picks are linked in the guide", font=F(REGULAR, 30), fill=(255, 255, 255, 120))
 
-    yield from play(bg, layer, n, drift=26)
+    yield from play(bg, layer, n, drift=26, floor=L["floor"])
 
 
 def end_scene(article, bg, L):
@@ -535,7 +559,7 @@ def end_scene(article, bg, L):
         width = d.textlength(line, font=note)
         d.text((cx - width / 2, L["end_note_y"] + line_index * 40), line, font=note, fill=(172, 180, 196))
 
-    yield from play(bg, layer, n, fade=0.22)
+    yield from play(bg, layer, n, fade=0.22, floor=L["floor"])
 
 
 def ffmpeg_exe():
@@ -639,8 +663,9 @@ def render(article, audio, layout, out_dir, poster_dir, log=print):
             for frame in scene:
                 if index == poster_at:
                     frame.save(poster_path, "JPEG", quality=90, optimize=True)
-                bar = max(0, int(W * index / total))
-                ImageDraw.Draw(frame).rectangle([0, 0, bar, 6], fill=ORANGE)
+                if layout["bar_y"] is not None:
+                    bar = max(0, int(W * index / total))
+                    ImageDraw.Draw(frame).rectangle([0, layout["bar_y"], bar, layout["bar_y"] + 6], fill=ORANGE)
                 proc.stdin.write(frame.tobytes())
                 index += 1
     finally:
@@ -788,7 +813,7 @@ def write_posts(articles, frame, out_dir):
                 "**Where to point the link** (one per platform, so traffic is attributable)",
                 "",
             ]
-            names = {"tiktok": "TikTok", "instagram": "Instagram", "youtube": "YouTube", "pinterest": "Pinterest"}
+            names = {"tiktok": "TikTok", "instagram": "Instagram", "youtube": "YouTube"}
             for source, url in row["destinations"].items():
                 lines.append(f"- {names[source]}: {url}")
             lines += [
