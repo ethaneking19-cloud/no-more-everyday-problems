@@ -1671,6 +1671,32 @@ tbody tr:hover th {
   }
 }
 
+/* faq */
+
+.faq-list {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+
+.faq-item {
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+}
+
+.faq-item h3 {
+  font-size: 0.96rem;
+  margin-bottom: 0.35rem;
+  color: var(--accent-dark);
+}
+
+.faq-item p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--ink-2);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

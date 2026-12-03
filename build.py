@@ -22,7 +22,7 @@ UPDATED = "November 2026"
 MAILERLITE_FORM = "0HCgMH"
 # Bump when styles.css or the scripts change, so returning visitors get the new
 # files instead of a year-old immutable cache.
-ASSET_VERSION = "4"
+ASSET_VERSION = "5"
 # Bump when a photo is replaced in place, so browsers fetch the new file instead
 # of reusing the old one from cache.
 IMAGE_VERSION = "6"
@@ -148,6 +148,7 @@ TEXT_FIXES = {
 IMAGE_LOOKUP = {}
 ARTICLES = {}
 LEGAL = {}
+SEO = {}
 
 
 def esc(value):
@@ -187,10 +188,10 @@ BRAND_MARK = """<span class="brand-mark" aria-hidden="true">
 
 def header(active=""):
     chips = [
-        ("All fixes", "index.html#guides", "all"),
-        ("Home & Living", "index.html?cat=home#guides", "home"),
-        ("Tech & Devices", "index.html?cat=tech#guides", "tech"),
-        ("Car & Travel", "index.html?cat=car#guides", "car"),
+        ("All fixes", "/#guides", "all"),
+        ("Home & Living", "/?cat=home#guides", "home"),
+        ("Tech & Devices", "/?cat=tech#guides", "tech"),
+        ("Car & Travel", "/?cat=car#guides", "car"),
     ]
     nav = "".join(
         f'<a class="nav-link{" is-current" if key == active else ""}" href="{href}">{esc(label)}</a>'
@@ -199,7 +200,7 @@ def header(active=""):
     return f"""<a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="index.html">
+        <a class="brand" href="/">
           {BRAND_MARK}
           <span class="brand-text">
             <span class="brand-name">No More</span>
@@ -207,20 +208,20 @@ def header(active=""):
           </span>
         </a>
         <nav class="site-nav" aria-label="Primary">{nav}</nav>
-        <a class="btn btn-primary btn-sm nav-cta" href="no-more-lost-keys.html">Start here</a>
+        <a class="btn btn-primary btn-sm nav-cta" href="/no-more-lost-keys">Start here</a>
       </div>
     </header>"""
 
 
 def footer():
     guide_links = "".join(
-        f'<a class="footer-link" href="{slug}.html">{esc(short_title(ARTICLES[slug]["title"]))}</a>'
+        f'<a class="footer-link" href="/{slug}">{esc(short_title(ARTICLES[slug]["title"]))}</a>'
         for slug in GUIDES
     )
     return f"""<footer class="site-footer">
       <div class="container footer-grid">
         <div class="footer-brand">
-          <a class="brand" href="index.html">
+          <a class="brand" href="/">
             {BRAND_MARK}
             <span class="brand-text">
               <span class="brand-name">No More</span>
@@ -238,10 +239,10 @@ def footer():
         </div>
         <div class="footer-col">
           <h2 class="footer-title">Site</h2>
-          <a class="footer-link" href="index.html">Home</a>
-          <a class="footer-link" href="index.html#how">How this site works</a>
-          <a class="footer-link" href="privacy.html">Privacy &amp; disclosure</a>
-          <a class="footer-link" href="terms.html">Terms of use</a>
+          <a class="footer-link" href="/">Home</a>
+          <a class="footer-link" href="/#how">How this site works</a>
+          <a class="footer-link" href="/privacy">Privacy &amp; disclosure</a>
+          <a class="footer-link" href="/terms">Terms of use</a>
         </div>
       </div>
       <div class="container footer-legal">
@@ -259,6 +260,7 @@ def head(title, description, canonical, og_image, jsonld=None):
     return f"""<head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/" />
     <title>{esc(title)}</title>
     <meta name="description" content="{esc(description)}" />
     <link rel="canonical" href="{BASE}{canonical}" />
@@ -314,14 +316,14 @@ def amazon_btn(href, label="View on Amazon", extra=""):
 def guide_card(slug, data, meta, delay=0):
     cat = CATEGORIES[meta["category"]]
     return f"""<article class="guide-card" data-category="{meta['category']}" data-search="{esc((short_title(data['title']) + ' ' + meta['card'] + ' ' + cat['label']).lower())}">
-              <a class="guide-media" href="{slug}.html" tabindex="-1" aria-hidden="true">
+              <a class="guide-media" href="/{slug}" tabindex="-1" aria-hidden="true">
                 <img src="{esc(fix_case(data['cover_image']))}" alt="" loading="lazy" width="640" height="400" />
               </a>
               <div class="guide-body">
                 <span class="guide-tag tag-{meta['category']}"><span class="guide-icon">{meta['icon']}</span> {cat['label']}</span>
-                <h3 class="guide-title"><a href="{slug}.html">{esc(short_title(data['title']))}</a></h3>
+                <h3 class="guide-title"><a href="/{slug}">{esc(short_title(data['title']))}</a></h3>
                 <p class="guide-desc">{esc(meta['card'])}</p>
-                <a class="guide-more" href="{slug}.html">See the picks
+                <a class="guide-more" href="/{slug}">See the picks
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </a>
               </div>
@@ -340,7 +342,7 @@ def feature_card(slug, data, meta):
                 <p class="hero-card-desc">{esc(pick['desc'])}</p>
                 <div class="hero-card-actions">
                   {amazon_btn(pick['link'], "Check the price")}
-                  <a class="text-link" href="{slug}.html">Read the guide</a>
+                  <a class="text-link" href="/{slug}">Read the guide</a>
                 </div>
               </div>
             </aside>"""
@@ -353,13 +355,13 @@ def pick_strip(articles):
         pick = data["picks"][index]
         meta = GUIDES[slug]
         out.append(f"""<article class="pick-mini">
-              <a class="pick-mini-media" href="{slug}.html" tabindex="-1" aria-hidden="true">
+              <a class="pick-mini-media" href="/{slug}" tabindex="-1" aria-hidden="true">
                 <img src="{esc(fix_case(pick['image']))}" alt="" loading="lazy" width="320" height="240" />
               </a>
               <div class="pick-mini-body">
                 <span class="pick-mini-label">{reason}</span>
                 <h3 class="pick-mini-name">{esc(pick['name'])}</h3>
-                <a class="pick-mini-guide" href="{slug}.html">{esc(short_title(data['title']))}</a>
+                <a class="pick-mini-guide" href="/{slug}">{esc(short_title(data['title']))}</a>
                 <a class="btn btn-amazon btn-block btn-sm" href="{esc(pick['link'])}" target="_blank" rel="sponsored noopener">View on Amazon</a>
               </div>
             </article>""")
@@ -383,7 +385,7 @@ def build_home(articles):
             </p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#guides">Browse all guides</a>
-              <a class="btn btn-secondary" href="no-more-lost-keys.html">Start with lost keys</a>
+              <a class="btn btn-secondary" href="/no-more-lost-keys">Start with lost keys</a>
             </div>
             <ul class="hero-badges">
               <li><span class="tick" aria-hidden="true">&#10003;</span> One clear pick per problem</li>
@@ -500,7 +502,7 @@ def build_home(articles):
 
     return page(
         "No More Everyday Problems | Practical fixes for everyday annoyances",
-        "Eleven short guides to everyday problems, with the specific Amazon products that fix them: lost keys, weak WiFi, pet hair, messy cars, wrinkled clothes and more.",
+        f"{len(GUIDES)} short guides to everyday problems, with the specific Amazon products that fix them: lost keys, weak WiFi, pet hair, messy cars, cold drafts, dead car batteries and more.",
         "/",
         SOCIAL_IMAGE,
         body,
@@ -567,7 +569,7 @@ def related_cards(slug, articles):
     cards = []
     for other, other_meta in options[:3]:
         data = articles[other]
-        cards.append(f"""<a class="related-card" href="{other}.html">
+        cards.append(f"""<a class="related-card" href="/{other}">
                 <span class="related-media"><img src="{esc(fix_case(data['cover_image']))}" alt="" loading="lazy" width="400" height="240" /></span>
                 <span class="related-body">
                   <span class="guide-tag tag-{other_meta['category']}">{CATEGORIES[other_meta['category']]['label']}</span>
@@ -576,6 +578,48 @@ def related_cards(slug, articles):
                 </span>
               </a>""")
     return "\n              ".join(cards)
+
+
+def faq_block(items):
+    """FAQ section markup plus its FAQPage schema, or empty strings."""
+    if not items:
+        return "", ""
+    rows = "\n              ".join(
+        f"""<div class="faq-item">
+                <h3>{esc(item['q'])}</h3>
+                <p>{esc(item['a'])}</p>
+              </div>"""
+        for item in items
+    )
+    section = f"""<section class="article-block" id="faq">
+              <div class="block-head">
+                <span class="eyebrow">Common questions</span>
+                <h2>Questions people ask before they buy</h2>
+              </div>
+              <div class="faq-list">
+              {rows}
+              </div>
+            </section>"""
+    schema = (
+        '    <script type="application/ld+json">\n'
+        + json.dumps(
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": item["q"],
+                        "acceptedAnswer": {"@type": "Answer", "text": item["a"]},
+                    }
+                    for item in items
+                ],
+            },
+            indent=2,
+        )
+        + "\n    </script>\n"
+    )
+    return section, schema
 
 
 def build_guide(slug, data, articles):
@@ -607,11 +651,16 @@ def build_guide(slug, data, articles):
         for l in data["rec_links"]
     )
 
+    seo = SEO.get(slug, {})
+    faq = seo.get("faq") or []
+    faq_html, faq_jsonld = faq_block(faq)
+    faq_toc = '<a href="#faq">Common questions</a>' if faq else ""
+
     body = f"""      <div class="container article-shell">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Home</a>
+          <a href="/">Home</a>
           <span aria-hidden="true">/</span>
-          <a href="index.html?cat={meta['category']}#guides">{cat['label']}</a>
+          <a href="/?cat={meta['category']}#guides">{cat['label']}</a>
           <span aria-hidden="true">/</span>
           <span>{esc(data['problem'] or title)}</span>
         </nav>
@@ -706,6 +755,8 @@ def build_guide(slug, data, articles):
               <div class="combo-actions">{combo_buttons}</div>
             </section>
 
+            {faq_html}
+
             <section class="article-block" id="related">
               <div class="block-head">
                 <span class="eyebrow">Keep going</span>
@@ -743,6 +794,7 @@ def build_guide(slug, data, articles):
               <a href="#options">More options</a>
               <a href="#compare">Comparison table</a>
               <a href="#combo">The two-item combo</a>
+              {faq_toc}
             </div>
           </aside>
         </div>
@@ -758,15 +810,15 @@ def build_guide(slug, data, articles):
       "image": "{BASE}/{fix_case(data['cover_image'])}",
       "author": {{ "@type": "Organization", "name": "No More Everyday Problems" }},
       "publisher": {{ "@type": "Organization", "name": "No More Everyday Problems" }},
-      "mainEntityOfPage": "{BASE}/{slug}.html"
+      "mainEntityOfPage": "{BASE}/{slug}"
     }}
     </script>
-"""
+{faq_jsonld}"""
 
     return page(
-        f"{title} | No More Everyday Problems",
+        seo.get("seo_title") or f"{title} | No More Everyday Problems",
         data["description"],
-        f"/{slug}.html",
+        f"/{slug}",
         data["cover_image"],
         body,
         jsonld,
@@ -789,7 +841,7 @@ def build_legal(key, filename, title, description):
 
     body = f"""      <div class="container article-shell legal-shell">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Home</a><span aria-hidden="true">/</span><span>{esc(heading)}</span>
+          <a href="/">Home</a><span aria-hidden="true">/</span><span>{esc(heading)}</span>
         </nav>
         <header class="article-head">
           <span class="eyebrow">{esc(eyebrow)}</span>
@@ -820,7 +872,7 @@ def build_legal(key, filename, title, description):
 
 def build_sitemap(articles):
     urls = [("/", "1.0", "weekly")] + [
-        (f"/{slug}.html", "0.8", "monthly") for slug in GUIDES
+        (f"/{slug}", "0.8", "monthly") for slug in GUIDES
     ] + [("/privacy", "0.3", "yearly"), ("/terms", "0.3", "yearly")]
     entries = "\n".join(
         f"""  <url>
@@ -875,10 +927,12 @@ def check_images(content, extra=()):
 
 
 def main():
-    global IMAGE_LOOKUP, ARTICLES, LEGAL
+    global IMAGE_LOOKUP, ARTICLES, LEGAL, SEO
     IMAGE_LOOKUP = {f.lower(): f for f in os.listdir(os.path.join(ROOT, "images"))}
     with open(os.path.join(ROOT, "content", "legal.json"), "r", encoding="utf-8") as fh:
         LEGAL = json.load(fh)
+    with open(os.path.join(ROOT, "content", "seo.json"), "r", encoding="utf-8") as fh:
+        SEO = json.load(fh)
 
     with open(os.path.join(ROOT, "content", "articles.json"), "r", encoding="utf-8") as fh:
         raw = json.load(fh)
