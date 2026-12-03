@@ -216,6 +216,22 @@ def wrap(d, text, face, maxw):
     return lines
 
 
+def split_word(d, line, face, maxw):
+    """Break a single unbreakable line into pieces that fit the column."""
+    if d.textlength(line, font=face) <= maxw:
+        return [line]
+    pieces, piece = [], ""
+    for ch in line:
+        if piece and d.textlength(piece + ch, font=face) > maxw:
+            pieces.append(piece)
+            piece = ch
+        else:
+            piece += ch
+    if piece:
+        pieces.append(piece)
+    return pieces
+
+
 def fit(d, text, path, size, maxw, maxlines, minsize=30):
     """Largest size at which the text fits, else truncated with an ellipsis."""
     step = max(2, size // 22)
@@ -230,7 +246,9 @@ def fit(d, text, path, size, maxw, maxlines, minsize=30):
             return face, lines
         size -= step
     face = F(path, minsize)
-    lines = wrap(d, text, face, maxw)
+    # Shrinking cannot save a word wider than the column, so break it instead of
+    # letting it run past the edge of the safe box.
+    lines = [piece for line in wrap(d, text, face, maxw) for piece in split_word(d, line, face, maxw)]
     if len(lines) > maxlines:
         print(f"  warning: copy truncated to fit the frame: {text[:70]!r}", file=sys.stderr)
         lines = lines[:maxlines]
@@ -293,6 +311,8 @@ def play(bg, layer, n, drift=0, fade=0.0, floor=None):
     room = drift
     if floor is not None:
         box = layer.getchannel("A").getbbox()
+        if box and box[3] > floor:
+            raise ValueError(f"layer bottom {box[3]} sits below the visible floor {floor}")
         if box:
             room = max(0, min(drift, floor - box[3]))
     for i in range(n):
@@ -455,6 +475,13 @@ def pick_scene(pick, number, bg, L):
         brand = F(REGULAR, 27)
         d.rectangle([safe, L["brand_y"] + 22, safe + 26, L["brand_y"] + 26], fill=ORANGE)
         d.text((safe + 40, L["brand_y"]), "nomoreeverydayproblems.com", font=brand, fill=(255, 255, 255, 110))
+
+    if L["floor"] is not None:
+        box = layer.getchannel("A").getbbox()
+        if box and box[3] > L["floor"]:
+            raise ValueError(
+                f"pick text bottom {box[3]} is below the visible floor {L['floor']} ({pick['name']})"
+            )
 
     for i in range(n):
         t = i / (n - 1) if n > 1 else 1
