@@ -22,7 +22,7 @@ UPDATED = "November 2026"
 MAILERLITE_FORM = "0HCgMH"
 # Bump when styles.css or the scripts change, so returning visitors get the new
 # files instead of a year-old immutable cache.
-ASSET_VERSION = "6"
+ASSET_VERSION = "7"
 # Bump when a photo is replaced in place, so browsers fetch the new file instead
 # of reusing the old one from cache.
 IMAGE_VERSION = "7"
@@ -192,7 +192,7 @@ def pretty(text):
 # --------------------------------------------------------------------------
 
 BRAND_MARK = """<span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+            <svg viewBox="0 0 64 64" width="25" height="25" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 44V21l14 23V21" stroke="#fff" stroke-width="6"/><path d="M29 44V21l7 12 7-12v23" stroke="#fff" stroke-width="6"/><path d="M45 47l5 5 9-11" stroke="#e0590f" stroke-width="6"/></svg>
           </span>"""
 
 

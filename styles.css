@@ -181,14 +181,14 @@ input {
 }
 
 .brand-mark {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
-  background: var(--accent);
+  border-radius: 11px;
+  background: var(--ink);
   color: #fff;
-  box-shadow: 0 4px 10px -4px rgba(224, 89, 15, 0.8);
+  box-shadow: 0 4px 10px -5px rgba(12, 20, 36, 0.75);
 }
 
 .brand-text {
