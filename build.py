@@ -22,7 +22,28 @@ UPDATED = "November 2026"
 MAILERLITE_FORM = "0HCgMH"
 # Bump when styles.css or the scripts change, so returning visitors get the new
 # files instead of a year-old immutable cache.
-ASSET_VERSION = "7"
+ASSET_VERSION = "8"
+
+# Amazon Associates tracking ID, baked into every generated product link so
+# attribution never depends on JavaScript reaching the visitor.
+AMAZON_TAG = "nomoreeveryda-20"
+
+AMAZON_URL_RE = re.compile(r"https?://(?:www\.)?amazon\.[a-z.]+/[^\"'<>\s]*")
+
+
+def tag_amazon_links(html):
+    """Append ?tag= to any Amazon link that does not already carry one."""
+    if not AMAZON_TAG:
+        return html
+
+    def fix(match):
+        url = match.group(0)
+        if "tag=" in url:
+            return url
+        sep = "&" if "?" in url else "?"
+        return url + sep + "tag=" + AMAZON_TAG
+
+    return AMAZON_URL_RE.sub(fix, html)
 # Bump when a photo is replaced in place, so browsers fetch the new file instead
 # of reusing the old one from cache.
 IMAGE_VERSION = "7"
@@ -1153,6 +1174,20 @@ def main():
     build_about()
     build_sitemap(articles)
     build_robots()
+
+    # tag every Amazon link at write time, so a visitor without JavaScript
+    # still earns the click
+    for name in ["index.html", "about.html", "privacy.html", "terms.html"] + [
+        f"{slug}.html" for slug in GUIDES
+    ]:
+        page = os.path.join(ROOT, name)
+        with open(page, encoding="utf-8") as fh:
+            original = fh.read()
+        tagged = tag_amazon_links(original)
+        if tagged != original:
+            with open(page, "w", encoding="utf-8") as fh:
+                fh.write(tagged)
+
     print("\nBuild complete.")
 
 

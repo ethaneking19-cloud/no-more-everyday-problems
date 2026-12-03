@@ -9,7 +9,7 @@
  * simply are not attributed to you.
  */
 (function () {
-  var AMAZON_TAG = ""; // <-- your Associates tag, e.g. "readmore-20"
+  var AMAZON_TAG = "nomoreeveryda-20"; // Amazon Associates tracking ID
   var PLACEHOLDER = "your-tag-20";
   var STORAGE_KEY = "nmep_affiliate_tag";
 
