@@ -573,7 +573,7 @@ def build_home(articles):
 
     return page(
         "No More Everyday Problems | Practical fixes for everyday annoyances",
-        f"{len(GUIDES)} short guides to everyday problems, with the specific Amazon products that fix them: lost keys, weak WiFi, pet hair, messy cars, cold drafts, dead car batteries and more.",
+        f"{len(GUIDES)} short guides to everyday problems, with the specific Amazon products that fix them: lost keys, slow WiFi, pet hair, cold drafts, dead car batteries and more.",
         "/",
         SOCIAL_IMAGE,
         body,
@@ -1155,6 +1155,15 @@ def check_images(content, extra=()):
         )
 
 
+INDEXNOW_KEY = "9f2b7c41d8e54a3b8c6f0d1e7a5b3c92"
+
+
+def build_indexnow():
+    """Publish the IndexNow key file so Bing and Yandex can verify submissions."""
+    with open(os.path.join(ROOT, INDEXNOW_KEY + ".txt"), "w", encoding="utf-8") as fh:
+        fh.write(INDEXNOW_KEY)
+
+
 def main():
     global IMAGE_LOOKUP, ARTICLES, LEGAL, SEO
     IMAGE_LOOKUP = {f.lower(): f for f in os.listdir(os.path.join(ROOT, "images"))}
@@ -1204,6 +1213,7 @@ def main():
     build_about()
     build_sitemap(articles)
     build_robots()
+    build_indexnow()
 
     # tag every Amazon link at write time, so a visitor without JavaScript
     # still earns the click
