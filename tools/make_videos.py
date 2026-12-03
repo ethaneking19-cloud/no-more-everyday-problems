@@ -12,7 +12,9 @@ Shorts and Pinterest. Each video follows the same five beats:
     hook  ->  pick #1  ->  pick #2  ->  the two-item combo  ->  end card
 
 videos/posts.json and videos/posts.md are rewritten afterwards with the
-caption, hashtags and Pinterest copy for every rendered file.
+caption, hashtags, one tagged destination link per channel and the Pinterest
+copy for every rendered file. `tools/check_video_frames.py` proves every mark
+lands inside the frame's safe box.
 
 Needs Pillow (already used by tools/make_og.py) and imageio-ffmpeg, which
 ships a static ffmpeg binary:
@@ -105,7 +107,7 @@ FRAMES = {
         "end_domain_y": 594, "end_domain_size": 42,
         "end_slug_y": 648, "end_slug_size": 42,
         "end_save_y": 738, "end_save_size": 28,
-        "end_note_y": 840, "end_note_size": 26,
+        "end_note_y": 840, "end_note_size": 30,
     },
 }
 
@@ -158,6 +160,14 @@ CATEGORY_TAGS = {
     "home": ["homehacks", "organization", "tidyhome"],
     "tech": ["techhacks", "gadgets", "homeoffice"],
     "car": ["carhacks", "cartok", "roadtrip"],
+}
+
+# Where each channel can actually carry a link, so the posting copy never tells
+# anyone to paste a URL into a caption that cannot be clicked.
+CHANNELS = {
+    "tiktok": ("TikTok", "bio link"),
+    "instagram": ("Instagram", "bio link"),
+    "youtube": ("YouTube", "video description"),
 }
 
 
@@ -720,12 +730,11 @@ def destination(article, source):
     )
 
 
-def social_copy(article, frame="standard"):
+def social_copy(article):
     slug = article["slug"]
+    # The tagged link belongs in the platform's link field, not in the
+    # description people read: a raw ?utm_source=... line looks like spam.
     plain = "https://nomoreeverydayproblems.com/" + slug
-    # The tracking tag belongs in the pin's link field, not in the description
-    # people read: a raw ?utm_source=... line looks like spam on Pinterest.
-    url = destination(article, "pinterest") if frame == "pinterest" else plain
     tags = CATEGORY_TAGS[category_of(slug)] + TAGS.get(slug, [])
     hashtags = " ".join(dict.fromkeys("#" + tag for tag in tags))
     head, tail = split_hook(clean(article["h1"]))
@@ -756,7 +765,6 @@ def social_copy(article, frame="standard"):
         "hashtags": hashtags,
         "pinterest_title": clean(article["h1"])[:100],
         "pinterest_description": pinterest[:500],
-        "url": url,
     }
 
 
@@ -773,7 +781,7 @@ def write_posts(articles, frame, out_dir):
         if not os.path.exists(mp4):
             continue
         poster = os.path.join(out_dir, "poster", article["slug"] + ".jpg")
-        copy = social_copy(article, frame)
+        copy = social_copy(article)
         rows.append({
             "slug": article["slug"],
             "file": os.path.relpath(mp4, ROOT).replace(os.sep, "/"),
@@ -837,13 +845,16 @@ def write_posts(articles, frame, out_dir):
                 row["caption"],
                 "```",
                 "",
-                "**Where to point the link** (one per platform, so traffic is attributable)",
+                "**Where the tagged link goes**",
                 "",
             ]
-            names = {"tiktok": "TikTok", "instagram": "Instagram", "youtube": "YouTube"}
             for source, url in row["destinations"].items():
-                lines.append(f"- {names[source]}: {url}")
+                label, where = CHANNELS[source]
+                lines.append(f"- {label} ({where}): {url}")
             lines += [
+                "",
+                "TikTok and Instagram make one bio link clickable at a time, so point the "
+                "bio at whichever guide you are pushing that week.",
                 "",
                 f"**Pinterest title**: {row['pinterest_title']}",
                 "",

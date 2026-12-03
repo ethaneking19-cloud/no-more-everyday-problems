@@ -121,6 +121,14 @@ and the affiliate disclosure included — inside Pinterest's visible box
 (x 65–885, y 270–1130), and writes to `videos/pinterest/` with its own
 `posts.json` / `posts.md`. The two cuts never overwrite each other.
 
+```bash
+python tools/check_video_frames.py --frame pinterest
+```
+
+That walks every scene frame by frame and fails if a single mark sits outside
+the box, which is what catches the entrance drift and the cross-dissolves. Run
+it after changing copy or layout.
+
 It reads straight from `content/articles.json`, so a video always matches the
 live guide. Needs `python -m pip install imageio-ffmpeg` for the ffmpeg binary
 (Pillow is already required by the share-card script). `videos/` is generated
