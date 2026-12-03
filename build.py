@@ -17,7 +17,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-BASE = "https://no-more-everyday-problems.ethanking.workers.dev"
+BASE = "https://nomoreeverydayproblems.com"
 UPDATED = "November 2026"
 MAILERLITE_FORM = "0HCgMH"
 # Bump when styles.css or the scripts change, so returning visitors get the new
@@ -1039,6 +1039,16 @@ def build_about():
 # Sitemap
 # --------------------------------------------------------------------------
 
+def build_robots():
+    with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as fh:
+        fh.write(f"""User-agent: *
+Allow: /
+
+Sitemap: {BASE}/sitemap.xml
+""")
+    print("  wrote robots.txt")
+
+
 def build_sitemap(articles):
     urls = [("/", "1.0", "weekly")] + [
         (f"/{slug}", "0.8", "monthly") for slug in GUIDES
@@ -1143,6 +1153,7 @@ def main():
     )
     build_about()
     build_sitemap(articles)
+    build_robots()
     print("\nBuild complete.")
 
 
