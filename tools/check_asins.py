@@ -31,7 +31,7 @@ UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
-PAUSE = 4.0
+PAUSE = 2.5
 STUB_BYTES = 20000  # anything smaller than this is Amazon's bot wall
 
 
@@ -62,7 +62,7 @@ def fetch(asin, curl="curl"):
     """Return dict(status, title, size, html) for one product page."""
     url = f"https://www.amazon.com/dp/{asin}"
     cmd = [
-        curl, "-sL", "--compressed", "--max-time", "40",
+        curl, "-sL", "--compressed", "--max-time", "20",
         "-A", UA,
         "-H", "Accept-Language: en-US,en;q=0.9",
         "-w", "\n%{http_code}",
