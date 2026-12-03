@@ -55,10 +55,14 @@ SOCIAL_IMAGE = "images/social_card.jpg"
 FOUNDER = "Ethan King"
 
 # Optional third-party wiring. Leave empty and nothing is emitted. Paste the
-# value from the Google Search Console / Bing Webmaster Tools / Cloudflare Web
-# Analytics dashboard and the tag is added to every page on the next build.
+# value from the Google Search Console / Bing Webmaster Tools / Pinterest /
+# Cloudflare Web Analytics dashboard and the tag is added to every page on the
+# next build.
 GOOGLE_VERIFICATION = ""
 BING_VERIFICATION = ""
+# Pinterest "Claim your website" tag. Claiming proves the domain is yours, which
+# is what lets Pinterest attribute Pins to this domain instead of a lookalike.
+PINTEREST_VERIFICATION = "5b40212aa7c8cb35334a0d59f9fc2018"
 ANALYTICS_TOKEN = ""
 MAILERLITE_LOADER = """<script>
     (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
@@ -291,12 +295,15 @@ def footer():
 
 
 def verification_tags():
-    """Search-engine ownership meta tags, emitted only once a value is set."""
+    """Site-ownership meta tags, emitted only once a value is set."""
     tags = ""
     if GOOGLE_VERIFICATION:
         tags += f'    <meta name="google-site-verification" content="{esc(GOOGLE_VERIFICATION)}" />\n'
     if BING_VERIFICATION:
         tags += f'    <meta name="msvalidate.01" content="{esc(BING_VERIFICATION)}" />\n'
+    if PINTEREST_VERIFICATION:
+        # Copied verbatim from Pinterest's claim dialog: no self-closing space.
+        tags += f'    <meta name="p:domain_verify" content="{esc(PINTEREST_VERIFICATION)}"/>\n'
     return tags
 
 
