@@ -1,3 +1,5 @@
 .freebuff/
 no-more-everyday-problems-main/
 .wrangler/
+__pycache__/
+videos/

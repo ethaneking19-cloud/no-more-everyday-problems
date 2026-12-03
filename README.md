@@ -101,6 +101,24 @@ The share card for the home, privacy and terms pages is `images/social_card.jpg`
 used to migrate the original pages into `content/`; you do not need them day to
 day.
 
+### Product videos
+
+`tools/make_videos.py` renders one vertical clip per guide into `videos/`
+(1080×1920, ~15 s, captions burned in, quiet original music bed), plus a poster
+frame and `videos/posts.md` with the caption, hashtags and Pinterest copy for
+each file.
+
+```bash
+python tools/make_videos.py                          # every guide
+python tools/make_videos.py --only no-more-lost-keys
+python tools/make_videos.py --no-audio               # silent cut
+```
+
+It reads straight from `content/articles.json`, so a video always matches the
+live guide. Needs `python -m pip install imageio-ffmpeg` for the ffmpeg binary
+(Pillow is already required by the share-card script). `videos/` is generated
+output and is not committed.
+
 ---
 
 ## Page structure that does the selling
