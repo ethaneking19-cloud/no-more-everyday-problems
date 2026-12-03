@@ -172,12 +172,12 @@ Cloudflare Workers serves it through `worker.js`. Update the `BASE` constant in
 the sitemap all stay in sync.
 
 ```bash
-python build.py && bash tools/deploy.sh
+bash tools/deploy.sh
 ```
 
-`tools/deploy.sh` owns the list of files that ship (pages, `fonts/`, `images/`,
-CSS/JS, the IndexNow key and `worker.js`) and stages the same `wrangler.jsonc`
-the site runs on. The Deploy workflow calls it after a push to `main` once the
+`tools/deploy.sh` rebuilds from `content/` first, then stages the list of files
+that ship (pages, `fonts/`, `images/`, CSS/JS, the IndexNow key and `worker.js`)
+with the same `wrangler.jsonc` the site runs on. The Deploy workflow calls it after a push to `main` once the
 repository has `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets; until
 then the run exits green with a notice and nothing is published.
 

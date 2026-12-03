@@ -16,6 +16,21 @@ trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "$STAGE/site"
 cd "$ROOT"
 
+# Rebuild first, so a deploy always matches content/ instead of whatever HTML
+# happens to be on disk. build.py is stdlib-only and deterministic.
+PY=""
+for candidate in python3 python; do
+  if command -v "$candidate" >/dev/null 2>&1 && "$candidate" -c "import sys" >/dev/null 2>&1; then
+    PY="$candidate"
+    break
+  fi
+done
+if [ -z "$PY" ]; then
+  echo "deploy: python not found, cannot rebuild the site" >&2
+  exit 1
+fi
+"$PY" build.py
+
 cp ./*.html styles.css app.js affiliate.js robots.txt sitemap.xml "$STAGE/site/"
 cp -r fonts images "$STAGE/site/"
 # build.py writes the IndexNow key file that Bing and Yandex fetch by name.
