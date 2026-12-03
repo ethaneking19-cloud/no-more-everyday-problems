@@ -27,6 +27,7 @@ import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -250,28 +251,34 @@ def backdrop(article):
     return Image.blend(im, Image.new("RGB", (W, H), INK), 0.62)
 
 
-def photo_fit(im, box_w, box_h, zoom):
-    """Contain the whole product inside the box, with an optional slow zoom."""
-    scale = min(box_w / im.width, box_h / im.height) * zoom
-    nw = max(1, round(im.width * scale))
-    nh = max(1, round(im.height * scale))
-    im = im.resize((nw, nh), Image.Resampling.LANCZOS)
+def photo_fit(src, box_w, box_h, zoom):
+    """Contain the whole product inside the box at one fractional zoom level."""
+    scale = min(box_w / src.width, box_h / src.height) * zoom
+    nw = max(1, round(src.width * scale))
+    nh = max(1, round(src.height * scale))
+    im = src.resize((nw, nh), Image.Resampling.LANCZOS)
     cw, ch = min(box_w, nw), min(box_h, nh)
     left = (nw - cw) // 2
     top = (nh - ch) // 2
     return im.crop((left, top, left + cw, top + ch))
 
 
-def spotlight(src, zoom=1.0, w=CARD_W, h=CARD_H, radius=28, inset=12):
-    """A rounded card with the product photo contained inside, uncropped."""
+def spotlight(src, w=CARD_W, h=CARD_H, zoom=1.0, radius=28, inset=12):
+    """A rounded card holding the whole product at one zoom level.
+
+    Every frame is resampled from the original photo, so the content inside the
+    card keeps moving by fractions of a pixel instead of freezing between
+    pre-rendered zoom steps and then jumping.
+    """
     card = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    d = ImageDraw.Draw(card)
-    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=radius, fill=CARD_INK + (235,))
+    ImageDraw.Draw(card).rounded_rectangle([0, 0, w - 1, h - 1], radius=radius, fill=CARD_INK + (235,))
 
     box_w, box_h = w - inset * 2, h - inset * 2
     photo = photo_fit(src, box_w, box_h, zoom)
     mask = Image.new("L", photo.size, 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, photo.width - 1, photo.height - 1], radius=max(6, radius - 12), fill=255)
+    ImageDraw.Draw(mask).rounded_rectangle(
+        [0, 0, photo.width - 1, photo.height - 1], radius=max(6, radius - 12), fill=255
+    )
     card.paste(photo, ((w - photo.width) // 2, (h - photo.height) // 2), mask)
 
     ImageDraw.Draw(card).rounded_rectangle(
@@ -329,16 +336,14 @@ def hook_scene(article, bg):
     foot = F(REGULAR, 30)
     d.text((SAFE, H - 330), "Two products. One fix.", font=foot, fill=(255, 255, 255, 132))
 
-    yield from play(bg, layer, n, drift=34, fade=0.26)
+    # Legible within ~0.35 s: the first second is what decides the scroll.
+    yield from play(bg, layer, n, drift=34, fade=0.12)
 
 
 def pick_scene(pick, number, bg):
     n = scene_frames("pick")
     path = os.path.join(ROOT, pick["image"].replace("/", os.sep))
     src = Image.open(path).convert("RGB")
-    # Nine zoom steps over 3.2 s reads as smooth motion and keeps memory flat.
-    steps = 9
-    cards = [spotlight(src, 1.0 + 0.05 * (k / (steps - 1))) for k in range(steps)]
 
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
@@ -367,7 +372,7 @@ def pick_scene(pick, number, bg):
     for i in range(n):
         t = i / (n - 1) if n > 1 else 1
         img = bg.copy()
-        card = cards[min(steps - 1, int(t * steps))]
+        card = spotlight(src, CARD_W, CARD_H, zoom=1.0 + 0.05 * t)
         img.paste(card, (CARD_X, CARD_Y), card)
 
         ta = clamp01((t - 0.10) / 0.30)
@@ -400,7 +405,7 @@ def combo_scene(article, bg):
 
     for index, pick in enumerate(picks):
         src = Image.open(os.path.join(ROOT, pick["image"].replace("/", os.sep))).convert("RGB")
-        card = spotlight(src, 1.0, w=thumb, h=thumb, radius=24, inset=10)
+        card = spotlight(src, thumb, thumb, radius=24, inset=10)
         x = left + index * (thumb + gap)
         layer.alpha_composite(card, (x, top))
         name_face, name_lines = fit(d, clean(pick["name"]), SEMIBOLD, 28, thumb, 3, 22)
@@ -466,12 +471,19 @@ def end_scene(article, bg):
 
 
 def ffmpeg_exe():
+    """A real ffmpeg binary, or a clear instruction instead of a stack trace."""
     try:
         import imageio_ffmpeg
 
-        return imageio_ffmpeg.get_ffmpeg_exe()
+        path = imageio_ffmpeg.get_ffmpeg_exe()
+        if os.path.exists(path):
+            return path
     except Exception:
-        return "ffmpeg"
+        pass
+    found = shutil.which("ffmpeg")
+    if found:
+        return found
+    raise SystemExit("No ffmpeg found. Install it with:\n    python -m pip install imageio-ffmpeg")
 
 
 def build_pad(seconds):
