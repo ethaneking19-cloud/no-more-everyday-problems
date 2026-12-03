@@ -31,7 +31,7 @@ if [ -z "$PY" ]; then
 fi
 "$PY" build.py
 
-cp ./*.html styles.css app.js affiliate.js robots.txt sitemap.xml "$STAGE/site/"
+cp ./*.html styles.css app.js robots.txt sitemap.xml "$STAGE/site/"
 cp -r fonts images "$STAGE/site/"
 # build.py writes the IndexNow key file that Bing and Yandex fetch by name.
 cp ./*.txt "$STAGE/site/"

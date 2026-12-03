@@ -15,6 +15,7 @@ import html
 import json
 import os
 import re
+from urllib.parse import urlsplit, urlunsplit
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://nomoreeverydayproblems.com"
@@ -24,26 +25,123 @@ MAILERLITE_FORM = "0HCgMH"
 # files instead of a year-old immutable cache.
 ASSET_VERSION = "8"
 
-# Amazon Associates tracking ID, baked into every generated product link so
-# attribution never depends on JavaScript reaching the visitor.
+# Amazon Associates tracking ID. This is the only copy: the build appends it to
+# every Amazon link and refuses to write a page where one is missing or carries
+# a different tag.
 AMAZON_TAG = "nomoreeveryda-20"
 
-AMAZON_URL_RE = re.compile(r"https?://(?:www\.)?amazon\.[a-z.]+/[^\"'<>\s]*")
+# Amazon links this build accepts. Short links are rejected because the tag is
+# hidden inside them, and non-US storefronts are rejected because this tag only
+# earns on amazon.com.
+AMAZON_URL_RE = re.compile(
+    r"(?:https?:)?//"
+    r"(?:(?:[a-z0-9-]+\.)*amazon\.[a-z.]+|amzn\.[a-z.]+|a\.co)"
+    r"(?=[/?#:\s\"'<>]|$)[^\"'<>\s]*",
+    re.I,
+)
+AMAZON_SHORT_HOSTS = {"a.co"}
+
+
+def is_amazon_host(host):
+    """True for amazon.com and its subdomains, false for lookalike domains."""
+    return host == "amazon.com" or host.endswith(".amazon.com")
+
+
+def amazon_url_problem(url):
+    """Why this URL cannot carry the tag, or "" when it is fine.
+
+    URLs are unescaped first: the templates write `&` as `&amp;`, and a pasted
+    multi-parameter link would otherwise look untagged and get a second tag.
+    """
+    try:
+        parts = urlsplit(html.unescape(url))
+    except ValueError:
+        return "unparseable URL"
+    host = (parts.hostname or "").lower()
+    if host in AMAZON_SHORT_HOSTS or host.startswith("amzn."):
+        return "short Amazon link hides the tag; use the full /dp/ URL"
+    if not is_amazon_host(host):
+        return f"{host or 'unknown host'} is not amazon.com, where this tag earns"
+    tags = []
+    for param in parts.query.split("&"):
+        if not param:
+            continue
+        key, _, value = param.partition("=")
+        if key.lower() == "tag":
+            if key != "tag":
+                return "tag parameter must be lowercase"
+            tags.append(value)
+    if tags != [AMAZON_TAG]:
+        found = "none" if not tags else ", ".join(tags)
+        return f"tag={found}, expected tag={AMAZON_TAG}"
+    return ""
+
+
+def fix_amazon_url(url):
+    """Add AMAZON_TAG when it is missing; never overwrite someone else's tag."""
+    problem = amazon_url_problem(url)
+    if not problem:
+        return url
+    parts = urlsplit(html.unescape(url))
+    host = (parts.hostname or "").lower()
+    if (
+        host in AMAZON_SHORT_HOSTS
+        or host.startswith("amzn.")
+        or not is_amazon_host(host)
+    ):
+        raise ValueError(problem)
+    query = [p for p in parts.query.split("&") if p]
+    if any(p.partition("=")[0].lower() == "tag" for p in query):
+        raise ValueError(problem)  # a different or duplicate tag needs a human
+    query.append("tag=" + AMAZON_TAG)
+    return urlunsplit(
+        (parts.scheme, parts.netloc, parts.path, "&".join(query), parts.fragment)
+    )
 
 
 def tag_amazon_links(html):
-    """Append ?tag= to any Amazon link that does not already carry one."""
+    """Put AMAZON_TAG on every Amazon link, before any #fragment."""
     if not AMAZON_TAG:
         return html
 
     def fix(match):
-        url = match.group(0)
-        if "tag=" in url:
-            return url
-        sep = "&" if "?" in url else "?"
-        return url + sep + "tag=" + AMAZON_TAG
+        try:
+            return fix_amazon_url(match.group(0))
+        except ValueError:
+            return match.group(0)  # verify_amazon_tags reports why
 
     return AMAZON_URL_RE.sub(fix, html)
+
+
+def verify_amazon_tags(html, where):
+    """Fail the build unless every Amazon URL carries exactly AMAZON_TAG.
+
+    A missing or stale tag looks identical in a browser, so this checks the
+    finished HTML instead of trusting the content that produced it.
+    """
+    urls = AMAZON_URL_RE.findall(html)
+    if not urls:
+        return
+    if not AMAZON_TAG:
+        raise SystemExit(
+            f"{where}: AMAZON_TAG is empty, so {len(urls)} Amazon link(s) "
+            "would ship untagged. Set it in build.py."
+        )
+    bad = []
+    for url in urls:
+        reason = amazon_url_problem(url)
+        if reason:
+            bad.append(f"{url} ({reason})")
+    if bad:
+        unique = sorted(set(bad))
+        sample = "; ".join(unique[:5])
+        more = f" (+{len(unique) - 5} more)" if len(unique) > 5 else ""
+        raise SystemExit(
+            f"{where}: {len(unique)} Amazon link(s) would earn nothing: "
+            f"{sample}{more}"
+        )
+
+
 # Bump when a photo is replaced in place, so browsers fetch the new file instead
 # of reusing the old one from cache.
 IMAGE_VERSION = "7"
@@ -370,7 +468,6 @@ def page(title, description, canonical, og_image, body, jsonld=None, active=""):
     </main>
     {footer()}
     {analytics_tag()}{MAILERLITE_LOADER if 'ml-embedded' in body else ''}
-    <script src="affiliate.js?v={ASSET_VERSION}"></script>
     <script src="app.js?v={ASSET_VERSION}"></script>
   </body>
 </html>
@@ -1222,15 +1319,14 @@ def main():
     build_robots()
     build_indexnow()
 
-    # tag every Amazon link at write time, so a visitor without JavaScript
-    # still earns the click
-    for name in ["index.html", "about.html", "privacy.html", "terms.html"] + [
-        f"{slug}.html" for slug in GUIDES
-    ]:
+    # tag and verify every HTML file the deploy ships: the tag is the only
+    # thing that credits a sale, so a page missing it must never ship
+    for name in sorted(n for n in os.listdir(ROOT) if n.endswith(".html")):
         page = os.path.join(ROOT, name)
         with open(page, encoding="utf-8") as fh:
             original = fh.read()
         tagged = tag_amazon_links(original)
+        verify_amazon_tags(tagged, name)
         if tagged != original:
             with open(page, "w", encoding="utf-8") as fh:
                 fh.write(tagged)

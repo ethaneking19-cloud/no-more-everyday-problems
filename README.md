@@ -26,20 +26,23 @@ static host.
 
 ## Turn on your affiliate earnings (one line)
 
-All Amazon links are real Amazon search/product links. To attach your Associates
-tag, open **`affiliate.js`** and set:
+All Amazon links are real Amazon search/product links. Your Associates tag lives
+in exactly one place, `AMAZON_TAG` in **`build.py`**:
 
-```js
-var AMAZON_TAG = "your-tag-20"; // your Amazon Associates tracking ID
+```python
+AMAZON_TAG = "yoursite-20"  # your Amazon Associates tracking ID
 ```
 
-That is the only place the tag lives. `affiliate.js` adds it to every Amazon link
-on every page at click time, and also sets `rel="sponsored noopener"` (which is
-what Google expects for affiliate links).
+The build adds it to every Amazon link that has no tag of its own, so a visitor
+without JavaScript still earns the click. It then checks the finished HTML and
+stops with an error if any link would earn nothing: a missing or different tag,
+a duplicate `tag=`, a short link (`amzn.to`, `a.co`) or a non-US storefront all
+fail the build instead of deploying quietly.
 
-Until the tag is set, links still work — they just are not credited to you.
-For a quick test without editing the file, open the browser console and run
-`NMEP_Affiliate.setTag("your-tag-20")`.
+`rel="sponsored noopener"` is baked into the links the same way. Nothing rewrites
+the tag at runtime, so a cached script or a browser setting cannot send a click
+to a different account. An empty tag stops the build rather than shipping pages
+that cannot earn.
 
 ---
 
@@ -50,7 +53,6 @@ content/articles.json   All guide copy: intros, picks, bullets, tips, tables
 build.py                Renders every page from that content
 styles.css              The whole design system (no framework)
 app.js                  Guide search + category filter, footer year
-affiliate.js            Amazon tag + link hygiene
 images/                 Product photos and illustrations
 ```
 

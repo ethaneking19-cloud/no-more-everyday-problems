@@ -45,7 +45,7 @@ def amazon_in(block):
 
 
 def strip_tracking(url):
-    """Drop the placeholder tag so the builder/affiliate script owns it."""
+    """Drop the placeholder tag so the builder owns it."""
     if not url:
         return ""
     url = re.sub(r"[?&]tag=YOURID-20", "", url)
