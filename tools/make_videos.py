@@ -721,6 +721,27 @@ def render(article, audio, layout, out_dir, poster_dir, log=print):
     )
 
 
+def load_pin_copy():
+    """Hand-written Pinterest copy, keyed by slug, or an empty mapping.
+
+    This file is the single owner of the pin title, description and alt text.
+    A re-render reads it instead of rebuilding generic copy, so a pin that was
+    already reviewed cannot silently change under the person posting it.
+    """
+    path = os.path.join(ROOT, "content", "pinterest_copy.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except FileNotFoundError:
+        return {}
+    if not isinstance(data, dict):
+        raise SystemExit(f"{path} must hold an object keyed by slug")
+    return data
+
+
+PIN_COPY = load_pin_copy()
+
+
 def destination(article, source):
     """The URL to post, tagged so traffic can be attributed to one channel."""
     slug = article["slug"]
@@ -759,12 +780,13 @@ def social_copy(article):
     if intro and intro[-1] not in ".!?":
         intro += "."
     pinterest = intro + tail_text
+    override = PIN_COPY.get(slug) or {}
     return {
         "title": clean(article["h1"]),
         "caption": caption,
         "hashtags": hashtags,
-        "pinterest_title": clean(article["h1"])[:100],
-        "pinterest_description": pinterest[:500],
+        "pinterest_title": (override.get("title") or clean(article["h1"]))[:100],
+        "pinterest_description": (override.get("description") or pinterest)[:500],
     }
 
 
@@ -789,7 +811,8 @@ def write_posts(articles, frame, out_dir):
             "seconds": round(TOTAL_SECONDS, 2),
             "aspect": "9:16 (1080x1920)",
             "picks": [p["name"] for p in article["picks"]],
-            "alt": article["picks"][0].get("alt", ""),
+            "alt": (PIN_COPY.get(article["slug"]) or {}).get("alt")
+            or article["picks"][0].get("alt", ""),
             "destinations": {source: destination(article, source) for source in sources},
             **copy,
         })
@@ -875,6 +898,8 @@ def main():
                         help="standard = TikTok/Reels/Shorts, pinterest = safe-area cut")
     parser.add_argument("--no-audio", action="store_true", help="render silent files")
     parser.add_argument("--force", action="store_true", help="re-render files that already exist")
+    parser.add_argument("--posts-only", action="store_true",
+                        help="refresh posts.json and posts.md without rendering video")
     args = parser.parse_args()
 
     with open(os.path.join(ROOT, "content", "articles.json"), encoding="utf-8") as fh:
@@ -897,6 +922,9 @@ def main():
         out_dir = os.path.join(OUT, args.frame)
         poster_dir = os.path.join(out_dir, "poster")
     os.makedirs(poster_dir, exist_ok=True)
+    if args.posts_only:
+        write_posts(everything, args.frame, out_dir)
+        return 0
     audio = None if args.no_audio else build_pad(TOTAL_SECONDS + 0.5)
 
     print(f"Rendering {len(articles)} {args.frame} video(s) into {os.path.relpath(out_dir, ROOT)} ...")
