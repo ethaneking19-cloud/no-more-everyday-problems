@@ -65,7 +65,7 @@ Shower Draining Slowly? How to Clear It Without Chemicals
 **Description**
 
 ```
-Water pooling around your ankles is not a plumbing emergency, it is hair in the trap. A basket-style hair catcher stops the clog coming back; a flexible drain snake clears what is already there, without chemicals. Ten minutes now, a weekly rinse after. Both picks: https://nomoreeverydayproblems.com/no-more-clogged-drain?utm_source=pinterest&utm_medium=video&utm_campaign=no-more-clogged-drain Affiliate links. As an Amazon Associate I earn from qualifying purchases.
+Water pooling around your ankles is not a plumbing emergency, it is hair and soap matted just past the grate. A catcher at the drain mouth stops the next one forming; a flexible snake clears what is already in the pipe, without chemicals. Ten minutes now, a weekly rinse after. Both picks: https://nomoreeverydayproblems.com/no-more-clogged-drain?utm_source=pinterest&utm_medium=video&utm_campaign=no-more-clogged-drain Affiliate links. As an Amazon Associate I earn from qualifying purchases.
 ```
 
 **Alt text**
