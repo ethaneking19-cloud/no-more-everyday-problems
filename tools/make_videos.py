@@ -332,7 +332,12 @@ def play(bg, layer, n, drift=0, fade=0.0, floor=None):
         shown = with_alpha(layer, alpha) if alpha < 1 else layer
         img = bg.copy()
         img.paste(shown, (0, y), shown)
-        yield edge(img, bg, i, n)
+        if i == 0 and not fade:
+            # The very first frame is the cover Pinterest shows in the feed, so
+            # it must already be the finished hook instead of a bare backdrop.
+            yield img
+        else:
+            yield edge(img, bg, i, n)
 
 
 def cover_crop(im, w, h):
@@ -441,8 +446,9 @@ def hook_scene(article, bg, L):
     foot = F(REGULAR, 30)
     d.text((safe, L["hook_foot_y"]), "Two products. One fix.", font=foot, fill=(255, 255, 255, 132))
 
-    # Legible within ~0.35 s: the first second is what decides the scroll.
-    yield from play(bg, layer, n, drift=34, fade=0.12, floor=L["floor"])
+    # No fade on the hook: frame 0 is the pin's cover, and a dissolve from the
+    # backdrop made the whole video look like a black rectangle in the feed.
+    yield from play(bg, layer, n, drift=34, fade=0.0, floor=L["floor"])
 
 
 def pick_scene(pick, number, bg, L):
